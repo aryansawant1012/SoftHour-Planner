@@ -1,0 +1,691 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Soft Hour · Daily garden</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0e9df;color:#38291f;font:14px 'Segoe UI',sans-serif}main{max-width:1440px;margin:auto;padding:18px 22px 60px 92px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}nav,section,header,dialog{background:#fffcf5;border-radius:23px;padding:19px;box-shadow:0 8px 20px #61441e12,0 1px 3px #61441e09;border:none}nav{position:fixed;top:18px;bottom:18px;left:14px;display:flex;flex-direction:column;gap:12px;padding:10px;z-index:4;overflow:auto}button,input,select,textarea{font:inherit;color:inherit;border:0;border-radius:20px;background:#f3ede5;padding:9px 13px}button{cursor:pointer;transition:.18s}button:hover{filter:brightness(.95);transform:translateY(-1px)}nav button{font-size:20px;width:39px;background:none;padding:7px}.on,nav button:hover{background:#89603f;color:white}header,.full{grid-column:1/-1}header{position:relative;overflow:hidden;aspect-ratio:2.84;min-height:265px;color:#193248;padding:2.5%}header>svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}header>*:not(svg){position:relative}h1,h2{font:normal 26px Georgia;margin:0 0 5px;letter-spacing:-1.2px}h1{font-size:clamp(30px,4vw,62px);letter-spacing:-2px}.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.between{justify-content:space-between}header button,header small{background:#ffffffad;border-radius:25px;padding:7px 11px}small{font-size:12px;opacity:.82}.wide{grid-column:span 2}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.tile{border-radius:18px;min-height:111px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:11px;background:linear-gradient(0deg,var(--c) var(--p),transparent var(--p)),linear-gradient(120deg,#ffffff99,#ffffff66),var(--c)}.tile button{background:#ffffff65;padding:5px 8px}.tile .check{border:1px solid #39231444;border-radius:50%;width:31px;height:31px}.tile .done{background:#50332499;color:white}.tile svg{position:absolute;right:0;bottom:0;width:39px;pointer-events:none}.tile b{font-size:13px;display:block;overflow-wrap:anywhere;margin-right:18px}.stack{display:grid;gap:16px;grid-template-rows:1fr auto}.water{background:linear-gradient(#f9f7f0,#b8d8ee);display:flex;flex-direction:column}.glass{width:43%;height:160px;margin:auto;clip-path:polygon(0 0,100% 0,89% 100%,11% 100%);background:#ffffff77;padding:6px;position:relative}.glass div{height:100%;background:linear-gradient(90deg,#ffffff99,transparent 20%,#ffffff60 24%,transparent 30%,#ffffff66),repeating-linear-gradient(0deg,transparent 0 17px,#ffffff77 18px 19px),linear-gradient(#539ad600,#3577ae);background-color:#8bc4ea;transform:translateY(var(--level));transition:transform .6s}.blue{flex:1;background:#40759f;color:white}.faces button{font-size:clamp(19px,2vw,32px);padding:4px;background:none}.faces small{display:block;font-size:11px}.faces .chosen{background:#f4e4c9}input[type=range]{width:100%;accent-color:#936745}.task{padding:12px;margin:8px 0;border-radius:14px;background:#f2ebe3;overflow-wrap:anywhere}.task span{flex:1}.sky{background:radial-gradient(circle at 20% 28%,#fff8b1 0 12px,transparent 17px),linear-gradient(120deg,#94cce9,#fff0ce 45%,#9b889e 70%,#232550);min-height:225px}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:40px}.week div{min-height:105px;background:#ffffff77;border-radius:12px;padding:5px;text-align:center}.week button{width:100%;font-size:12px;padding:6px 2px;border-radius:8px;overflow-wrap:anywhere;margin-top:4px}.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;margin-top:18px}.heat button{aspect-ratio:1;border-radius:3px;padding:0}.breath{background:linear-gradient(135deg,#cde8de,#d6d7ee);text-align:center}.orb{display:block;margin:22px auto;width:94px;height:94px;border-radius:50%;background:#b4cbdc99;box-shadow:17px 0 #99cabb66,-17px 0 #99cabb66,0 17px #9ba5cf66,0 -17px #9ba5cf66}.running{animation:breathe 8s infinite}@keyframes breathe{50%{scale:1.35}}.shelf{border-bottom:10px solid #a77a55;display:flex;align-items:end;gap:4px;overflow:auto;min-height:160px}.shelf button{writing-mode:vertical-rl;border-radius:4px;height:143px;overflow:hidden}textarea{width:100%;height:145px;resize:vertical}dialog{width:min(390px,94vw);color:inherit}dialog::backdrop{background:#35200e55}dialog input,select{display:block;width:100%;margin:6px 0 15px}section{min-width:0;scroll-margin:15px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(3,1fr)}main{grid-template-columns:repeat(2,minmax(0,1fr))}.stack{grid-column:span 2;grid-template-columns:1fr 1fr;grid-template-rows:auto}.glass{height:112px}}
+@media(max-width:700px){main{display:flex;flex-direction:column;padding:10px 10px 90px;gap:10px}nav{top:auto;bottom:6px;left:2%;right:2%;flex-direction:row;gap:3px;padding:6px}.grid{grid-template-columns:repeat(2,1fr)}section{padding:13px}.stack{display:flex;flex-direction:column}header{padding:15px}header .row{gap:4px}header button{font-size:12px}.week{overflow:auto;grid-template-columns:repeat(7,80px)}.faces button{font-size:28px}.heat{gap:1px}}
+ 
+html{scroll-behavior:smooth}header h1{cursor:pointer;overflow-wrap:anywhere;max-width:100%}.week div{min-width:0}.stack{min-width:0}.tile svg{transform-origin:bottom}.grid .tile>.row{gap:3px}.tile .row button{min-width:28px;padding:4px}.tile b,.tile small{margin-right:26px}.tile svg{width:32px}.week button{touch-action:manipulation}nav{width:62px;align-items:center;scrollbar-width:none}nav button{flex-shrink:0}nav button:hover{background:#895f42;color:white}
+.task.on{background:#845b3b;color:white}.tile{background:linear-gradient(to top,var(--c) var(--p),#ffffff65 var(--p)),var(--c);transition:box-shadow .25s}.tile:hover{box-shadow:inset 0 0 0 2px #60432635}.tile .check{font-size:18px;padding:0}.tile .done{background:#473221a6}.tile small{display:block;margin-right:18px;overflow-wrap:anywhere}.tile button:hover{background:#fff9;color:#453222}
+.glass{overflow:hidden;border-radius:10% 10% 24% 24%;box-shadow:inset 0 0 15px #6ba3ca91;border-top:3px solid white}.glass div:before{content:'';position:absolute;left:-10%;top:-5px;width:120%;height:13px;border-radius:50%;background:#c5ebff;border:1px solid white;animation:wave 2s ease-in-out infinite alternate}
+.glass i{position:absolute;bottom:-12px;border-radius:50%;border:1px solid white;width:8px;height:8px;animation:rise 3s infinite}
+@keyframes rise{to{translate:0 -170px;opacity:0}}@keyframes wave{from{rotate:-4deg}to{rotate:4deg}}
+header svg>path[opacity]{animation:drift 26s infinite alternate ease-in-out}header>svg>g:first-of-type{animation:float 7s infinite alternate ease-in-out}
+@keyframes drift{to{translate:85px 0}}@keyframes float{to{translate:-43px -29px;rotate:2deg}}
+header>svg>g:not(:first-of-type){transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}header>svg>g:nth-child(odd){animation-delay:-2s}
+@keyframes sway{from{rotate:-3deg}to{rotate:4deg}}
+dialog[open],.chosen{animation:pop .24s ease-out}@keyframes pop{from{opacity:0;scale:.91}}
+#toast{position:fixed;bottom:85px;left:50%;translate:-50% 0;background:#38291f;color:white;padding:12px 22px;border-radius:26px;z-index:8;pointer-events:none;max-width:90vw}
+#toast:empty{display:none}.week{overflow:auto;grid-template-columns:repeat(7,minmax(70px,1fr))}.week button[draggable]{cursor:grab}.week div{min-height:135px}.sky{background:radial-gradient(circle at 17% 28%,#fffbc8 0 12px,transparent 18px),linear-gradient(120deg,#94cce9,#fff0ce 48%,#a597b3 72%,#363664)}
+#Money button{overflow-wrap:anywhere;max-width:100%}.summary{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.summary span{background:#eee8db;padding:10px;border-radius:13px;flex:1}.summary b{display:block;margin-top:5px}.summary span:first-child{background:#e1ecdf}.summary span:nth-child(2){background:#f5dfd5}
+.bar{height:7px;border-radius:9px;background:#eee8df;margin:6px 0 16px}.bar div{height:100%;background:#769974;border-radius:9px}
+@media(max-width:700px){nav{width:auto;bottom:6px;overflow:auto;flex-direction:row;top:auto}header{min-height:320px}header h1{font-size:29px}header .row{margin-bottom:5px}header>svg{width:135%;left:-15%}.tile{min-height:118px}.heat button{min-height:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{--bg:#f3efe6;--paper:#fffdf8;--ink:#362f29;--soft:#efe9df;--accent:#79553a;--top:#83c7f3;--edge:#fff6d4;--tint:#85b2bb;--shade:0;--hero:#17334a;--chip:#ffffffbe;--outline:#84674518;--water:#bcdcf2;--breath:#d8e9e0;--end:#e3e1f4;--heat:134,88,56;--land:1}
+html[data-phase="1"]{--bg:#f5ebed;--paper:#fff9f6;--soft:#f5e4e3;--accent:#8a5061;--ink:#4b3344;--top:#bab6ed;--edge:#ffc79c;--water:#dad9f6;--hero:#372947;--land:.85}
+html[data-phase="3"]{--bg:#eff4ec;--paper:#fcfff9;--soft:#e4eee5;--accent:#376659;--top:#55b8ec;--edge:#dcfbff;--hero:#103044;--heat:52,110,85}
+html.dark{color-scheme:dark;--bg:#141827;--paper:#20263a;--ink:#f1effc;--soft:#303950;--accent:#adbcf5;--hero:#fff5eb;--chip:#15192cc9;--outline:#ffffff12;--water:#223e60;--breath:#1c4149;--end:#343358;--heat:188,192,255;--land:.54}
+html[data-phase="4"]{--bg:#241e2a;--paper:#322a38;--soft:#45384a;--accent:#ffc19c;--top:#493b69;--edge:#ff9668;--water:#394362;--breath:#38424d;--heat:255,187,142;--land:.67}
+html[data-phase="5"]{--top:#192347;--edge:#777ab2}
+html[data-phase="0"]{--bg:#090f1b;--paper:#111c2b;--soft:#202f44;--accent:#9de0dc;--top:#070e23;--edge:#264569;--land:.35;--heat:142,212,213}
+body{background:var(--bg);color:var(--ink);font-size:15px}section,dialog,nav{color:var(--ink);background:var(--paper);box-shadow:0 5px 19px #24173209,inset 0 0 0 1px var(--outline)}button,input,select,textarea,.task{background:var(--soft)}button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}nav button{background:transparent}.on,nav button:hover,.task.on{background:var(--accent);color:var(--paper)}.task.on button{background:#0002;color:inherit}header{color:var(--hero);background:var(--top);isolation:isolate}header button,header small{background:var(--chip);backdrop-filter:blur(8px)}header button{font-size:13px;font-weight:600}header h1{font-size:clamp(28px,3.65vw,54px);line-height:1.12}header .modes{gap:6px}.dark header h1,.dark header b{text-shadow:0 2px 8px #0d0d25a6}#sky stop:first-child{stop-color:var(--top)}#sky stop:nth-child(2){stop-color:var(--edge)}#sky stop:last-child{stop-color:var(--water)}
+header>svg>path:not([opacity]),header>svg>rect:not(:first-of-type),header>svg>g~g{filter:brightness(var(--land))}header>svg>g~g{filter:brightness(calc(.55 + var(--land)*.45))}.dark header>svg>path[opacity]{opacity:.13}.dark header>svg>g:first-of-type{opacity:.36}
+.stars,.moon{opacity:0}html:is([data-phase="0"],[data-phase="5"]) .stars,html:is([data-phase="0"],[data-phase="5"]) .moon{opacity:1}html:is([data-phase="0"],[data-phase="5"]) .sun{opacity:0}
+[data-phase="1"] .sun{translate:-45px 89px}[data-phase="3"] .sun{translate:6px -29px}[data-phase="4"] .sun{translate:57px 99px}
+.stars circle{animation:gleam 3.8s ease-in-out infinite alternate}@keyframes gleam{to{opacity:.22}}
+.water{background:linear-gradient(160deg,var(--paper),var(--water))}.breath{background:linear-gradient(145deg,var(--breath),var(--end))}.dark .orb{background:#304359}.dark .faces .chosen{background:var(--soft);box-shadow:0 0 0 1px var(--accent)}.dark .sky{background:radial-gradient(circle at 22% 26%,#f6dcb0 0 9px,transparent 12px),linear-gradient(130deg,#2a4860,#494066 65%,#25223e)}.dark .week div{background:#0a11264d}.dark .summary span{background:var(--soft)}.dark .summary span:first-child{color:#a5ebc6}.dark .summary span:nth-child(2){color:#ffc2bd}.dark .tile{background:linear-gradient(to top,color-mix(in srgb,var(--c) 40%,#162032) var(--p),color-mix(in srgb,var(--c) 14%,#162032) var(--p));color:#fff}.dark .tile button{background:#17142b6b}.dark .tile button:hover{color:white;background:#19152fa1}.dark .tile .done{background:#132239}.dark .shelf button{color:#251e24}.dark .tile svg{filter:brightness(1.28)}.dark #warning{color:#352211}.dark .tile small{opacity:.94}.dark .blue{background:#346599}
+#themeMenu{width:min(445px,94vw);padding:24px}#themeMenu p{font-size:13px;line-height:1.55}.picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.picks button{border-radius:15px;text-align:left;padding:10px;display:grid;gap:5px}.picks button:first-child{grid-column:1/-1}.picks button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}.picks button[aria-pressed=true] b:after{content:' ✓';float:right}.swatch{height:40px;border-radius:9px;background:radial-gradient(circle at 70% 48%,#fff6c8 0 6px,transparent 7px),linear-gradient(var(--a),var(--b))}input[type=range]{accent-color:var(--accent)}
+@media(max-width:700px){header{min-height:330px}header h1{font-size:28px}header button,header small{padding:7px 9px;font-size:12px}header .modes{gap:4px}header b{font-size:12px}.faces{gap:2px}.faces button{font-size:23px}.grid{gap:7px}.tile{padding:9px}}
+@media(prefers-reduced-motion:no-preference){body,nav,section,button,dialog,input,textarea,.task{transition:background-color .45s,color .35s,transform .2s}#sky stop{transition:stop-color .8s}.moon,.stars,.sun{transition:opacity .6s,translate .9s}}
+
+@media(max-width:700px){
+ #Home>svg{left:0;width:100%}
+ #Home{aspect-ratio:auto;min-height:340px}
+ #Home .modes{justify-content:flex-start}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tile .row button{padding:3px;min-width:25px}
+ .tile small,.tile b{margin-right:20px}
+ .tile svg{width:27px}
+ .faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .faces button{padding:4px 0}
+ .faces small{font-size:10px}
+}
+#Home .row{max-width:100%}
+#Home .row>h1{min-width:0}
+#Home>svg>g:first-of-type{transform-box:fill-box;transform-origin:center}
+.glass div{overflow:hidden}
+.glass div:before{top:0}
+.glass{padding-bottom:0}
+.dark .tile .row button:hover{background:#172437;color:white}
+#reviewBar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:12;width:min(93vw,525px);background:var(--paper);padding:14px;border-radius:18px;box-shadow:0 4px 32px #0003}
+#reviewBar progress{width:100%;accent-color:var(--accent)}
+#reviewBar div{margin-bottom:7px}
+#reviewBar button{padding:6px 12px}
+#report{width:min(92vw,510px)}
+#report p{line-height:1.5}
+#report li{margin-bottom:9px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+#profiles,#pastDays{width:min(475px,94vw);max-height:85dvh}#profiles p,#pastDays p{line-height:1.5}.person{display:grid;gap:6px;width:100%;border-radius:13px;text-align:left;margin:8px 0;padding:14px;overflow-wrap:anywhere}.person span{font-size:13px}#addPerson{margin:20px 0}#addPerson input{margin:7px 0}.accountBar{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.accountBar button{background:var(--paper);box-shadow:inset 0 0 0 1px var(--outline);font-weight:600}.accountBar small{margin-left:auto}.accountBar .initial{background:var(--accent);color:var(--paper);display:inline-grid;place-items:center;border-radius:50%;width:26px;height:26px;margin-right:7px}.accountBar button:first-child{padding:5px 14px 5px 6px}#people{max-height:28vh;overflow:auto}
+#diskPanel{width:min(94vw,500px);line-height:1.55}#diskPanel button{margin-block:3px}#pcSave{color:var(--accent)}#pcSave.on{color:var(--ink);outline:2px solid #e39664}
+</style><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav id=rail></nav><main id=app></main><dialog id=box><form id=editor></form></dialog>
+<script>
+const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),today=()=>dateKey(new Date())
+let day=today(),demo=false,db,d,timer,review=null
+let storageOK=true
+const desktopDB=false
+let sqlVersion=0,sqlMessage='Opening database…',sqlBooting=false
+function sqlStatus(){
+ const el=$('saveState')
+ if(el&&!demo)el.textContent=sqlMessage
+}
+async function loadSQLite(){
+ try{
+ sqlBooting=true
+ const result=await fetch('/data',{headers:{'X-Planner':'1'},cache:'no-store'})
+ if(!result.ok)throw Error()
+ const doc=await result.json()
+ sqlVersion=doc.version
+ if(doc.profiles.length){
+ const rows=unpackAll(JSON.stringify(doc))
+ accounts=rows.found
+ owner=rows.selected
+ }
+ preference=-1
+ openAccount(owner)
+ sqlMessage=sqlVersion?'✓ Saved to SQLite':'New database · Import your backup'
+ sqlStatus()
+ }catch(e){$('app').textContent='Unable to load the database. Reopen Start Planner. Your saved files have not been changed.'}
+ finally{sqlBooting=false}
+}
+async function sqlSave(){
+ if(review||demo||sqlBooting)return
+ queued=true
+ if(writing)return
+ writing=true
+ try{
+ while(queued){
+ queued=false
+ sqlMessage='Saving to SQLite…';sqlStatus()
+ const body=JSON.parse(packAll())
+ body.version=sqlVersion
+ const res=await fetch('/data',{method:'POST',headers:{'Content-Type':'application/json','X-Planner':'1'},body:JSON.stringify(body)})
+ if(!res.ok)throw Error(res.status===409?'Another tab changed your data. Export your changes before reloading.':'Cannot save. Reopen Start Planner and retry.')
+ sqlVersion=(await res.json()).version
+ }
+ diskError='';sqlMessage='✓ Saved to SQLite';$('warning').hidden=true
+ }catch(e){
+ queued=false;diskError=e.message;sqlMessage='Unsaved changes'
+ $('warning').textContent='Unsaved changes. '+e.message+' Use Database to retry or download all profiles.'
+ showWarning()
+ }finally{writing=false;sqlStatus()}
+}
+function sqlPanel(){
+ const el=$('diskPanel')
+ el.innerHTML=`<div class="row between"><h2>Local database</h2><button onclick="$('diskPanel').close()">Close</button></div>
+ <p>${esc(sqlMessage)} · ${accounts.size} profile(s)</p><p>Planner Data / Planner.sqlite3</p>
+ <p>Open Start Planner each time. Your data stays on this computer when you clear browser storage.</p>
+ <div class=row><button class=on onclick="$('allFile').click()">Import all profiles</button><button onclick="downloadAll()">Download all profiles</button><button onclick="sqlSave().then(sqlPanel)">Save now</button></div>`
+ if(!el.open)el.showModal()
+}
+
+function readData(){if(review)return null
+ if(!demo&&pendingData)return pendingData
+ if(desktopDB&&!demo)return accounts.has(owner)?JSON.parse(accounts.get(owner).value):null
+ if(!demo&&accounts.has(owner)&&(vault||folder||owner!=='main'))return JSON.parse(accounts.get(owner).value)
+ try{return JSON.parse(localStorage[demo?'gardenDemo':keyFor(owner)]||'null')}
+ catch{storageOK=false;return null}
+}
+const colors=['#accfe9','#edb9a6','#b4b8df','#b6cebc','#e0c6ac','#b3c5d8','#f2cbb8','#dcbcd0','#c9d8ba','#efaab8','#ead7b9','#c4dacf'],groups=['Body','Mind','Life']
+function init(){
+db=readData()||{name:demo?'Maya':'',h:starterHabits(),days:{},books:[]}
+if(demo&&!Object.keys(db.days).length){db.days[day]={v:[7,45,8,10,8,45,1,1,0,1],tasks:[['Finish the portfolio case study',false],['Book flights to Lisbon',true],['Prep slides for Thursday',false]],events:[['07:00','Morning yoga'],['09:30','Team stand-up'],['18:00','Gym']],money:[['Lunch',-12]],mood:3};db.books=[['Little Women',98,450],['Emma',40,370],['The Odyssey',81,300]];for(let i=1;i<85;i++)db.days[shift(-i)]={v:db.h.map((h,j)=>(i*7+j*3)%11<7?h.g:0)}}
+render()}
+function shift(i){let x=new Date(day+'T12:00');x.setDate(x.getDate()+i);return dateKey(x)}
+let toastId,until=0,duration=0
+function tell(text){$('toast').textContent=text;clearTimeout(toastId);toastId=setTimeout(()=>$('toast').textContent='',2600)}
+function starterHabits(){return ['Drink water','Gym / workout','Sleep','Meditation','Read','Deep work','Skincare AM','Skincare PM','No-spend day','Call family','Steps','Journaling','Learn a language','Clean 10 minutes'].map((n,i)=>({n,g:[8,45,8,10,20,120,1,1,1,1,8000,1,15,10][i],u:['glasses','min','hours','min','pages','min','','','','','steps','','min','min'][i],c:[0,0,0,1,1,1,0,0,2,2,0,1,1,2][i]}))}
+let vault=null,owner='main',accounts=new Map(),pendingData,writeProblem=false
+const keyFor=id=>id==='main'?'gardenData':'gardenUser_'+id
+function accountRows(){
+ return new Promise((resolve,reject)=>{
+ const request=vault.transaction('profiles').objectStore('profiles').getAll()
+ request.onsuccess=()=>resolve(request.result)
+ request.onerror=()=>reject(request.error)
+ })
+}
+function putAccount(record){
+ const tx=vault.transaction('profiles','readwrite')
+ tx.objectStore('profiles').put(record)
+ tx.onabort=()=>{writeProblem=true;notifyStorage()}
+ tx.oncomplete=()=>{writeProblem=false;notifyStorage()}
+}
+function notifyStorage(){
+ if(desktopDB){sqlStatus();diskUI();return}
+ diskUI()
+ const out=$('saveState')
+ if(out)out.textContent=demo?'Sample data':!storageOK?'Temporary session':writeProblem?'Database write failed · Export a backup':vault?'Local database · Autosave':'Browser storage · Autosave'
+ if(writeProblem)tell('Database write failed. Export a backup.')
+}
+function save(){
+ if(review||(!storageOK&&!folder))return
+ const value=JSON.stringify(db)
+ if(demo){try{localStorage.gardenDemo=value}catch{tell('Demo changes are temporary')}return}
+ const last=accounts.get(owner)
+ if(last?.value===value&&last.theme===preference)return
+ const row={id:owner,name:db.name,value,theme:preference,stamp:Date.now()}
+ accounts.set(owner,row)
+ if(desktopDB){sqlSave();return}
+ if(folder)flushDisk()
+ let mirrored=false
+ try{
+ localStorage[keyFor(owner)]=value
+ mirrored=true
+ if(vault||owner!=='main'){localStorage['gardenStamp_'+owner]=String(row.stamp);localStorage['gardenTheme_'+owner]=String(preference)}
+ }catch{}
+ if(vault){try{putAccount(row);return}catch{writeProblem=true;notifyStorage()}}
+ if(!mirrored&&!folder){storageOK=false;showWarning()}
+}
+async function startAccounts(){
+ if(desktopDB)return loadSQLite()
+ try{
+ vault=await new Promise((resolve,reject)=>{
+ const req=indexedDB.open('SoftHourLocalProfiles',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('profiles',{keyPath:'id'})
+ req.onsuccess=()=>resolve(req.result)
+ req.onerror=()=>reject(req.error)
+ req.onblocked=()=>reject(Error('Database unavailable'))
+ })
+ for(const row of await accountRows())accounts.set(row.id,row)
+ }catch{vault=null}
+ try{
+ const ids=['main',...Object.keys(localStorage).filter(k=>/^gardenUser_[a-f0-9-]+$/.test(k)).map(k=>k.slice(11))]
+ for(let id of ids){
+  let raw=localStorage[keyFor(id)],stamp=Number(localStorage['gardenStamp_'+id]||0)
+  if(!raw||stamp<=(accounts.get(id)?.stamp??-1))continue
+  try{
+   const data=JSON.parse(raw)
+   if(!Array.isArray(data.h)||!data.days||!Array.isArray(data.books))continue
+   const row={id,name:data.name,value:raw,theme:Number(localStorage['gardenTheme_'+id]??accounts.get(id)?.theme??preference),stamp}
+   accounts.set(id,row)
+   if(vault)putAccount(row)
+  }catch{}
+ }
+ let saved=localStorage.gardenCurrent
+ if(accounts.has(saved))owner=saved
+ }catch{}
+ openAccount(owner)
+ if(typeof window!=='undefined'&&window.showDirectoryPicker)recallFolder()
+}
+function openAccount(id,name){
+ let row=accounts.get(id)
+ owner=id;demo=false;day=today()
+ try{if(!desktopDB)localStorage.gardenCurrent=id}catch{}
+ preference=row?.theme??(id==='main'?preference:-1)
+ pendingData=row?JSON.parse(row.value):null
+ if(name)pendingData={name,h:starterHabits(),days:{},books:[]}
+ clearInterval(timer);until=0
+ syncTheme();init()
+ pendingData=undefined
+ if(desktopDB&&!sqlBooting)sqlSave()
+ if(typeof window!=='undefined'&&window.scrollTo)window.scrollTo(0,0)
+}
+function recorded(r){
+ return r.archived?.length||r.v?.some(v=>v>0)||r.note?.trim()||r.energy!=null||r.mood!=null||['tasks','events','money'].some(k=>r[k]?.length)
+}
+function profilePanel(){
+ if(demo||review)return
+ const panel=$('profiles')
+ const list=Array.from(accounts.values())
+ panel.innerHTML=`<div class="row between"><h2>Profiles</h2><button onclick="$('profiles').close()">Close</button></div>
+ <p>Each profile has its own habits, journal, schedule, money and books on this browser.</p>
+ <div id=people></div>
+ <form id=addPerson><label>New profile<input name=person required maxlength=24 placeholder="Your name"></label><button class=on>Create profile</button></form>
+ <div class=row><button onclick="$('profiles').close();edit(5)">Rename current</button><button onclick="backup()">Export current</button></div>
+ <p><small>Profiles have no passwords. Download a backup periodically.</small></p>`
+ list.forEach(row=>{
+ const b=document.createElement('button')
+ b.className='person'+(row.id===owner?' on':'')
+ b.textContent=(row.name||'My profile')+(row.id===owner?'  ✓':'')
+ b.onclick=()=>{if(!storageOK||writeProblem)return alert('Export your changes before switching.');panel.close();if(row.id!==owner)openAccount(row.id)}
+ $('people').appendChild(b)
+ })
+ $('addPerson').onsubmit=e=>{
+  e.preventDefault()
+  const n=e.target.elements.person.value.trim()
+  if(!n||list.some(r=>(r.name||'My profile').toLowerCase()===n.toLowerCase()))return alert('Enter a new, distinct name.')
+  if(!storageOK||writeProblem)return alert('Storage unavailable. Export your current data first.')
+  const id=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16).padStart(8,'0')).join('')
+  panel.close();openAccount(id,n);tell('Created '+n)
+ }
+ panel.showModal()
+}
+function historyPanel(){
+ const panel=$('pastDays')
+ panel.innerHTML=`<div class="row between"><h2>History</h2><button onclick="$('pastDays').close()">Close</button></div><p>${esc(db.name||'My profile')} · Select a date to view or edit it.</p><input id=findDay type=search placeholder="Search dates, notes, tasks or events" aria-label="Search history"><div id=records></div>`
+ const rows=Object.entries(db.days).filter(([k,r])=>k<=today()&&recorded(r)).sort(([a],[b])=>b.localeCompare(a))
+ function show(){
+ const term=$('findDay').value.toLowerCase().trim()
+ const items=rows.filter(([k,r])=>[k,r.note,...(Array.isArray(r.archived)?r.archived:[]),...(r.tasks||[]).flat(),...(r.events||[]).flat(),...(r.money||[]).flat()].join(' ').toLowerCase().includes(term))
+ $('records').innerHTML=items.map(([k,r])=>{
+ const mood=['Rough','Low','Okay','Good','Great'][r.mood]
+ let details=[db.h.filter((h,i)=>r.v?.[i]>=h.g).length+' habits done',mood,r.tasks?.length?r.tasks.filter(t=>t[1]).length+'/'+r.tasks.length+' tasks':'',r.events?.length?r.events.length+' events':'',r.money?.length?r.money.length+' transactions':''].filter(Boolean)
+ return `<button class=person onclick="revisit('${k}')"><b>${k}</b><small>${details.join(' · ')}</small>${Array.isArray(r.archived)&&r.archived.length?'<span>Archived · '+esc(r.archived.join(' · '))+'</span>':''}${r.note?'<span>'+esc(r.note.slice(0,85))+'</span>':''}</button>`
+ }).join('')||'<p>No matching days yet. Add an entry to see it here.</p>'
+ }
+ $('findDay').oninput=show;show();panel.showModal()
+}
+function revisit(k){$('pastDays').close();go(k);window.scrollTo(0,0)}
+
+function showWarning(){let el=$('warning');if(el)el.hidden=false}
+function plant(i,p){let y=77-57*p;return `<path d="M24 105 Q20 70 24 ${y}" stroke="#396c41" stroke-width="2.4" fill="none"/><g transform="translate(24 ${y})"><path d="M0 20 Q-22 19 -19 8 Q-4 8 0 20 M0 28 Q20 27 18 15 Q4 15 0 28" fill="#427e49"/>${p>=1?seq(9,j=>`<ellipse cy="-10" rx="5" ry="11" transform="rotate(${j*40})" fill="${['#85a5eb','#ef9675','#8785cd','#fffbe1','#ed91af'][i%5]}" opacity=".91"/>`)+'<circle r="6" fill="#ffce65"/>':'<ellipse rx="5" ry="9" fill="'+(p?'#dca487':'#649656')+'"/>'}</g>`}
+function garden(v){return `<svg viewBox="0 0 1100 380" preserveAspectRatio="none"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#78bdec"/><stop offset=".68" stop-color="#fffbe4"/><stop offset="1" stop-color="#69add9"/></linearGradient><radialGradient id="sun"><stop stop-color="#fffed1"/><stop offset=".32" stop-color="#ffe292"/><stop offset=".34" stop-color="#ffea99" stop-opacity=".55"/><stop offset="1" stop-color="#ffe496" stop-opacity="0"/></radialGradient></defs><rect width="1100" height="380" fill="url(#sky)"/><svg class="stars" width="1100" height="230">${seq(74,i=>'<circle cx="'+(i*137%1100)+'" cy="'+(i*53%216)+'" r="'+(.6+i%4*.35)+'" fill="#fff9da" style="animation-delay:-'+i%7+'s"/>')}</svg><circle class="sun" cx="700" cy="94" r="102" fill="url(#sun)"/><svg class="moon" x="641" y="33" width="122" height="122"><circle cx="61" cy="61" r="56" fill="#fffbdf" opacity=".08"/><circle cx="61" cy="61" r="38" fill="#fffbdf" opacity=".14"/><circle cx="61" cy="61" r="27" fill="#fffae4"/><path d="M46 66a5 5 0 1 0 1 0M57 76a3 3 0 1 0 1 0" fill="#e1ddca"/></svg>
+${[380,970,85].map((x,i)=>`<path transform="translate(${x} ${145+i*20})" d="M0 20 Q-5 0 20 0 Q32 -33 63 -10 Q96 -24 104 3 Q130 0 130 20Z" fill="white" opacity=".8"/>`).join('')}
+<g transform="translate(585 120)"><path d="M-8 27 Q-43 -13 0 -21 Q43 -13 8 27Z" fill="#e77956"/><path d="M-6 27 Q-24 -11 0 -21 Q-9 -4 -2 27 M6 27 Q24 -11 0 -21 Q9 -4 2 27" fill="#fff1c7"/><path d="M-22 0 Q0 7 22 0" stroke="#436e76" stroke-width="6"/><rect x="-5" y="31" width="10" height="8" fill="#805438"/></g>
+<path fill="#a2caaa" d="M0 194 Q190 221 410 209 T750 238 H0Z"/><path fill="#81b287" d="M0 232 Q400 311 640 280 T1100 247 V380 H0Z"/>${seq(14,i=>`<path transform="translate(${i<7?i*39:740+(i-7)*59} ${245+i%3*9})" d="M-20 18 L-10 0 H-16 L-7 -16 H-12 L0 -43 L12 -16 H7 L16 0 H10 L20 18Z" fill="#79ab80"/>`)}
+<path fill="#fff1d5" d="M843 265v-28h42v28Z"/><path fill="#a35138" d="M836 239l25 -23 31 23Z"/><rect x="865" y="248" width="10" height="17" fill="#895839"/><path d="M0 294 Q480 304 1100 339 V380 H0Z" fill="#487d52"/>
+${v.map((p,i)=>`<g transform="translate(${(i+.5)*1100/v.length-24} ${215+i%3*9})">${plant(i,p)}</g>`).join('')}</svg>`}
+const btn=(label,action,c='')=>`<button class="${c}" onclick="${action}">${label}</button>`
+function pickDay(){
+ const p=$('picker')
+ try{p.showPicker()}catch{p.style.cssText='position:relative;width:auto;opacity:1';p.focus()}
+}
+function go(k){day=k;render()}
+function update(i,v){
+let old=d.v[i]||0,g=db.h[i].g
+d.v[i]=Math.max(0,v);render()
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+if(!i)document.querySelector('.glass div').animate([{transform:'translateY('+Math.max(0,100-old/g*100)+'%)'},{transform:'translateY('+Math.max(0,100-v/g*100)+'%)'}],{duration:680,easing:'ease-out'})
+if(old<g&&v>=g){
+let tile=document.querySelectorAll('.tile')[i]
+for(let el of [tile.querySelector('svg'),document.querySelectorAll('header>svg>g')[i+1],tile.querySelector('.check')])el?.animate([{scale:'.2',transformOrigin:'50% 100%'},{scale:'1.18',offset:.7},{scale:'1'}],550)
+tell(db.h[i].n+' in bloom  ·  +15 XP')
+}
+}
+function switchMode(){if(!storageOK)return tell('Export your changes before leaving this temporary session.');demo=!demo;day=today();init()}
+function render(){
+const phases=new Map()
+for(const a of document.getAnimations?.()||[]){
+ if(['drift','float','sway','wave','rise'].includes(a.animationName))phases.set(a.animationName,a.currentTime)
+}
+d=db.days[day]??={};for(let k of ['tasks','events','money','v'])d[k]??=[]
+save();if(!storageOK)showWarning()
+let v=db.h.map((h,i)=>Math.min(1,(d.v[i]||0)/h.g)),done=v.filter(p=>p===1).length,dt=new Date(day+'T12:00'),start=(dt.getDay()+6)%7
+$('rail').innerHTML=['⌂ Home','＋ Add','◷ Schedule','◎ Habits','▤ Journal','▥ Books','＄ Money','▦ Progress','⚙ Profile'].map((s,i)=>`<button title="${s.slice(2)}" aria-label="${s.slice(2)}" class="${i===0?'on':''}" onclick="${i===1?'quick()':i===8?'settings()':"document.getElementById('"+s.slice(2)+"').scrollIntoView({behavior:'smooth'})"}">${s[0]}</button>`).join('')
+$('app').innerHTML=`${demo?'':'<div class="accountBar"><button onclick="profilePanel()"><span class=initial>'+esc(Array.from(db.name||'M')[0].toUpperCase())+'</span>'+esc(db.name||'My profile')+' ▾</button><button onclick="historyPanel()">↺ History</button><button id=pcSave onclick="diskPanelUI()">Save to PC</button><button onclick="downloadAll()">Download all profiles</button><small id=saveState></small></div>'}<header id=Home>${garden(v)}<div class="row between"><h1 onclick="edit(5)"><span id=salute>${greeting()}</span>${db.name?', '+esc(db.name):''}</h1><div class="row modes"><button id=modeButton aria-label="Time of day" onclick="themes()">${phaseLabel()}</button><small>✧ ${done*15} XP</small>${btn(demo?'Demo · Return to planner':'⚙ Settings',demo?'switchMode()':'settings()')}</div></div>
+<div class=row>${btn('‹','go(shift(-1))')}<button onclick="pickDay()" >${dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</button><input type=date id=picker style="position:absolute;width:1px;opacity:0;padding:0" value="${day}" onchange="if(this.value)go(this.value)">${btn('›','go(shift(1))')}${day!==today()?btn('Today','go(today())'):''}<b>${done} of ${v.length} in bloom</b></div></header>
+<section class=wide id=Habits><div class="row between"><div><h2>Habits</h2><small>${done} of ${v.length} done</small></div><div style="color:var(--accent)">${v.map(p=>p===1?'✿':'·').join(' ─ ')}　${btn('＋','edit(0)')}</div></div><div class=grid>
+${db.h.map((h,i)=>`<div class=tile style="--c:${colors[i%12]};--p:${100*v[i]}%"><div class="row between">${btn(v[i]===1?'✓':'○','update('+i+','+(v[i]===1?0:h.g)+')','check '+(v[i]===1?'done':''))}${(h.g>1?btn('+1','update('+i+',(d.v['+i+']||0)+1)'):'')+btn('···','edit(0,'+i+')')}</div><div onclick="edit(0,${i})" style="cursor:pointer"><b>${esc(h.n)}</b><small>${h.g===1?(v[i]?'Done':'Not yet'):(d.v[i]||0)+' / '+h.g+' '+esc(h.u)}</small></div><svg viewBox="0 0 48 105">${plant(i,v[i])}</svg></div>`).join('')}${btn('⚘  Plant another','edit(0)')}</div></section>
+<div class=stack><section class=water><h2>Drink water</h2><small>${d.v[0]||0} of ${db.h[0].g} glasses</small><div class=glass><div style="--level:${100-100*v[0]}%">${seq(7,i=>'<i style="left:'+(12+i*12)+'%;animation-delay:-'+i*.43+'s"></i>')}</div></div><div class=row>${btn('−','update(0,(d.v[0]||0)-1)')}${btn('＋  Pour a glass','update(0,(d.v[0]||0)+1)','blue')}</div></section>
+<section><h2>How do you feel?</h2><div class="faces row between">${['Rough','Low','Okay','Good','Great'].map((s,i)=>btn(['😞','🙁','😐','🙂','😁'][i]+'<small>'+s+'</small>','d.mood='+i+';render()',d.mood===i?'chosen':'')).join('')}</div><p>How’s your energy?</p><input aria-label=Energy type=range value="${d.energy??50}" oninput="d.energy=+this.value;save()"></section></div>
+<section><div class="row between"><h2>Top 3 today</h2>${d.tasks.length<3?btn('＋','edit(1)'):''}</div>${d.tasks.map(([n,y],i)=>`<div class="task row ${!y&&i===0?'on':''}">${btn(y?'✓':i+1,'d.tasks['+i+'][1]=!d.tasks['+i+'][1];render()','on')}<span style="text-decoration:${y?'line-through':'none'}">${esc(n)}</span>${btn('···','edit(1,'+i+')','on')}</div>`).join('')||'<p>Add your first priority for the day.</p>'}</section>
+<section class="wide sky" id=Schedule><div class="row between"><h2>This week</h2><div class=row>${btn('‹','go(shift(-7))')}<small>${day}</small>${btn('›','go(shift(7))')}</div>${btn('＋ Event','edit(2)')}</div><div class=week>${seq(7,i=>{let k=shift(i-start);return `<div ondragover="event.preventDefault()" ondrop="moveEvent(event,'${k}')">${btn('Mon Tue Wed Thu Fri Sat Sun'.split(' ')[i]+' '+k.slice(-2),"go('"+k+"')",day===k?'on':'')}${(db.days[k]?.events||[]).map(([time,n],j)=>`<button draggable=true ondragstart="event.dataTransfer.setData('text/plain','${k}:${j}')" onclick="go('${k}');edit(2,${j})">${time}<br>${esc(n)}</button>`).join('')}</div>`})}</div></section>
+<section class=breath><h2>Breathe</h2><button class=orb id=orb onclick="begin()">Begin</button>${[1,3,5,10].map(n=>btn(n+' min','begin('+n+')')).join('')}</section>
+<section class=wide id=Progress><h2>Consistency, last 37 weeks</h2><div class=heat>${seq(259,i=>{let k=shift(i-258),a=db.days[k]?.v||[],p=db.h.filter((h,j)=>a[j]>=h.g).length;return `<button title="${k} · ${p} done" style="background:rgba(var(--heat),${.08+.92*p/v.length})" onclick="go('${k}');scrollTo(0,0)"></button>`})}</div></section>
+<section><h2>Life balance</h2>${groups.map((g,i)=>{let a=v.filter((_,j)=>db.h[j].c===i),p=Math.round(100*a.reduce((s,x)=>s+x,0)/(a.length||1));return `<p>${g} · ${p}%</p><div style="height:11px;border-radius:10px;background:linear-gradient(90deg,${['#cd865f','#a38db5','#c9a35f'][i]} ${p}%,#efe7dc ${p}%)"></div>`}).join('')}</section>
+<section id=Books><div class="row between"><h2>Bookshelf</h2>${btn('＋','edit(3)')}</div><div class=shelf>${db.books.map(([n,p,g],i)=>`<button style="background:${colors[i%12]}" onclick="edit(3,${i})">${esc(n)} · ${Math.round(p/g*100)}%</button>`).join('')||'Add a book to track your reading.'}</div></section>
+<section id=Money><div class="row between"><h2>Money</h2>${btn('＋','edit(4)')}</div><p><small>${day.slice(0,7)} · Monthly totals</small><div class=summary>${totals()}</div>Daily net　<b>${d.money.reduce((s,x)=>s+x[1],0).toFixed(2)}</b></p>${d.money.map(([n,x],i)=>btn(esc(n)+'　'+x.toFixed(2),'edit(4,'+i+')')).join(' ')}</section>
+<section class=full id=Journal><h2>Journal</h2><p>${day} · Saves as you type</p><textarea placeholder="What do you want to remember about today?" oninput="d.note=this.value;save()">${esc(d.note||'')}</textarea></section><section class="full row between"><small>${demo?'Demo entries':'Local planner'} · ${desktopDB?'SQLite on this PC':storageOK?'Saved in this browser':'Temporary session'}</small><div class=row>${btn('Export backup','backup()')}${btn('Settings','settings()')}</div></section>`
+notifyStorage()
+tick()
+for(const a of document.getAnimations?.()||[]){
+ if(phases.has(a.animationName))a.currentTime=phases.get(a.animationName)
+}
+document.querySelectorAll('.tile').forEach((t,i)=>{t.querySelector('button').title='Toggle '+db.h[i].n;t.querySelectorAll('button')[t.querySelectorAll('button').length-1].title='Edit '+db.h[i].n})
+}
+function moveEvent(e,k){e.preventDefault();let [from,j]=e.dataTransfer.getData('text/plain').split(':');if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d+$/.test(j)||!db.days[from]?.events?.[j]||from===k)return;((db.days[k]??={}).events??=[]).push(db.days[from].events.splice(j,1)[0]);db.days[k].events.sort();render()}
+
+function tick(){
+let o=$('orb'),left=Math.ceil((until-Date.now())/1000)
+if(left<=0){if(until)tell('Breathing session complete');until=0;clearInterval(timer);o.classList.remove('running');o.textContent='Begin';return}
+if(!o.classList.contains('running')){
+ o.style.animationDelay=-(duration*1000-until+Date.now())+'ms'
+ o.classList.add('running')
+}o.innerHTML=((duration-left)%8<4?'Inhale':'Exhale')+'<br>'+left+'s · Stop'
+}
+function begin(n){clearInterval(timer);let orb=$('orb');orb.classList.remove('running');void orb.offsetWidth;if(!n&&until){until=0;tick();return}duration=(n||1)*60;until=Date.now()+duration*1000;timer=setInterval(tick,250);tick()}
+function totals(){let plus=0,minus=0;for(let [k,r] of Object.entries(db.days))if(k.startsWith(day.slice(0,7)))for(let [,x] of r.money||[])if(x>0)plus+=x;else minus-=x
+return ['Income','Spent','Net'].map((n,i)=>'<span>'+n+'<b>'+[plus,minus,plus-minus][i].toFixed(2)+'</b></span>').join('')}
+function menu(title,items){$('editor').onsubmit=e=>e.preventDefault();$('editor').innerHTML='<h2>'+title+'</h2><div class=row>'+items.map(([n,a])=>btn(n,"document.getElementById('box').close();"+a)).join('')+btn('Close',"document.getElementById('box').close()","on")+'</div>';$('box').showModal()}
+function quick(){menu('Add to your planner',['Habit','Priority','Event','Book','Transaction'].map((n,i)=>[n,'edit('+i+')']).filter(([n])=>n!=='Priority'||d.tasks.length<3))}
+function settings(){menu(demo?'Demo settings':'My planner',[...demo?[]:[[desktopDB?'Database':'Save to PC','diskPanelUI()'],['Profiles','profilePanel()'],['History','historyPanel()']],['Time of day','themes()'],['Check all six modes','runReview()'],['Edit name','edit(5)'],['Export backup','backup()'],...demo?[]:[['Restore backup',"document.getElementById('restore').click()"]],[demo?'Return to planner':'View demo','switchMode()']])}
+function backup(){let a=document.createElement('a');a.download=(demo?'Demo':'Planner-'+(db.name||'Personal').replace(/[^a-z0-9_-]/gi,'_'))+'-'+today()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+let folder=null,remembered=null,revision=null,writing=false,queued=false,diskError='',diskReady=false,linkStore=null
+const dbFile='SoftHour-Database.json',previousFile='SoftHour-Previous.json'
+function diskStatus(){
+ if(desktopDB)return sqlVersion?"Database":"Import profiles"
+ if(writing||queued)return 'Saving to PC…'
+ if(diskError)return 'PC save paused'
+ if(folder&&diskReady)return '✓ Saved to PC'
+ return remembered?'Reconnect folder':'Save to PC'
+}
+function diskUI(){
+ const b=$('pcSave')
+ if(b){b.textContent=diskStatus();b.classList.toggle?.('on',!!diskError)}
+}
+function packAll(){
+ return JSON.stringify({format:'SoftHour-1',owner,updated:new Date().toISOString(),profiles:Array.from(accounts.values(),r=>({id:r.id,theme:r.theme,data:JSON.parse(r.value)}))})
+}
+function unpackAll(text){
+ const file=JSON.parse(text)
+ if(file.format!=='SoftHour-1'||!Array.isArray(file.profiles)||!file.profiles.length)throw Error('Not a planner database.')
+ const found=new Map()
+ for(const {id,theme,data} of file.profiles){
+  if(typeof id!=='string'||! /^(main|[a-f0-9-]{1,64})$/.test(id)||found.has(id)||!Number.isInteger(theme)||theme< -1||theme>5)throw Error('Invalid profile.')
+  validateProfile(data)
+  found.set(id,{id,name:data.name,theme,value:JSON.stringify(data),stamp:Date.now()})
+ }
+ if(!found.has(file.owner))throw Error('Missing profile.')
+ return {found,selected:file.owner}
+}
+function downloadAll(){
+ const a=document.createElement('a')
+ a.download='SoftHour-All-'+today()+'.json'
+ a.href=URL.createObjectURL(new Blob([packAll()],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+async function readDisk(dir,name){
+ try{return await (await (await dir.getFileHandle(name)).getFile()).text()}
+ catch(e){if(e.name==='NotFoundError')return null;throw e}
+}
+async function writeDisk(dir,name,text){
+ const f=await dir.getFileHandle(name,{create:true})
+ const stream=await f.createWritable()
+ try{await stream.write(text);await stream.close()}catch(e){try{await stream.abort()}catch{}throw e}
+ if(await readDisk(dir,name)!==text)throw Error('File verification failed.')
+}
+function pauseDisk(e){
+ diskReady=false;diskError=e.message||'Folder access unavailable.'
+ folder=null;queued=false;diskUI()
+ tell('PC save paused. Open Save to PC to reconnect.')
+}
+async function flushDisk(){
+ if(!folder||review)return
+ queued=true
+ if(writing)return
+ writing=true;diskUI()
+ try{
+ while(queued){
+  queued=false
+  const dir=folder,body=packAll()
+  const commit=async()=>{
+   const current=await readDisk(dir,dbFile)
+   if(current!==revision)throw Error('The file changed outside this tab. Reconnect to review it.')
+   if(current!==null){
+    unpackAll(current)
+    await writeDisk(dir,previousFile,current)
+   }else if(await readDisk(dir,previousFile)!==null)throw Error('Only a previous copy was found. Import it before creating a new database in a new folder.')
+   await writeDisk(dir,dbFile,body)
+   revision=body;diskReady=true
+  }
+  if(navigator.locks)await navigator.locks.request('SoftHour-save',commit)
+  else await commit()
+ }
+ }catch(e){pauseDisk(e)}
+ finally{writing=false;diskUI()}
+}
+async function rememberFolder(dir){
+ remembered=dir
+ if(!linkStore)return
+ try{
+ const store=linkStore.transaction('settings','readwrite').objectStore('settings')
+ if(dir)store.put(dir,'folder');else store.delete('folder')
+ }catch{}
+}
+async function recallFolder(){
+ try{
+ linkStore=await new Promise((ok,no)=>{
+ const req=indexedDB.open('SoftHourFolderLink',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('settings')
+ req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error)
+ })
+ const read=linkStore.transaction('settings').objectStore('settings').get('folder')
+ read.onsuccess=async()=>{
+ const dir=read.result
+ if(!dir||folder||remembered)return
+ remembered=dir;diskUI()
+ try{
+ if(await dir.queryPermission({mode:'readwrite'})!=='granted')return
+ const raw=await readDisk(dir,dbFile)
+ if(!raw)return
+ const {found}=unpackAll(raw)
+ if(found.size!==accounts.size||Array.from(found).some(([id,r])=>{
+ const current=accounts.get(id)
+ if(!current||r.theme!==current.theme)return true
+ const stored=JSON.parse(r.value),active=JSON.parse(current.value)
+ for(const record of [stored,active])for(const k of Object.keys(record.days))if(!recorded(record.days[k]))delete record.days[k]
+ return JSON.stringify(stored)!==JSON.stringify(active)
+ }))return
+ if(!folder&&remembered===dir){folder=dir;revision=raw;diskReady=true;diskUI()}
+ }catch{}
+ }
+ }catch{}
+}
+function importRows({found,selected}){
+ // Keep conflicting browser records under a distinct profile.
+ const stamp=Date.now()
+ for(const [id,row] of found){
+  const local=accounts.get(id)
+  if(local&&local.value!==row.value){
+   const data=JSON.parse(local.value)
+   if(data.name||data.books.length||Object.values(data.days).some(recorded)||data.h.length!==14){
+    let other=Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16)).join('')
+    data.name=(data.name||'My profile')+' (browser copy)'
+    accounts.set(other,{...local,id:other,name:data.name,value:JSON.stringify(data),stamp})
+   }
+  }
+  accounts.set(id,row)
+ }
+ if(!desktopDB)for(const row of accounts.values()){
+  try{
+   localStorage[keyFor(row.id)]=row.value
+   localStorage['gardenStamp_'+row.id]=String(row.stamp)
+   localStorage['gardenTheme_'+row.id]=String(row.theme)
+  }catch{}
+  if(vault)putAccount(row)
+ }
+ openAccount(selected)
+}
+async function connectPC(reuse=false){
+ if(writing)return
+ let dir
+ try{
+ dir=reuse?remembered:await window.showDirectoryPicker({mode:'readwrite',id:'softhour'})
+ if(!dir||await dir.requestPermission({mode:'readwrite'})!=='granted')throw Error('Please allow folder access to save changes.')
+ const raw=await readDisk(dir,dbFile)
+ if(raw!==null){
+  const rows=unpackAll(raw)
+  if(!confirm('Load '+rows.found.size+' profile(s) from '+dir.name+'? Different browser entries will be kept in separate profiles. Future changes will save to this folder.'))return
+  importRows(rows)
+ }
+ folder=dir;revision=raw;diskError='';diskReady=false
+ await rememberFolder(dir)
+ await flushDisk()
+ if(diskReady)tell('All profiles saved and verified on this PC.')
+ }catch(e){if(e.name!=='AbortError')pauseDisk(e)}
+ finally{if($('diskPanel').open)diskPanelUI()}
+}
+async function restoreAll(input){
+ try{
+ const data=unpackAll(await input.files[0].text())
+ if(confirm('Import all profiles? Conflicting entries will be kept as separate browser copies.')){
+ importRows(data);$('diskPanel').close();tell(desktopDB?'Profiles loaded. Check the SQLite save status.':'Profiles loaded. Connect a folder for automatic PC saves.')
+ }
+ }catch{alert('Select a valid all-profiles database or previous copy. For a single profile, use Settings → Restore backup.')}
+ finally{input.value=''}
+}
+function diskPanelUI(){
+ if(desktopDB)return sqlPanel()
+ const box=$('diskPanel'),supported=!!window.showDirectoryPicker
+ box.innerHTML=`<div class="row between"><h2>Save to PC</h2><button onclick="$('diskPanel').close()">Close</button></div>
+ <p><b>${esc(diskStatus())}</b> · ${accounts.size} profile(s)</p>
+ ${diskError?'<p>'+esc(diskError)+'</p>':''}
+ ${folder?'<p>Folder · '+esc(folder.name)+'</p>':''}
+ <p>${supported?'Choose a dedicated local folder. The planner saves all profiles in <b>SoftHour-Database.json</b> and keeps one previous copy. After clearing browser data, choose that same folder to load your history.':'Automatic folder saving needs desktop Chrome or Edge. Download a fresh copy after changes and import it to recover your profiles.'}</p>
+ <div class=row>${writing?'Saving…':folder?btn('Save now','flushDisk().then(diskPanelUI)','on')+btn('Disconnect','disconnectPC()'):((remembered?btn('Reconnect','connectPC(true)','on'):'')+(supported?btn('Choose folder','connectPC()','on'):'')+btn('Import all profiles',"$('allFile').click()"))}
+ ${btn('Download all profiles','downloadAll()')}</div>
+ <p><small>Files contain unencrypted journal and financial records. Use a private folder. Wait for “Saved to PC” before clearing storage or closing this tab.</small></p>`
+ if(!box.open)box.showModal()
+}
+function disconnectPC(){
+ if(writing)return
+ folder=null;revision=null;diskReady=false;diskError='';rememberFolder(null);diskUI();diskPanelUI()
+}
+
+function validateProfile(b){
+const str=x=>typeof x==='string',num=x=>Number.isFinite(x)&&x>=0,arr=(a,test)=>Array.isArray(a)&&a.every(x=>Array.isArray(x)&&test(...x))
+if(!str(b.name)||!Array.isArray(b.h)||!b.h.length||!b.h.every(h=>str(h.n)&&str(h.u)&&num(h.g)&&h.g>0&&[0,1,2].includes(h.c))||!arr(b.books,(n,p,g)=>str(n)&&num(p)&&num(g)&&g>0)||!b.days||typeof b.days!=='object'||Array.isArray(b.days))throw Error()
+for(let [k,r] of Object.entries(b.days)){
+if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!r||typeof r!=='object'||Array.isArray(r)||!Array.isArray(r.v??[])||!(r.v??[]).every(x=>x===null||num(x))||!num(r.energy??0)||!str(r.note??'')||!arr(r.tasks??[],(n,y)=>str(n)&&typeof y==='boolean')||!arr(r.money??[],(n,v)=>str(n)&&Number.isFinite(v))||!arr(r.events??[],(t,n)=>/^\d\d:\d\d$/.test(t)&&str(t)&&str(n)))throw Error()
+}
+}
+async function loadBackup(input){
+try{
+let b=JSON.parse(await input.files[0].text());validateProfile(b)
+if(confirm('Replace personal records with this backup? Your previous records will be retained in this browser as gardenPrevious.')){const prior=JSON.stringify(db);if(!desktopDB)localStorage['gardenPrevious_'+owner]=prior;db=b;storageOK=true;$('warning').hidden=true;go(today());tell('Backup restored')}
+}catch{alert('Unable to restore. Choose a valid planner backup and check available storage.')}finally{input.value=''}
+}
+function edit(type,i=-1){
+let a=[db.h,d.tasks,d.events,db.books,d.money,[]][type],x=a[i],h=x||{},field=(l,k,v='',attr='required')=>`<label>${l}<input name="${k}" value="${esc(v)}" ${attr}></label>`,pos='required type=number min=1',num='required type=number min=0'
+$('editor').innerHTML='<h2>'+['Habit','Priority','Event','Book','Transaction','Profile'][type]+'</h2>'+field(type===5?'Your name':'Name', 'titleText',type===5?db.name:type===0?h.n:x?.[type===2?1:0],type===5?'maxlength=24':type===0&&i===0?'readonly':'required maxlength=80')+
+[type===0?field('Daily goal','goal',h.g||1,pos)+field('Unit','unit',h.u,i===0?'readonly':'')+field('Progress today','amount',d.v[i]||0,num)+'Category<select name=cat>'+groups.map((g,j)=>'<option '+(h.c===j?'selected':'')+'>'+g+'</option>').join('')+'</select>':'','',field('Date','when',day,'type=date required')+field('Time','time',x?.[0]||'09:00','required type=time'),field('Pages read','amount',x?.[1]||0,num)+field('Total pages','goal',x?.[2]||100,pos),field('Amount (negative for spending)','amount',x?.[1],'required type=number step=.01'),''][type]+
+'<div class=row><button class=on>Save</button><button type=button onclick="document.getElementById(\'box\').close()">Cancel</button>'+(x&&(type||i)?'<button type=button id=remove>Delete</button>':'')+'</div>'
+function finish(){$('box').close();render()}
+if($('remove'))$('remove').onclick=()=>{if(!confirm(type===0?'Remove habit? Logged amounts will remain in History.':'Delete this item?'))return;if(!type)Object.values(db.days).forEach(r=>{if(r.v?.[i]>0){if(!Array.isArray(r.archived))r.archived=[];r.archived.push(a[i].n+' · '+r.v[i]+' / '+a[i].g+' '+a[i].u)}r.v?.splice(i,1)});a.splice(i,1);finish()}
+$('editor').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),n=f.titleText.trim(),g=+f.goal,p=+f.amount,j=i<0?a.length:i
+if(!n&&type!==5)return alert('Enter a name to continue.')
+if(type===3&&p>g)return alert('Pages read cannot exceed the total.')
+if(type===5){if(!demo&&Array.from(accounts.values()).some(a=>a.id!==owner&&(a.name||'My profile').toLowerCase()===(n||'My profile').toLowerCase()))return alert('This name is already in use.');db.name=n}
+else a[j]=[{n,g,u:f.unit,c:groups.indexOf(f.cat)},[n,x?.[1]||false],[f.time,n],[n,p,g],[n,p]][type]
+if(!type){$('box').close();update(j,p);return}
+if(type===2){a.sort();if(f.when!==day){let pos=a.findIndex(z=>z[0]===f.time&&z[1]===n);let dest=(db.days[f.when]??={}).events??=[];dest.push(a.splice(pos,1)[0]);dest.sort();day=f.when}}
+finish()}
+$('box').showModal()}
+const phasesList=[
+['Midnight',0,'#070e23','#264569','☾'],['Early morning',5,'#bab6ed','#ffc79c','◒'],['Morning',8,'#83c7f3','#fff6d4','☀'],['Noon',12,'#55b8ec','#dcfbff','☀'],['Evening',17,'#493b69','#ff9668','◓'],['Night',20,'#192347','#777ab2','☾']]
+function startPreview(){$('themeMenu').close();runReview()}
+function stopReview(){
+ if(!review)return
+ let snapshot=review
+ review=null
+ clearInterval(timer)
+ ;({db,day,demo,preference,until,duration}=snapshot)
+ for(let id of ['app','rail'])$(id).inert=false
+ $('reviewBar').hidden=true
+ clearTimeout(toastId);$('toast').textContent=''
+ syncTheme();render()
+ if(until)timer=setInterval(tick,250)
+ window.scrollTo({top:snapshot.scroll,behavior:'instant'})
+}
+async function runReview(){
+ if(review)return
+ const original=review={db,day,demo,preference,until,duration,scroll:window.scrollY}
+ const pause=ms=>new Promise(done=>setTimeout(done,ms))
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const results=[]
+ try{
+ clearInterval(timer);until=0;demo=true;day=today()
+ for(let id of ['app','rail'])$(id).inert=true
+ $('reviewBar').hidden=false
+ for(let i of [1,2,3,4,5,0]){
+  const name=phasesList[i][0],issues=new Set()
+  $('reviewTitle').textContent=name+' · '+(results.length+1)+' of 6'
+  $('reviewStep').value=results.length
+  preference=i;syncTheme();init()
+  window.scrollTo({top:0,behavior:'instant'})
+  await pause(950);if(review!==original)return
+  const q=s=>document.querySelector(s)
+  const check=(v,label)=>{if(!v)issues.add(label)}
+  const playing=(el,animation)=>el&&el.getAnimations().some(a=>(!animation||a.animationName===animation)&&a.playState==='running')
+  const night=i===0||i===5
+  check(document.documentElement.classList.contains('dark')===(i>=4||i===0),'dark palette')
+  check(+getComputedStyle(q('.moon')).opacity===(night?1:0)&&+getComputedStyle(q('.sun')).opacity===(night?0:1),'sun and moon')
+  check(document.documentElement.scrollWidth<=innerWidth+2,'page width')
+  for(let el of document.querySelectorAll('.tile,.faces,header,.summary,.task')){
+   check(el.scrollWidth<=el.clientWidth+2,'overflow in '+(el.className||el.tagName))
+  }
+  if(!reduced){
+   for(let [selector,key] of [['#Home>svg>g','float'],['#Home>svg>path[opacity]','drift'],['#Home>svg>g~g','sway'],['.glass i','rise'],['.glass div:before','wave']]){
+    if(key==='wave')check(getComputedStyle(q('.glass div'),'::before').animationName==='wave',key)
+    else check(playing(q(selector),key),key)
+   }
+   if(night)check(playing(q('.stars circle'),'gleam'),'stars')
+  }
+  update(0,8)
+  check(d.v[0]===8&&q('.tile .done'),'water total')
+  if(!reduced){check(playing(q('.glass div')),'water fill');check(playing(q('.tile svg')),'bloom')}
+  await pause(820);if(review!==original)return
+  $('Habits').scrollIntoView({behavior:'instant'})
+  update(0,4)
+  await pause(800);if(review!==original)return
+  q('.faces button:last-child').click()
+  check(d.mood===4,'mood')
+  q('.task button').click()
+  check(d.tasks[0][1],'priority')
+  check(document.querySelectorAll('.week>div').length===7&&document.querySelectorAll('.week button[draggable]').length===3,'calendar')
+  $('Schedule').scrollIntoView({behavior:'instant'})
+  begin(1)
+  await pause(1200);if(review!==original)return
+  if(!reduced)check(playing($('orb'),'breathe'),'breathing')
+  begin()
+  check(document.querySelectorAll('.heat button').length===259,'consistency chart')
+  check(document.querySelectorAll('.shelf button').length===3,'bookshelf')
+  check($('Money').textContent.includes('-12.00'),'money')
+  $('Journal').scrollIntoView({behavior:'instant',block:'end'})
+  q('textarea').value='Sample entry';q('textarea').dispatchEvent(new Event('input'))
+  check(d.note==='Sample entry','journal')
+  for(let j=0;j<6;j++){edit(j);check($('box').open&&!!q('#editor input'),'editor '+(j+1));$('box').close()}
+  results.push(name+' — '+(issues.size?'Check '+[...issues].join(', '):'Checks passed'))
+  $('reviewStep').value=results.length
+  await pause(950);if(review!==original)return
+ }
+ }catch(error){results.push('Preview interrupted — '+error.message)}
+ finally{if(review===original)stopReview()}
+ if($('reviewBar').hidden&&(results.length===6||results.at(-1)?.startsWith('Preview interrupted'))){
+  $('report').innerHTML='<h2>Preview results</h2><p>Automatic checks on this screen cover layout, selected controls and '+(reduced?'static scenes. Motion is reduced on this device.':'animation playback states.')+'</p><ul>'+results.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><button class=on onclick="this.closest(\'dialog\').close()">Done</button>'
+  $('report').showModal()
+ }
+}
+function phaseAt(hour){return phasesList.reduce((p,item,i)=>hour>=item[1]?i:p,0)}
+let preference=-1,activePhase=-1,clockDay=today()
+try{let raw=localStorage.gardenTheme;if(/^[0-5]$/.test(raw))preference=Number(raw)}catch{}
+function phaseLabel(){return phasesList[activePhase][4]+' '+phasesList[activePhase][0]+(preference===-1?' · Auto':'')+' ▾'}
+function greeting(){return ['Good evening','Good morning','Good morning','Good afternoon','Good evening','Good evening'][activePhase]}
+function syncTheme(now=new Date()){
+ activePhase=preference<0?phaseAt(now.getHours()):preference
+ let root=document.documentElement
+ if(!root)return
+ root.dataset.phase=String(activePhase)
+ root.classList.toggle('dark',activePhase===0||activePhase>=4)
+ if($('modeButton'))$('modeButton').textContent=phaseLabel()
+ if($('salute'))$('salute').textContent=greeting()
+}
+function chooseTheme(value){
+ preference=value
+ try{if(!demo){if(!desktopDB&&owner==='main')localStorage.gardenTheme=String(value);save()}}catch{tell('Theme applied for this session')}
+ syncTheme()
+ $('themeMenu').close()
+}
+function themes(){
+ let m=$('themeMenu')
+ const hour=h=>(h%12||12)+(h>=12?' PM':' AM')
+ m.innerHTML='<div class="row between"><h2>Time of day</h2>'+btn('Close',"document.getElementById(\'themeMenu\').close()")+'</div><p>Auto follows your local clock. Choose a scene to keep it on until you select Auto again.</p><div class=picks><button aria-pressed="'+(preference<0)+'" onclick="chooseTheme(-1)"><b>Auto · '+phasesList[phaseAt(new Date().getHours())][0]+'</b></button>'+phasesList.map(([name,h,a,b],i)=>'<button aria-pressed="'+(preference===i)+'" onclick="chooseTheme('+i+')"><span class=swatch style="--a:'+a+';--b:'+b+'"></span><b>'+name+'</b><small>'+hour(h)+' – '+hour(phasesList[(i+1)%6][1])+'</small></button>').join('')+'</div>'
+ m.innerHTML+='<p><button class="on" onclick="startPreview()">Check all six modes</button></p>'
+ m.showModal()
+}
+function clockCheck(){if(review||!db)return
+ syncTheme()
+ let next=today()
+ if(next!==clockDay&&!document.querySelector('dialog[open],textarea:focus,input:focus')){
+  if(day===clockDay)go(next)
+  clockDay=next
+ }
+}
+syncTheme()
+if(desktopDB||typeof window!=='undefined'&&window.location)startAccounts();else init()
+if(document.documentElement){
+ setInterval(clockCheck,15000)
+ document.addEventListener('visibilitychange',clockCheck)
+ window.addEventListener('focus',clockCheck)
+ window.addEventListener('beforeunload',e=>{if(writing||queued||(desktopDB&&diskError)){e.preventDefault();e.returnValue=true}})
+}
+</script></html>
+
