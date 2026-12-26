@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.db
+*.log
+*.pem
+*.key
+SoftHour*.json
+Planner*.json
+backups/
+Planner Data/
+.DS_Store
+Thumbs.db

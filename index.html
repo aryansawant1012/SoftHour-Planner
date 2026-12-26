@@ -68,13 +68,14 @@ header>svg>path:not([opacity]),header>svg>rect:not(:first-of-type),header>svg>g~
 #diskPanel{width:min(94vw,500px);line-height:1.55}#diskPanel button{margin-block:3px}#pcSave{color:var(--accent)}#pcSave.on{color:var(--ink);outline:2px solid #e39664}
 [hidden]{display:none!important}#gate{width:min(430px,94vw);margin:8vh auto 30px;overflow:hidden;padding:0}#gate form{padding:26px}#gate input{display:block;width:100%;margin:7px 0 19px;padding:13px 15px}#gate h1{font-size:36px;letter-spacing:-1px}#gate p{line-height:1.5}#gate .on{width:100%;padding:13px}#gate label{font-size:14px;font-weight:600}#gate .scene{background:radial-gradient(circle at 70% 39%,#fff3bc 0 22px,transparent 23px),radial-gradient(ellipse 95% 44% at 84% 109%,#39785c 0 99%,transparent 100%),radial-gradient(ellipse 84% 42% at 12% 104%,#79aa78 0 99%,transparent 100%),linear-gradient(var(--top),var(--edge));height:147px;display:flex;align-items:end;justify-content:space-around;color:#fff7ce;font-size:32px;padding-bottom:12px}#gateMsg{min-height:45px;font-size:14px}
 </style>
-<section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label hidden id=codeBlock>Email code<input id=loginCode inputmode=numeric autocomplete=one-time-code placeholder="Enter your code"></label><button class=on id=loginSubmit>Send sign-in link</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
+<section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label hidden id=codeBlock>Email code<input id=loginCode inputmode=numeric autocomplete=one-time-code placeholder="Enter your code"></label><button class=on id=loginSubmit>Send sign-in link</button><button type=button hidden id=sendAgain style="margin-top:12px">Use another email or resend</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
 <script>
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),today=()=>dateKey(new Date())
 let day=today(),demo=false,db,d,timer,review=null
 let storageOK=true
 const colors=['#accfe9','#edb9a6','#b4b8df','#b6cebc','#e0c6ac','#b3c5d8','#f2cbb8','#dcbcd0','#c9d8ba','#efaab8','#ead7b9','#c4dacf'],groups=['Body','Mind','Life']
 const desktopDB=false
+let unlocking=null,rerun=false,pendingWrite='',remoteWaiting=false
 let client,uid,base=null,rev=0,dirty=false,busy=false,loaded=false,applying=false,delay,change=0,statusText='Connecting…',needsRender=false
 const canonical=v=>JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x)
 const equal=(a,b)=>canonical(a)===canonical(b)
@@ -89,10 +90,20 @@ function state(msg){statusText=msg;notifyStorage();if($('cloudStatus'))$('cloudS
 function snapshot(){
  return {format:'SoftHour-1',owner:accounts.has(owner)?owner:accounts.keys().next().value,profiles:[...accounts.values()].map(r=>({id:r.id,theme:r.theme,data:JSON.parse(r.value)}))}
 }
+function cachePending(doc){
+ const payload=JSON.stringify({base,doc})
+ localStorage['pending:'+uid]=payload
+ pendingWrite=payload
+}
+function clearMyPending(){
+ const key='pending:'+uid
+ if(localStorage[key]===pendingWrite)localStorage.removeItem(key)
+ localStorage['migrated:'+uid]='yes'
+}
 function stage(){
  if(!loaded||applying||demo||review)return
  dirty=true;change++
- try{localStorage['pending:'+uid]=JSON.stringify({base,doc:snapshot()});state('Saving…')}catch{state('Keep this tab open until synced')}
+ try{cachePending(snapshot());state('Saving…')}catch{state('Keep this tab open until synced')}
  clearTimeout(delay);delay=setTimeout(syncNow,420)
 }
 function save(){
@@ -130,6 +141,9 @@ function reconcile(old,local,remote){
   function merge(a,b,c){
    if(equal(a,b)||equal(b,c))return c
    if(equal(a,c))return b
+   if(Array.isArray(a)&&Array.isArray(b)&&Array.isArray(c)&&a.length===b.length&&b.length===c.length&&a.every(x=>x===null||typeof x==='number')){
+    return a.map((v,i)=>merge(v,b[i],c[i]))
+   }
    if([a??{},b,c].every(x=>x&&typeof x==='object'&&!Array.isArray(x))){
     let obj={}
     for(const k of new Set([...Object.keys(b),...Object.keys(c)])){
@@ -163,7 +177,8 @@ function refreshView(){
 }
 function editing(){return review||demo||document.querySelector('dialog[open],textarea:focus,input:focus')}
 async function syncNow(){
- if(!loaded||busy||review||demo)return
+ if(!loaded||review||demo)return
+ if(busy){rerun=true;return}
  refreshView()
  busy=true
  try{
@@ -173,12 +188,13 @@ async function syncNow(){
  if(n!==change||review||demo)return
  const remote=result.data
  if((remote?.revision||0)!==rev){
-  if(editing()){state('Finish editing to merge updates');return}
+  if(editing()){remoteWaiting=true;state('Finish editing to merge updates');return}
+  remoteWaiting=false
   const merged=dirty?reconcile(base,snapshot(),remote?.content):remote?.content
   if(!merged)throw Error('Missing cloud record')
   replaceState(merged)
   base=remote?.content||null;rev=remote?.revision||0
-  if(dirty)try{localStorage['pending:'+uid]=JSON.stringify({base,doc:merged})}catch{}
+  if(dirty)try{cachePending(merged)}catch{}
  }
  if(!dirty){state('✓ Synced');return}
  const doc=snapshot()
@@ -192,13 +208,13 @@ async function syncNow(){
  rev=saved.data.revision;base=doc
  if(n===change){
  dirty=false
- try{localStorage.removeItem('pending:'+uid);localStorage['migrated:'+uid]='yes'}catch{}
+ try{clearMyPending()}catch{}
  state('✓ Synced')
  }else{
- try{localStorage['pending:'+uid]=JSON.stringify({base,doc:snapshot()})}catch{}
+ try{cachePending(snapshot())}catch{}
  }
  }catch(err){state(dirty?'Unsynced · Retrying':'Connection interrupted · Retrying')}
- finally{busy=false;if(dirty&&navigator.onLine&&!editing()){clearTimeout(delay);delay=setTimeout(syncNow,2000)}}
+ finally{busy=false;if(rerun){rerun=false;clearTimeout(delay);delay=setTimeout(syncNow,100)}else if(dirty&&navigator.onLine&&!editing()){clearTimeout(delay);delay=setTimeout(syncNow,2000)}}
 }
 async function legacy(){
  let rows=new Map()
@@ -221,6 +237,12 @@ async function legacy(){
 }
 async function unlock(session){
  if(loaded||!session)return
+ if(unlocking)return unlocking
+ unlocking=openSession(session)
+ try{await unlocking}finally{unlocking=null}
+}
+async function openSession(session){
+ if(loaded||!session)return
  uid=session.user.id
  $('gateMsg').textContent='Checking your planner…'
  try{
@@ -239,8 +261,17 @@ async function unlock(session){
  owner=doc.owner
  if(!base){
  const initial=await client.from('planner_state').insert({content:doc,user_id:uid}).select('revision,content').single()
- if(initial.error||!equal(initial.data?.content,doc))throw Error()
- base=initial.data.content;rev=initial.data.revision
+ if(initial.error?.code==='23505'){
+  const winner=await client.from('planner_state').select('content,revision').eq('user_id',uid).single()
+  if(winner.error||!winner.data)throw Error()
+  base=winner.data.content;rev=winner.data.revision
+  const additions=doc.profiles.filter(useful)
+  doc=structuredClone(base)
+  for(const p of additions)addSeparate(doc.profiles,p,'From this device')
+ }else{
+  if(initial.error||!equal(initial.data?.content,doc))throw Error()
+  base=initial.data.content;rev=initial.data.revision
+ }
  }
  replaceState(doc)
  loaded=true
@@ -249,6 +280,9 @@ async function unlock(session){
  else{state('✓ Synced');try{localStorage['migrated:'+uid]='yes'}catch{}}
  client.channel('planner-'+uid).on('postgres_changes',{event:'*',schema:'public',table:'planner_state',filter:'user_id=eq.'+uid},()=>syncNow()).subscribe()
  setInterval(()=>{if(!document.hidden)syncNow()},20000)
+ const resume=()=>{if(remoteWaiting||dirty||needsRender)setTimeout(()=>{if(!editing())syncNow()},100)}
+ document.addEventListener('focusout',resume)
+ document.addEventListener('close',resume,true)
  window.addEventListener('online',syncNow)
  window.addEventListener('focus',syncNow)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()})
@@ -256,28 +290,35 @@ async function unlock(session){
 }
 async function signOutPlanner(){
  if(dirty||busy){await syncNow();if(dirty||busy)return tell('Wait for sync or export your changes before signing out.')}
- await client.auth.signOut({scope:'local'})
- location.reload()
+ const {error}=await client.auth.signOut({scope:'local'})
+ if(error)return tell('Sign-out failed. Check your network and try again.')
+ loaded=false;location.reload()
 }
 async function connectAuth(){
  try{
  client=window.supabase.createClient('https://jriumqjgamhlbxlorzdb.supabase.co','sb_publishable_aGSkYunhU2dewXntCrJlOw_0iQgFb5j',{auth:{detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}})
  const {data}=await client.auth.getSession()
  client.auth.onAuthStateChange((event,session)=>{
+ if(event==='SIGNED_IN'&&session&&!loaded)setTimeout(()=>unlock(session),0)
  if(loaded&&(event==='SIGNED_OUT'||(session&&session.user.id!==uid))){loaded=false;location.reload()}
  })
  if(data.session)await unlock(data.session)
  else $('gateMsg').textContent='Sign in with your account email to access your planner.'
+ $('sendAgain').onclick=()=>{
+ $('loginCode').required=false;$('loginCode').value='';$('sendAgain').hidden=true;$('codeBlock').hidden=true
+ $('loginSubmit').textContent='Send sign-in link';$('gateMsg').textContent='Check your email address before requesting another link.'
+ }
  $('signForm').onsubmit=async e=>{
  e.preventDefault()
  const email=$('loginEmail').value.trim()
  const token=$('loginCode').value.trim()
  $('loginSubmit').disabled=true
+ $('gateMsg').textContent=token?'Checking code…':'Requesting sign-in link…'
  try{
  if(!token){
  const sent=await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/'}})
  if(sent.error)throw sent.error
- $('codeBlock').hidden=false;$('loginSubmit').textContent='Verify code'
+ $('codeBlock').hidden=false;$('loginSubmit').textContent='Verify code';$('loginCode').required=true;$('sendAgain').hidden=false
  $('gateMsg').textContent='Check your inbox. Follow the sign-in link or enter the code if one was provided.'
  }else{
  const verified=await client.auth.verifyOtp({email,token,type:'email'})

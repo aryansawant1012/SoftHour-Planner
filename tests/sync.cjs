@@ -1,0 +1,66 @@
+// Run with node tests/sync.cjs. No external services or credentials required.
+const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict')
+const html=fs.readFileSync('index.html','utf8').replaceAll('\r','')
+const source=html.split('<script>')[1].split('</script>')[0].replace('\nconnectAuth()','\n// started by the harness')
+let cloud=null,down=false
+const session={user:{id:'fixture'}}
+function query(data){
+ let match=true
+ return {select(){return this},eq(k,v){if(k==='revision'&&cloud?.revision!==v)match=false;return this},
+ maybeSingle(){
+  if(down)throw Error('offline')
+  if(!match)return {data:null}
+  if(data)cloud=structuredClone(data)
+  return {data:structuredClone(cloud)}
+ },single(){return this.maybeSingle()}}
+}
+async function device(storage={},signed=true){
+ const elements={},events={},timers=new Map()
+ let changed,trigger,focused=false,num=0
+ const api={
+  auth:{getSession:async()=>({data:{session:signed?session:null}}),onAuthStateChange(fn){changed=fn}},
+  from(){return {select:()=>query(),insert:row=>query({...row,revision:1}),update:row=>query(row)}},
+  channel:()=>({on(k,f,fn){trigger=fn;return this},subscribe(){}})
+ }
+ const el=id=>elements[id]??={style:{},classList:{add(){},remove(){},contains(){return false}}}
+ const context=vm.createContext({
+  document:{getElementById:el,querySelectorAll:()=>[],querySelector:()=>focused?{}:null,addEventListener:(k,f)=>events[k]=f},
+  window:{supabase:{createClient:()=>api},addEventListener:(k,f)=>events[k]=f},
+  navigator:{onLine:true},localStorage:storage,structuredClone,crypto:require('node:crypto').webcrypto,
+  setTimeout(fn){timers.set(++num,fn);return num},clearTimeout:id=>timers.delete(id),setInterval(){},clearInterval(){}
+ })
+ const run=text=>vm.runInContext(text,context)
+ const drain=async()=>{const batch=[...timers.values()];timers.clear();for(let f of batch)await f();await new Promise(r=>setImmediate(r))}
+ run(source)
+ await run('connectAuth()')
+ return {run,drain,events,focus(v){focused=v},login:()=>changed('SIGNED_IN',session),live:()=>trigger()}
+}
+;(async()=>{
+ const first=await device({},false)
+ assert.equal(first.run('loaded'),false)
+ first.login();await first.drain()
+ assert.equal(first.run('loaded'),true,'original tab should open after sign-in in another tab')
+ const storage={removeItem(k){delete this[k]}}
+ let second=await device(storage)
+ first.run("d.note='alpha';save()");await first.drain()
+ second.focus(true);await second.live()
+ assert.notEqual(second.run('d.note'),'alpha')
+ second.focus(false);second.events.focusout();await second.drain()
+ assert.equal(second.run('d.note'),'alpha','focus release refreshes a deferred update')
+ first.run("d.note='beta';save()");second.run("d.energy=23;save()")
+ await first.drain();await second.drain();await first.live()
+ assert.equal(first.run('d.energy'),23);assert.equal(second.run('d.note'),'beta')
+ down=true;second.run("d.note='offline';save()");await second.drain()
+ assert.equal(second.run('dirty'),true)
+ down=false;second=await device(storage);await second.drain();await first.live()
+ assert.equal(first.run('d.note'),'offline','pending edit survives client restart')
+ first.run("d.note='one';save()");second.run("d.note='two';save()")
+ await first.drain();await second.drain()
+ assert.equal(cloud.content.profiles.length,2)
+ assert.deepEqual(cloud.content.profiles.map(p=>Object.values(p.data.days)[0].note).sort(),['one','two'])
+ const legacy=await device({gardenData:JSON.stringify({name:'Legacy',h:[{n:'Read',g:1,u:'',c:0}],days:{'2025-01-01':{note:'kept'}},books:[]})})
+ await legacy.drain()
+ assert.equal(cloud.content.profiles.length,3)
+ assert.equal(cloud.content.profiles[2].data.days['2025-01-01'].note,'kept')
+ console.log('PASS: auth event, automatic save, live refresh, deferred edit, merge, retry, conflict copy and migration')
+})().catch(error=>{console.error(error);process.exitCode=1})
