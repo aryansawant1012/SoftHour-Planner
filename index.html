@@ -503,7 +503,7 @@ async function showWidgets(){
  panel.innerHTML=`<div class="row between"><h2>Apps & widgets</h2><button onclick="$('widgets').close()">Close</button></div>
  <p>On iPhone, open this planner in Safari and choose Share → Add to Home Screen. On desktop, use your browser’s Install app menu.</p>
  <div class=row>${installEvent?'<button onclick="installEvent.prompt();installEvent=null;this.hidden=true">Install SoftHour</button>':''}<button onclick="window.open('/?widget=1','SoftHourToday','popup,width=395,height=510')">Open desktop widget</button></div>
- <h3>iPhone Home Screen widget</h3><p>Already paired? Copy the updated script, replace the contents of your existing SoftHour script and run it. Keep your existing key. Choose a wallpaper crop for a glass effect. The landscape changes on refresh.</p>
+ <h3>iPhone Home Screen widget</h3><p id=widgetStatus role=status>Checking last Home Screen request…</p><button onclick="checkWidget()">Check again</button><p>Already paired? Copy the updated script, replace the contents of your existing SoftHour script and run it. Keep your existing key. Choose a wallpaper crop for a glass effect. The landscape changes on refresh.</p>
  <ol><li>Install <a style="color:inherit" href="https://apps.apple.com/app/id1405459188" target="_blank" rel="noopener">Scriptable</a>. Tap Copy script below. In Scriptable tap +, paste and name it SoftHour.</li>
  <li>Return here and create a private key. Copy it, run SoftHour in Scriptable and paste the key when asked.</li>
  <li>On your Home Screen add a medium Scriptable widget. Edit the widget and select SoftHour. The ↻ time shows the last refresh attempt. Tap it for a fresh preview. iOS decides when to redraw the Home Screen.</li></ol>
@@ -512,6 +512,7 @@ async function showWidgets(){
  <div id=keyBox hidden><input readonly type=password id=widgetKey aria-label="Private widget key"><button onclick="copyWidget(true)">Copy key</button></div><p role=status id=widgetInfo></p>`
  panel.onclose=()=>{panel.innerHTML=''}
  panel.showModal()
+ checkWidget()
  const button=$('copyScript')
  try{
  const response=await fetch('/SoftHour.js')
@@ -528,10 +529,27 @@ async function copyWidget(key){
  $('widgetInfo').textContent=key?'Key copied. Paste it only into your SoftHour script.':'Script copied. Paste into a new Scriptable script.'
  }catch{if($('widgetInfo'))$('widgetInfo').textContent='Copy failed. Allow clipboard access and retry.'}
 }
+function widgetStatusMessage(data){
+ if(!data)return 'No widget paired. Create a key below.'
+ if(data.profile!==owner)return 'The widget is paired with a different profile. Switch profiles or create a replacement key.'
+ if(!data.fetched)return 'Waiting for a Home Screen request. A Scriptable preview is separate. If the widget is stuck, remove it from the Home Screen and add it again with the same script.'
+ const time=new Date(data.fetched).toLocaleString()
+ const recent=data.current&&data.day===today()
+ return 'Last Home Screen request · '+time+' · '+(dirty?'Local edits still syncing.':recent?'Latest save served.':'Waiting for iOS to request the latest save.')+' Tap ↻ for a current preview. iOS controls Home Screen timing.'
+}
+async function checkWidget(){
+ const label=$('widgetStatus')
+ try{
+ const {data,error}=await client.rpc('widget_sync_status')
+ if(error)throw error
+ label.textContent=widgetStatusMessage(data)
+ }catch{label.textContent='Unable to check right now. Reconnect and try again.'}
+}
 async function pairWidget(disable){
  if(!confirm(disable?'Disconnect your iPhone widget?':'Replace any existing widget key for this account?'))return
  const {data,error}=await client.rpc('widget_pair',{profile:owner,disable})
  if(!$('widgets').open)return
+ if(!error)checkWidget()
  $('keyBox').hidden=disable||!!error
  $('widgetKey').value=data||''
  $('widgetInfo').textContent=error?'Unable to pair. Check sync and retry.':disable?'Access revoked.':'Copy your key before closing.'

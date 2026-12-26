@@ -49,6 +49,8 @@ async function device(storage={},signed=true,widget=false){
  assert.equal(setup.run("loginStore.getItem('testOnly')"),'temporary')
  assert.equal((await device(rec,false)).run("$('remember').checked"),false)
  console.log('PASS: temporary login stays in session storage')
+ assert.match(setup.run('widgetStatusMessage({profile:owner,current:false,fetched:Date.now(),day:today()})'),/Waiting for iOS/)
+ assert.match(setup.run('widgetStatusMessage({profile:owner,current:true,fetched:Date.now(),day:today()})'),/Latest save served/)
  const cache={}
  const limited=await device(cache,false)
  limited.run("$('usePassword').onclick();$('loginEmail').value='test@example.invalid'")
