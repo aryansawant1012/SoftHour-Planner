@@ -16,6 +16,16 @@ class SoftHour {
     [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr hwnd,IntPtr after,int x,int y,int width,int height,uint flags);
     [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr hwnd);
 
+    [DllImport("user32.dll")] static extern int GetWindowLongW(IntPtr hwnd,int index);
+    [DllImport("user32.dll")] static extern int SetWindowLongW(IntPtr hwnd,int index,int value);
+    [DllImport("user32.dll")] static extern bool SetLayeredWindowAttributes(IntPtr hwnd,uint key,byte alpha,uint flags);
+    static void Tint(IntPtr hwnd){
+        const int extended=-20,layered=0x80000;
+        int old=GetWindowLongW(hwnd,extended);
+        SetWindowLongW(hwnd,extended,old|layered);
+        if(!SetLayeredWindowAttributes(hwnd,0,230,2))SetWindowLongW(hwnd,extended,old);
+    }
+
     static IntPtr Find(){
         var result=IntPtr.Zero;
         EnumWindows(delegate(IntPtr h,IntPtr unused){
@@ -43,14 +53,15 @@ class SoftHour {
                 if(h==IntPtr.Zero){
                     string chrome=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"Google","Chrome","Application","chrome.exe");
                     if(!File.Exists(chrome))chrome="chrome.exe";
-                    Process.Start(chrome,"--app=https://softhour-planner-beryl.vercel.app/?widget=1 --window-size=430,480");
+                    Process.Start(chrome,"--app=https://softhour-planner-beryl.vercel.app/?widget=1 --window-size=380,452");
                     for(int i=0;i<160 && h==IntPtr.Zero;i++){Thread.Sleep(250);h=Find();}
                 }
                 if(h==IntPtr.Zero)return;
                 ShowWindow(h,9);
                 var area=Screen.FromHandle(h).WorkingArea;
-                int width=Math.Min(430,area.Width-32),height=Math.Min(480,area.Height-32);
+                int width=Math.Min(380,area.Width-32),height=Math.Min(452,area.Height-32);
                 SetWindowPos(h,IntPtr.Zero,area.Right-width-16,area.Top+16,width,height,0x0040);
+                Tint(h);
                 SetForegroundWindow(h);
             }finally{gate.ReleaseMutex();}
         }
