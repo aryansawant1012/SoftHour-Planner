@@ -119,6 +119,10 @@ async function device(storage={},signed=true,widget=false){
  for(const name of ['lake','garden','reef']){
   first.run("changeView('"+name+"');progressPanel()")
   assert.equal(first.run("sceneName()"),name)
+  const markup=first.run("$('app').innerHTML")
+  for(const part of ({garden:['aerostat','pollen','stalk','wing'],lake:['curtain','glint','lily','boat'],reef:['medusa','colony','air']})[name])assert.ok(markup.includes(part),part)
+  assert.ok(!markup.includes('NaN'))
+  assert.ok(first.run("habitArt(sceneName(),1,1)!==habitArt(sceneName(),1,0)"))
   assert.match(first.run("$('views').innerHTML"),/Daily experience/)
   assert.ok(first.run("$('app').innerHTML.includes('class=tumbler')"))
   await first.drain()

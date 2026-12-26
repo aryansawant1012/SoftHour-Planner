@@ -62,6 +62,6 @@ Existing Scriptable users can replace the code in their SoftHour script from App
 
 Use the scenery selector beside the clock to choose Coral reef, Alpine lake or Garden. The default is Coral reef. The selection is part of the profile, independent of the six time-of-day palettes. The browser dashboard and Windows widget use the same landscape. The separate Scriptable renderer on iOS is unchanged.
 
-In the reef, each of the first 20 habits has a shell in the landscape. Meeting its goal reveals a pearl. Tap XP for the selected date’s progress. The glass and the Pour a glass button both add one serving. Use the minus button to undo a serving. Reduced motion follows the operating system setting.
+The first 20 habits appear in the landscape. Reaching a goal reveals a pearl on Coral reef, opens a luminous flower in Garden or lights a floating lily on Alpine lake. Garden features drifting fireflies, butterflies and a balloon. Alpine lake features a moving aurora, water reflections and a sailboat. The glow intensifies after sunset. Tap XP for the selected date’s progress. The glass and the Pour a glass button both add one serving. Use the minus button to undo a serving. Reduced motion follows the operating system setting.
 
 The artwork is drawn locally with SVG and CSS. No reference video or audio is distributed. Use Settings → Check all six modes to exercise the current scene with sample data.

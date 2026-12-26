@@ -157,6 +157,56 @@ html:not([data-scene=garden]) #Home:after{content:'';position:absolute;inset:0;p
 @media(max-width:480px){#app #Home>div.row{gap:5px}#Home h1{letter-spacing:-1px}.tile .row{flex-wrap:wrap}#app .grid .tile .row button{min-width:24px}#Home .modes{gap:4px}}
 #Habits .habitTrack{display:flex;align-items:center;gap:10px}#Habits .habitTrack progress{width:clamp(76px,19vw,260px);height:8px;accent-color:var(--accent)}
 @media(min-width:701px) and (max-width:1150px){#app #Home{aspect-ratio:auto;width:100%;min-width:0;min-height:clamp(265px,31vw,360px)}#Home .modes{flex-wrap:wrap}}
+
+html{--grass:#428975;--soil:#17475a}
+html.dark{--grass:#294c63;--soil:#101b39}
+html[data-phase="4"]{--grass:#604670;--soil:#27203f}
+html[data-scene=garden].dark{--bg:#100f24;--paper:#201e38;--soft:#33314e;--accent:#f7b0df;--water:#493453}
+html[data-scene=lake].dark{--bg:#091422;--paper:#142738;--soft:#203b4b;--accent:#88eadd;--water:#264a63}
+html[data-scene=garden] #Home{color:white;--chip:#0c16317a;text-shadow:0 2px 9px #00132ebb}
+html[data-scene=garden] #Home :is(button,small){background:#10193491;color:#fff;box-shadow:inset 0 0 0 1px #ffffff24}
+html[data-scene=garden] #Home:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,#0815266e,transparent 52%)}
+html[data-scene=lake] .tile svg{width:44px;bottom:7px;right:4px}
+html[data-scene=garden] .tile svg{width:42px;bottom:2px;right:2px}
+html:is([data-scene=garden],[data-scene=lake]) #app .tile :is(b,small){margin-right:36px}
+#Home .colony.orchard span{width:min(6%,62px);bottom:1%}
+#Home .colony:not(.pearls) .lit{filter:none}
+.colony:not(.pearls) svg,.tile .open{overflow:visible}
+.open{filter:drop-shadow(0 0 4px currentColor)}
+.dark .open{filter:drop-shadow(0 0 4px currentColor) drop-shadow(0 0 7px currentColor)}.dark .tile .open{filter:drop-shadow(0 0 3px currentColor)}
+.dark #app .tile:has(.done){box-shadow:inset 0 0 17px color-mix(in srgb,var(--c) 26%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--c) 50%,transparent)}
+.northern{opacity:.42}
+.dark .northern{opacity:.96}
+html[data-scene=garden]:not(.dark){--accent:#6e467f;--soft:#f3e9ef;--bg:#f6eff2}
+html[data-scene=lake]:not(.dark){--accent:#166974;--soft:#e3eff0;--bg:#e6f0f3}
+#Home .lake .moon,#Home .grove .moon{filter:drop-shadow(0 0 22px #a5edff)}
+#Home .lake .sun,#Home .grove .sun{filter:drop-shadow(0 0 32px #fff8b9)}
+.grove .windowLight{filter:drop-shadow(0 0 5px #ffb462)}
+.stalk,.lily,.curtain,.wing,.boat{transform-box:fill-box;transform-origin:center}
+.stalk{transform-origin:50% 100%;animation:stir 5s ease-in-out infinite alternate}
+.lily{animation:lap 4s ease-in-out infinite alternate}
+.colony span:nth-child(even) .lily{animation-delay:-3s}
+.colony span:nth-child(3n) .lily{animation-duration:6s}
+.spark{animation:firefly 8s ease-in-out infinite}
+.ice{animation-name:iceLight}
+.curtain{animation:north 14s ease-in-out infinite alternate}
+.haze{filter:blur(6px);animation:mist 32s ease-in-out infinite alternate}
+.aerostat{animation:balloon 13s ease-in-out infinite alternate}
+.butter{animation:flutter 10s ease-in-out infinite alternate;filter:drop-shadow(0 0 5px #fec9ff)}
+.wing{animation:wings .45s ease-in-out infinite alternate}
+#Home .panorama>.boat,.postcard .boat{animation:sail 12s ease-in-out infinite alternate}
+@keyframes north{0%{transform:translate(-33px,-12px) skewX(-9deg) scaleY(.93);opacity:.78}55%{opacity:1}100%{transform:translate(50px,9px) skewX(7deg) scaleY(1.2);opacity:.8}}
+@keyframes firefly{0%,100%{opacity:0;transform:translate(0,16px)}20%,70%{opacity:.96}45%{opacity:.33;transform:translate(-13px,-15px)}85%{transform:translate(22px,-40px)}}
+@keyframes iceLight{0%,100%{opacity:0;translate:-24px 0}50%{opacity:.96;translate:6px -7px}90%{opacity:.15;translate:28px -4px}}
+@keyframes sail{0%{transform:translate(-34px,0) rotate(-2deg)}45%{transform:translate(0,-3px) rotate(2deg)}75%{transform:translate(26px,1px) rotate(-2deg)}100%{transform:translate(46px,-3px) rotate(1deg)}}
+@keyframes lap{from{transform:translate(-2px,1px) rotate(-3deg)}to{transform:translate(2px,-3px) rotate(3deg)}}
+@keyframes stir{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+@keyframes mist{from{translate:-66px 2px}to{translate:73px -4px}}
+@keyframes balloon{0%{transform:translate(-42px,3px) rotate(-4deg)}50%{transform:translate(0,-12px) rotate(3deg)}100%{transform:translate(49px,4px) rotate(-2deg)}}
+@keyframes flutter{0%{transform:translate(-34px,22px) rotate(-17deg)}35%{transform:translate(3px,-12px) rotate(18deg)}60%{transform:translate(35px,13px) rotate(-8deg)}100%{transform:translate(84px,-23px) rotate(22deg)}}
+@keyframes wings{to{scale:.38 1}}
+@media(max-width:700px){#Home .colony.orchard span{width:min(10%,34px)!important}#Home .panorama.grove{object-position:center bottom}}
+@media(prefers-reduced-motion:reduce){.panorama *,.colony *,.tile svg *{animation:none!important}}
 </style>
 <dialog id=passPanel><form id=passForm><h2>Set password</h2><p>Use this password with the same email on your other devices. Email sign-in stays available.</p><label>New password<input id=newPass type=password autocomplete=new-password required minlength=12 placeholder="At least 12 characters"></label><label>Confirm password<input id=confirmPass type=password autocomplete=new-password required minlength=12></label><label class=row><input id=showPass type=checkbox style="width:auto;margin:0" onchange="togglePasswordVisibility(this.checked)"> Show both passwords</label><p id=passMessage role=status></p><div class=row><button id=savePass class=on>Save password</button><button type=button onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog><section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label id=passwordBlock>Password<input id=loginPassword type=password autocomplete=current-password required></label><label class=keepLogin><input type=checkbox id=remember checked>Remember me on this device</label><button class=on id=loginSubmit disabled>Sign in</button><button type=button id=usePassword style="margin-top:12px">Use email link</button><button type=button id=createPassword style="margin-top:10px">Create or reset password</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=views></dialog><dialog id=widgets></dialog><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
 <script>
@@ -711,7 +761,6 @@ function historyPanel(){
 function revisit(k){$('pastDays').close();go(k);window.scrollTo(0,0)}
 
 function showWarning(){let el=$('warning');if(el)el.hidden=false}
-function plant(i,p){let y=77-57*p;return `<path d="M24 105 Q20 70 24 ${y}" stroke="#396c41" stroke-width="2.4" fill="none"/><g transform="translate(24 ${y})"><path d="M0 20 Q-22 19 -19 8 Q-4 8 0 20 M0 28 Q20 27 18 15 Q4 15 0 28" fill="#427e49"/>${p>=1?seq(9,j=>`<ellipse cy="-10" rx="5" ry="11" transform="rotate(${j*40})" fill="${['#85a5eb','#ef9675','#8785cd','#fffbe1','#ed91af'][i%5]}" opacity=".91"/>`)+'<circle r="6" fill="#ffce65"/>':'<ellipse rx="5" ry="9" fill="'+(p?'#dca487':'#649656')+'"/>'}</g>`}
 function sceneName(){return ['reef','garden','lake'].includes(db?.scenery)?db.scenery:'reef'}
 const places={reef:'Coral reef',garden:'Garden',lake:'Alpine lake'}
 function changeView(name){
@@ -726,7 +775,7 @@ function progressPanel(){
  const name=sceneName()
  panel.innerHTML=`<div class="row between"><h2>${places[name]}</h2><button onclick="$('views').close()">Close</button></div>
  <p>${day} · ${completed} of ${db.h.length} habits complete</p>
- <div class=keepsake>${name==='reef'?clam(completed?1:0):name==='garden'?`<svg viewBox="0 0 48 105">${plant(0,completed/db.h.length)}</svg>`:world('lake')}</div>
+ <div class=keepsake>${name==='reef'?clam(completed?1:0):habitArt(name,1,completed?1:0)}</div>
  <div class="row between"><strong>${xp} / ${max} XP</strong><small>${max-xp} XP left today</small></div>
  <progress max="${max}" value="${xp}" aria-label="Daily experience"></progress>
  <p>Each completed habit earns 15 XP.${name==='reef'?' Each pearl marks a completed habit.':''}</p>
@@ -736,7 +785,7 @@ function progressPanel(){
 }
 function chooseView(){
  const panel=$('views')
- panel.innerHTML=`<div class="row between"><h2>Scenery</h2><button onclick="$('views').close()">Close</button></div><p>Choose a landscape. Your time of day stays the same.</p><div class=postcards>${Object.entries(places).map(([key,name])=>`<button onclick="changeView('${key}')" aria-pressed="${sceneName()===key}"><span class=postcard>${(key==='garden'?garden([1,.5,.8,1]):world(key)).replace(/id="([^"]+)"/g,`id="${key}-$1"`).replaceAll('url(#','url(#'+key+'-')}</span><strong>${name}</strong>${key===sceneName()?' ✓':''}</button>`).join('')}</div>`
+ panel.innerHTML=`<div class="row between"><h2>Scenery</h2><button onclick="$('views').close()">Close</button></div><p>Choose a landscape. Your time of day stays the same.</p><div class=postcards>${Object.entries(places).map(([key,name])=>`<button onclick="changeView('${key}')" aria-pressed="${sceneName()===key}"><span class=postcard>${(key==='garden'?garden():world(key)).replace(/id="([^"]+)"/g,`id="${key}-$1"`).replaceAll('url(#','url(#'+key+'-').replaceAll('href="#','href="#'+key+'-')}</span><strong>${name}</strong>${key===sceneName()?' ✓':''}</button>`).join('')}</div>`
  panel.onclose=()=>{panel.innerHTML=''}
  panel.showModal()
 }
@@ -748,9 +797,9 @@ function clam(p){
 function scenery(v){
  const scene=sceneName()
  if(document.documentElement)document.documentElement.dataset.scene=scene
- if(scene==='garden')return garden(v)
- return world(scene)+(scene==='reef'?`<div class=colony aria-hidden=true>${v.slice(0,20).map((p,i)=>`<span class="${p===1?'lit':''}" style="--mobile-x:${(i%Math.ceil(Math.min(20,v.length)/2)+.5)/Math.ceil(Math.min(20,v.length)/2)*100}%;--mobile-y:${i<Math.ceil(Math.min(v.length,20)/2)?4:14}%;left:${(i+.5)/Math.min(v.length,20)*100}%;bottom:${(i*7%4)*5+2}%;width:min(${90/Math.min(v.length,20)}%,58px)">${clam(p)}</span>`).join('')}</div>`:'')
+ return (scene==='garden'?garden():world(scene))+`<div class="colony ${scene==='garden'?'orchard':scene==='lake'?'lagoon':'pearls'}" aria-hidden=true>${v.slice(0,20).map((p,i)=>`<span class="${p===1?'lit':''}" style="--mobile-x:${(i%Math.ceil(Math.min(20,v.length)/2)+.5)/Math.ceil(Math.min(20,v.length)/2)*100}%;--mobile-y:${i<Math.ceil(Math.min(v.length,20)/2)?4:14}%;left:${(i+.5)/Math.min(v.length,20)*100}%;bottom:${scene==='garden'?1+i%3*2:scene==='lake'?1+i%3*2.6:(i*7%4)*5+2}%;width:min(${90/Math.min(v.length,20)}%,58px)">${habitArt(scene,i,p)}</span>`).join('')}</div>`
 }
+function habitArt(scene,i,p){return scene==='reef'?clam(p):scene==='lake'?lotus(i,p):bloom(i,p)}
 function world(kind){
  const reef=kind==='reef'
  const gradient=(id,c)=>`<linearGradient id="${id}" x2="0%" y2="100%">${c.map((v,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${v}"/>`).join('')}</linearGradient>`
@@ -772,14 +821,16 @@ function world(kind){
  ${seq(29,i=>`<path d="M${[0,276,665,970][i%4]+i*4} 329q${i%2?30:-30} -19 0 -${28+i*13%65}q${i%2?14:-14} 37 0 65" fill="${i%2?'#277688':'#379696'}"/>`)}
  <path d="M0 334Q207 288 387 334T713 328T1100 318V380H0" fill="var(--deep)"/>
  ${seq(53,i=>`<circle class=air cx="${i*151%1100}" cy="${i*29%350}" r="${1+i%5}" fill="#c9f9ff33" stroke="#ddffff" stroke-width=".6" style="animation-delay:-${i*1.39}s;animation-duration:${8+i%12}s"/>`)}
- `:`<path fill="var(--rock)" d="M0 250L141 128L272 222L482 78L625 196L694 148L840 249L993 105L1100 233V380H0Z"/>
+ `:`${northernLights()}<path fill="var(--rock)" d="M0 250L141 128L272 222L482 78L625 196L694 148L840 249L993 105L1100 233V380H0Z"/>
+ <path d="M482 78L458 193L372 214ZM482 78L578 186L625 196ZM993 105L963 203L887 214Z" fill="#8f90de" opacity=".28"/>
  <path fill="#eefbff" opacity=".8" d="M388 142L482 78L560 142L505 118L490 141L461 112L452 127ZM935 161L993 105L1057 182L996 142L983 161L970 147Z"/>
  <path d="M0 181Q260 257 437 193L670 249Q922 175 1100 180V380H0Z" fill="url(#hills)"/>
  <rect y="258" width="1100" height="123" fill="url(#depth)"/>
+ ${reflection()}
  ${seq(29,i=>`<path class=glint d="M${i*133%1070} ${262+i*67%110}h${24+i%5*10}" stroke="#ffffff88" style="animation-delay:-${i*.9}s"/>`)}
- <g class=boat><path fill="#fff4dd" d="M716 282h-41l41-65ZM720 282h31l-31-49Z"/><path fill="#8d4c40" d="M668 286h90l-12 11h-64Z"/></g>
- ${seq(27,i=>`<g transform="translate(${i%2?1100-i*9:i*15} ${362-i%4*10}) scale(${.4+(26-i)*.04})"><path fill="var(--deep)" d="M-27 0L-9-34H-20L-6-62H-14L0-103L14-62H6L20-34H9L27 0Z"/></g>`)}
- <path fill="var(--deep)" d="M0 321Q191 307 429 380H0ZM1100 309Q984 309 826 380H1100Z"/>`}</svg>`
+ <g class=boat><circle cx="716" cy="252" r="62" fill="url(#halo)" opacity=".5"/><path fill="#fff4dd" d="M716 282h-41l41-65ZM720 282h31l-31-49Z"/><path fill="#8d4c40" d="M668 286h90l-12 11h-64Z"/><path d="M676 287h76" stroke="#ffcb9e" stroke-width="3"/><circle cx="716" cy="218" r="4" fill="#ffffaf" style="filter:drop-shadow(0 0 7px #ffe660)"/></g>
+ ${seq(27,i=>`<g transform="translate(${i%2?1100-i*7:i*10} ${311-i%4*8}) scale(${.4+(26-i)*.04})"><path fill="var(--deep)" d="M-27 0L-9-34H-20L-6-62H-14L0-103L14-62H6L20-34H9L27 0Z"/></g>`)}
+ <path fill="var(--deep)" d="M0 283Q127 288 329 319H0ZM1100 287Q1004 296 855 317H1100Z"/>${lights(kind)}`}</svg>`
 }
 function cup(level){
  const y=200-Math.min(1,level)*146
@@ -797,12 +848,64 @@ function cup(level){
  <g class=splash><ellipse cx="82" cy="${y}" rx="30" ry="5" stroke="white" stroke-width="2"/>${seq(10,i=>`<circle cx="${47+i*8}" cy="${y-6-i*11%28}" r="${2+i%3}" fill="#d2f5ff"/>`)}</g>
  </svg></div>`
 }
-function garden(v){return `<svg viewBox="0 0 1100 380" preserveAspectRatio="none"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#78bdec"/><stop offset=".68" stop-color="#fffbe4"/><stop offset="1" stop-color="#69add9"/></linearGradient><radialGradient id="sun"><stop stop-color="#fffed1"/><stop offset=".32" stop-color="#ffe292"/><stop offset=".34" stop-color="#ffea99" stop-opacity=".55"/><stop offset="1" stop-color="#ffe496" stop-opacity="0"/></radialGradient></defs><rect width="1100" height="380" fill="url(#sky)"/><svg class="stars" width="1100" height="230">${seq(74,i=>'<circle cx="'+(i*137%1100)+'" cy="'+(i*53%216)+'" r="'+(.6+i%4*.35)+'" fill="#fff9da" style="animation-delay:-'+i%7+'s"/>')}</svg><circle class="sun" cx="700" cy="94" r="102" fill="url(#sun)"/><svg class="moon" x="641" y="33" width="122" height="122"><circle cx="61" cy="61" r="56" fill="#fffbdf" opacity=".08"/><circle cx="61" cy="61" r="38" fill="#fffbdf" opacity=".14"/><circle cx="61" cy="61" r="27" fill="#fffae4"/><path d="M46 66a5 5 0 1 0 1 0M57 76a3 3 0 1 0 1 0" fill="#e1ddca"/></svg>
-${[380,970,85].map((x,i)=>`<path transform="translate(${x} ${145+i*20})" d="M0 20 Q-5 0 20 0 Q32 -33 63 -10 Q96 -24 104 3 Q130 0 130 20Z" fill="white" opacity=".8"/>`).join('')}
-<g transform="translate(585 120)"><path d="M-8 27 Q-43 -13 0 -21 Q43 -13 8 27Z" fill="#e77956"/><path d="M-6 27 Q-24 -11 0 -21 Q-9 -4 -2 27 M6 27 Q24 -11 0 -21 Q9 -4 2 27" fill="#fff1c7"/><path d="M-22 0 Q0 7 22 0" stroke="#436e76" stroke-width="6"/><rect x="-5" y="31" width="10" height="8" fill="#805438"/></g>
-<path fill="#a2caaa" d="M0 194 Q190 221 410 209 T750 238 H0Z"/><path fill="#81b287" d="M0 232 Q400 311 640 280 T1100 247 V380 H0Z"/>${seq(14,i=>`<path transform="translate(${i<7?i*39:740+(i-7)*59} ${245+i%3*9})" d="M-20 18 L-10 0 H-16 L-7 -16 H-12 L0 -43 L12 -16 H7 L16 0 H10 L20 18Z" fill="#79ab80"/>`)}
-<path fill="#fff1d5" d="M843 265v-28h42v28Z"/><path fill="#a35138" d="M836 239l25 -23 31 23Z"/><rect x="865" y="248" width="10" height="17" fill="#895839"/><path d="M0 294 Q480 304 1100 339 V380 H0Z" fill="#487d52"/>
-${v.map((p,i)=>`<g transform="translate(${(i+.5)*1100/v.length-24} ${215+i%3*9})">${plant(i,p)}</g>`).join('')}</svg>`}
+function lights(kind){
+ const lake=kind==='lake'
+ return `<g aria-hidden="true">${seq(lake?24:43,i=>`<g transform="translate(${(i*193+17)%1100} ${lake?214+i*97%147:152+i*79%200})"><g class="spark ${lake?'ice':'pollen'}" style="animation-delay:-${i*1.71}s;animation-duration:${6+i%9}s"><circle r="${7+i%3*3}" fill="url(#halo)"/><circle r="${1+i%3*.55}" fill="${lake?'#c0ffff':'#fff5a6'}"/></g></g>`)}</g>`
+}
+function lightDefs(lake){
+ return `<defs>
+ <radialGradient id="halo"><stop stop-color="${lake?'#7ffffb':'#fff980'}" stop-opacity=".85"/><stop offset="1" stop-color="${lake?'#25e9ff':'#ffc02d'}" stop-opacity="0"/></radialGradient>
+ <linearGradient id="silk" x2="0" y2="1"><stop stop-color="#664ee7"/><stop offset=".42" stop-color="#ff7bbe"/><stop offset="1" stop-color="#ffbd67"/></linearGradient>
+ <linearGradient id="aurora" x2="1" y2=".12"><stop stop-color="#8b70ff" stop-opacity="0"/><stop offset=".27" stop-color="#b17bff"/><stop offset=".51" stop-color="#55e2fe"/><stop offset=".75" stop-color="#64ffd0"/><stop offset="1" stop-color="#82fff9" stop-opacity="0"/></linearGradient>
+ <linearGradient id="veil" x2="0" y2="1"><stop stop-color="#757dff" stop-opacity="0"/><stop offset=".65" stop-color="#59f4dc" stop-opacity=".26"/><stop offset="1" stop-color="#ab92ff" stop-opacity=".56"/></linearGradient>
+ </defs>`
+}
+function northernLights(){
+ return `${lightDefs(true)}<g class="northern"><g class="curtain">
+ <path d="M-60 165C190 13 342 201 567 92S845 106 1190 3V-65H-60Z" fill="url(#veil)"/>
+ <path id="ribbon" d="M-60 165C190 13 342 201 567 92S845 106 1190 3" fill="none" stroke="url(#aurora)" stroke-width="35" style="filter:blur(18px)"/>
+ <use href="#ribbon" style="filter:blur(5px);opacity:.65" transform="translate(0 6)"/>
+ <path d="M145 65C362 182 635 7 757 71S981 224 1188 40" fill="none" stroke="url(#aurora)" stroke-width="14" style="filter:blur(9px)"/>
+ </g></g>`
+}
+function reflection(){
+ return `<g class=mirror><path d="M469 258L650 359L777 258ZM80 258L141 309L246 258ZM851 258L985 335L1100 258Z" fill="var(--rock)" opacity=".37"/>
+ <ellipse cx="661" cy="300" rx="341" ry="24" fill="url(#aurora)" opacity=".3" style="filter:blur(18px)"/>
+ ${seq(18,i=>`<path class=glint d="M${790-i*2+(i%4)*6} ${260+i*6}h${18+i*3}" stroke="${i%2?'#affff5':'#f9e4ff'}" stroke-width="${1+i%3*.6}" opacity=".6" stroke-linecap="round" style="animation-delay:-${i*.6}s"/>`)}
+ <path d="M677 306h70l-23 38Z" fill="#96e1ff" opacity=".2" style="filter:blur(4px)"/></g>`
+}
+function lotus(i,p){
+ const c=['#ff9ddf','#76fff1','#b9abff','#84caff'][i%4]
+ return `<svg viewBox="0 0 72 56" aria-hidden="true" style="color:${c}"><g class="lily ${p>=1?'open':''}"><ellipse cx="36" cy="45" rx="33" ry="5" stroke="currentColor" opacity=".54" fill="none"/><ellipse cx="36" cy="43" rx="25" ry="4" fill="#23879b"/><g transform="translate(36 42)">${p>=1?seq(7,j=>`<path transform="rotate(${(j-3)*22})" d="M0 0Q-15 -11 0 -31Q15 -11 0 0" fill="currentColor" fill-opacity=".72" stroke="#fcfaff" stroke-width="1.2"/>`):`<path d="M0 0Q-13 -4 -10 -12Q0 -10 0 0Q5 -11 12 -10Q12 -2 0 0" fill="#42adad"/><path d="M0 -3Q-12 -12 0 -${19+p*11}Q12 -12 0 -3" stroke="currentColor" fill="#544a85"/>`}</g>${p>=1?'<circle cx="36" cy="33" r="6" fill="#fff3b7"/>':''}</g></svg>`
+}
+function bloom(i,p){
+ const c=['#fa9fc9','#c2aaff','#ffab78','#89ffe4','#fff5a5'][i%5]
+ return `<svg viewBox="0 0 70 94" aria-hidden="true" style="color:${c}"><g class="stalk ${p>=1?'open':''}" style="animation-delay:-${i*.85}s"><path d="M35 93Q24 67 35 ${60-30*p}" stroke="#4ebda2" stroke-width="3" fill="none"/><path d="M31 78Q7 76 7 58Q27 58 31 78M32 86Q36 65 62 64Q58 84 32 86" fill="#34a68c" stroke="#84ecc4"/><g transform="translate(35 ${60-30*p})">${p>=1?seq(8,j=>`<ellipse cy="-13" rx="7" ry="14" transform="rotate(${j*45})" fill="currentColor" stroke="#fff" stroke-opacity=".66"/>`)+'<circle r="10" fill="#ffc16a"/><circle r="7" fill="#fff4b1"/>':'<path d="M0 7Q-16 -4 0 -19Q16 -4 0 7" fill="currentColor" opacity=".85"/><path d="M0 9Q-10 7-12 -5L0 3L12 -5Q10 7 0 9" fill="#36947d"/>'}</g></g></svg>`
+}
+function garden(){
+ return `<svg class="panorama grove" viewBox="0 0 1100 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ ${lightDefs(false)}<defs><linearGradient id="orchard" x2="0" y2="1"><stop stop-color="var(--top)"/><stop offset=".73" stop-color="var(--edge)"/><stop offset="1" stop-color="var(--rock)"/></linearGradient>
+ <linearGradient id="meadow" x2="0" y2="1"><stop stop-color="var(--grass)"/><stop offset="1" stop-color="var(--soil)"/></linearGradient></defs>
+ <rect width="1100" height="380" fill="url(#orchard)"/>
+ <g class=stars>${seq(70,i=>`<circle fill="#fff" cx="${i*227%1100}" cy="${i*41%193}" r="${.5+i%4*.35}"/>`)}</g>
+ <circle class=sun cx="762" cy="98" r="38" fill="#ffefb1"/><circle class=moon cx="762" cy="98" r="31" fill="#fff8dc"/>
+ <g>${seq(7,i=>`<path class=haze d="M${i*184-120} ${142+i%3*23}q82 -49 257 0Z" fill="#ffeffd" opacity=".23" style="animation-delay:-${i*5}s"/>`)}</g>
+ <path d="M0 225Q148 133 361 218T730 207T1100 185V380H0" fill="var(--rock)" opacity=".62"/>
+ <path d="M0 204Q320 290 612 226T1100 240V380H0" fill="url(#meadow)"/>
+ <g transform="translate(553 135)"><g class=aerostat>
+ <circle r="75" fill="url(#halo)" opacity=".35"/>
+ <path d="M-12 32C-93 -53 93 -53 12 32Z" fill="url(#silk)" stroke="#ffe8cc"/>
+ <path d="M-8 32C-68 -50 22 -50 -5 32M8 32C68 -50 -22 -50 5 32" fill="#ffefc4" opacity=".72"/>
+ <path d="M-10 31L-6 48H6L10 31Z" stroke="#ffcf8d" fill="none"/><path d="M-8 43H8L6 54H-6Z" fill="#955570" stroke="#ffc782"/><circle cy="35" r="4" fill="#ffe993"/></g></g>
+ ${seq(18,i=>`<g transform="translate(${i<9?i*46:775+(i-9)*41} ${256+i%3*5}) scale(${.6+i%5*.16})"><path d="M-2 4V-76" stroke="var(--soil)" stroke-width="5"/><ellipse cy="-59" rx="24" ry="39" fill="var(--grass)"/><ellipse cx="-7" cy="-62" rx="19" ry="33" fill="var(--soil)" opacity=".44"/></g>`)}
+ <g transform="translate(875 202)"><circle r="87" fill="url(#halo)" opacity=".38"/><path d="M-51 30V-8L0-47L52-8V30Z" fill="#664369"/><path d="M-61 -5L0 -53L62 -5" stroke="#ffbc99" stroke-width="6" fill="none"/><path d="M-43 25V-4L0-37L44-4V25Z" fill="url(#silk)"/>
+ ${seq(5,i=>`<rect x="${i*17-40}" y="-2" width="12" height="25" rx="5" fill="#fff4b0" class=windowLight/>`)}<circle cy="-19" r="8" fill="#ffe6a1"/></g>
+ <path d="M0 262Q153 209 378 269T790 264T1100 232V380H0" fill="url(#meadow)"/>
+ <path d="M0 254Q311 307 527 282T1100 301V380H0" fill="url(#meadow)"/>
+ ${seq(35,i=>`<g transform="translate(${i*119%1100} ${311+i%6*10})"><path d="M0 0q-21 -12 -22 -41Q2 -23 0 0Q2 -24 19 -36Q20 -12 0 0" fill="var(--grass)"/><circle cy="-30" r="3" fill="${i%2?'#ffb7be':'#fea'}"/></g>`)}
+ ${seq(4,i=>`<g transform="translate(${204+i*218} ${183+i%2*42})"><g class=butter style="animation-delay:-${i*3}s"><path class=wing fill="${i%2?'#91fff2':'#ffd0fc'}" d="M0 0Q-24 -25 -13 -4Q-15 9 0 1Q15 9 13 -4Q24 -25 0 0"/><path d="M0 -3v10" stroke="#ffd383" stroke-width="2"/></g></g>`)}
+ ${lights('garden')}</svg>`
+}
 const btn=(label,action,c='')=>`<button class="${c}" onclick="${action}">${label}</button>`
 function pickDay(){
  const p=$('picker')
@@ -817,7 +920,7 @@ if(!i&&v>old)document.querySelector('.vessel').classList.add('pouring')
 if(!i)document.querySelector('.glass div').animate([{transform:'translateY('+Math.max(0,100-old/g*100)+'%)'},{transform:'translateY('+Math.max(0,100-v/g*100)+'%)'}],{duration:680,delay:v>old?220:0,fill:'backwards',easing:'ease-out'})
 if(old<g&&v>=g){
 let tile=document.querySelectorAll('.tile')[i]
-for(let el of [tile.querySelector('svg'),sceneName()==='garden'?document.querySelectorAll('header>svg>g')[i+1]:document.querySelectorAll('.colony span')[i],tile.querySelector('.check')])el?.animate([{scale:'.2',transformOrigin:'50% 100%'},{scale:'1.18',offset:.7},{scale:'1'}],550)
+for(let el of [tile.querySelector('svg'),document.querySelectorAll('.colony span')[i],tile.querySelector('.check')])el?.animate([{scale:'.2',transformOrigin:'50% 100%'},{scale:'1.18',offset:.7},{scale:'1'}],550)
 tell(db.h[i].n+' complete  ·  +15 XP')
 }
 }
@@ -923,7 +1026,7 @@ function resetFocus(){
 function render(){
 const phases=new Map()
 for(const a of document.getAnimations?.()||[]){
- if(['drift','float','sway','wave','rise','lightshift','current','bob','bubble','swim','shimmer'].includes(a.animationName))phases.set(a.animationName,a.currentTime)
+ if(['drift','float','sway','wave','rise','lightshift','current','bob','bubble','swim','shimmer','north','iceLight','firefly','sail','mist','stir','lap','wings','flutter','balloon'].includes(a.animationName))phases.set(a.animationName,a.currentTime)
 }
 d=db.days[day]??={};for(let k of ['tasks','events','money','v'])d[k]??=[]
 save();if(!storageOK)showWarning()
@@ -934,7 +1037,7 @@ $('app').innerHTML=`${demo?'':'<div class="accountBar"><button onclick="profileP
 <div class=row>${btn('‹','go(shift(-1))')}<button onclick="pickDay()" >${dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</button><input type=date id=picker style="position:absolute;width:1px;opacity:0;padding:0" value="${day}" onchange="if(this.value)go(this.value)">${btn('›','go(shift(1))')}${day!==today()?btn('Today','go(today())'):''}<b>${done} of ${v.length} ${sceneName()==='garden'?'in bloom':'complete'}</b></div></header>
 ${!demo&&db.focusTimer?timerBlock():''}
 <section class=wide id=Habits><div class="row between"><div><h2>Habits</h2><small>${done} of ${v.length} done</small></div><div class=habitTrack><progress value="${done}" max="${v.length}" aria-label="Habits completed"></progress>${btn('＋','edit(0)')}</div></div><div class=grid>
-${db.h.map((h,i)=>`<div class=tile style="--c:${colors[i%12]};--p:${100*v[i]}%"><div class="row between">${btn(v[i]===1?'✓':'○','update('+i+','+(v[i]===1?0:h.g)+')','check '+(v[i]===1?'done':''))}${(h.g>1?btn('+1','update('+i+',(d.v['+i+']||0)+1)'):'')+btn('···','edit(0,'+i+')')}</div><div onclick="edit(0,${i})" style="cursor:pointer"><b>${esc(h.n)}</b><small>${h.g===1?(v[i]?'Done':'Not yet'):(d.v[i]||0)+' / '+h.g+' '+esc(h.u)}</small></div>${sceneName()==='reef'?clam(v[i]):`<svg viewBox="0 0 48 105">${plant(i,v[i])}</svg>`}</div>`).join('')}${btn(sceneName()==='garden'?'⚘  Plant another':'＋ Add habit','edit(0)')}</div></section>
+${db.h.map((h,i)=>`<div class=tile style="--c:${colors[i%12]};--p:${100*v[i]}%"><div class="row between">${btn(v[i]===1?'✓':'○','update('+i+','+(v[i]===1?0:h.g)+')','check '+(v[i]===1?'done':''))}${(h.g>1?btn('+1','update('+i+',(d.v['+i+']||0)+1)'):'')+btn('···','edit(0,'+i+')')}</div><div onclick="edit(0,${i})" style="cursor:pointer"><b>${esc(h.n)}</b><small>${h.g===1?(v[i]?'Done':'Not yet'):(d.v[i]||0)+' / '+h.g+' '+esc(h.u)}</small></div>${habitArt(sceneName(),i,v[i])}</div>`).join('')}${btn(sceneName()==='garden'?'⚘  Plant another':'＋ Add habit','edit(0)')}</div></section>
 <div class=stack><section class=water><h2>Drink water</h2><small>${d.v[0]||0} of ${db.h[0].g} glasses</small>${cup(v[0])}<div class=row>${btn('−','update(0,(d.v[0]||0)-1)')}${btn('＋  Pour a glass','update(0,(d.v[0]||0)+1)','blue')}</div></section>
 <section><h2>How do you feel?</h2><div class="faces row between">${['Rough','Low','Okay','Good','Great'].map((s,i)=>btn(['😞','🙁','😐','🙂','😁'][i]+'<small>'+s+'</small>','d.mood='+i+';render()',d.mood===i?'chosen':'')).join('')}</div><p>How’s your energy?</p><input aria-label=Energy type=range value="${d.energy??50}" oninput="d.energy=+this.value;save()"></section></div>
 <section><div class="row between"><h2>Top 3 today</h2>${d.tasks.length<3?btn('＋','edit(1)'):''}</div>${d.tasks.map(([n,y],i)=>`<div class="task row ${!y&&i===0?'on':''}">${btn(y?'✓':i+1,'d.tasks['+i+'][1]=!d.tasks['+i+'][1];render()','on')}<span style="text-decoration:${y?'line-through':'none'}">${esc(n)}</span>${btn('···','edit(1,'+i+')','on')}</div>`).join('')||'<p>Add your first priority for the day.</p>'}</section>
@@ -1070,7 +1173,7 @@ async function runReview(){
    check(el.scrollWidth<=el.clientWidth+2,'overflow in '+(el.className||el.tagName))
   }
   if(!reduced){
-   for(let [selector,key] of [...(sceneName()==='reef'?[['.medusa','bob'],['.air','bubble'],['.fan','current']]:sceneName()==='lake'?[['.boat','bob']]:[['#Home>svg>g','float'],['#Home>svg>path[opacity]','drift'],['#Home>svg>g~g','sway']]),['.glass i','rise'],['.glass div:before','wave']]){
+   for(let [selector,key] of [...(sceneName()==='reef'?[['.medusa','bob'],['.air','bubble'],['.fan','current']]:sceneName()==='lake'?[['.boat','sail'],['.curtain','north'],['.lily','lap']]:[['.aerostat','balloon'],['.butter','flutter'],['.stalk','stir']]),['.glass i','rise'],['.glass div:before','wave']]){
     if(key==='wave')check(getComputedStyle(q('.glass div'),'::before').animationName==='wave',key)
     else check(playing(q(selector),key),key)
    }
