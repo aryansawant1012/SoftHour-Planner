@@ -66,75 +66,250 @@ header>svg>path:not([opacity]),header>svg>rect:not(:first-of-type),header>svg>g~
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 #profiles,#pastDays{width:min(475px,94vw);max-height:85dvh}#profiles p,#pastDays p{line-height:1.5}.person{display:grid;gap:6px;width:100%;border-radius:13px;text-align:left;margin:8px 0;padding:14px;overflow-wrap:anywhere}.person span{font-size:13px}#addPerson{margin:20px 0}#addPerson input{margin:7px 0}.accountBar{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.accountBar button{background:var(--paper);box-shadow:inset 0 0 0 1px var(--outline);font-weight:600}.accountBar small{margin-left:auto}.accountBar .initial{background:var(--accent);color:var(--paper);display:inline-grid;place-items:center;border-radius:50%;width:26px;height:26px;margin-right:7px}.accountBar button:first-child{padding:5px 14px 5px 6px}#people{max-height:28vh;overflow:auto}
 #diskPanel{width:min(94vw,500px);line-height:1.55}#diskPanel button{margin-block:3px}#pcSave{color:var(--accent)}#pcSave.on{color:var(--ink);outline:2px solid #e39664}
-</style><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav id=rail></nav><main id=app></main><dialog id=box><form id=editor></form></dialog>
+[hidden]{display:none!important}#gate{width:min(430px,94vw);margin:8vh auto 30px;overflow:hidden;padding:0}#gate form{padding:26px}#gate input{display:block;width:100%;margin:7px 0 19px;padding:13px 15px}#gate h1{font-size:36px;letter-spacing:-1px}#gate p{line-height:1.5}#gate .on{width:100%;padding:13px}#gate label{font-size:14px;font-weight:600}#gate .scene{background:radial-gradient(circle at 70% 39%,#fff3bc 0 22px,transparent 23px),radial-gradient(ellipse 95% 44% at 84% 109%,#39785c 0 99%,transparent 100%),radial-gradient(ellipse 84% 42% at 12% 104%,#79aa78 0 99%,transparent 100%),linear-gradient(var(--top),var(--edge));height:147px;display:flex;align-items:end;justify-content:space-around;color:#fff7ce;font-size:32px;padding-bottom:12px}#gateMsg{min-height:45px;font-size:14px}
+</style>
+<section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label hidden id=codeBlock>Email code<input id=loginCode inputmode=numeric autocomplete=one-time-code placeholder="Enter your code"></label><button class=on id=loginSubmit>Send sign-in link</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
 <script>
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),today=()=>dateKey(new Date())
 let day=today(),demo=false,db,d,timer,review=null
 let storageOK=true
+const colors=['#accfe9','#edb9a6','#b4b8df','#b6cebc','#e0c6ac','#b3c5d8','#f2cbb8','#dcbcd0','#c9d8ba','#efaab8','#ead7b9','#c4dacf'],groups=['Body','Mind','Life']
 const desktopDB=false
-let sqlVersion=0,sqlMessage='Opening database…',sqlBooting=false
-function sqlStatus(){
- const el=$('saveState')
- if(el&&!demo)el.textContent=sqlMessage
+let client,uid,base=null,rev=0,dirty=false,busy=false,loaded=false,applying=false,delay,change=0,statusText='Connecting…',needsRender=false
+const canonical=v=>JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x)
+const equal=(a,b)=>canonical(a)===canonical(b)
+const makeID=()=>crypto.randomUUID().replaceAll('-','')
+function readData(){
+ if(review||demo)return null
+ if(pendingData)return pendingData
+ return accounts.has(owner)?JSON.parse(accounts.get(owner).value):null
 }
-async function loadSQLite(){
- try{
- sqlBooting=true
- const result=await fetch('/data',{headers:{'X-Planner':'1'},cache:'no-store'})
- if(!result.ok)throw Error()
- const doc=await result.json()
- sqlVersion=doc.version
- if(doc.profiles.length){
- const rows=unpackAll(JSON.stringify(doc))
- accounts=rows.found
- owner=rows.selected
+function notifyStorage(){if($('saveState'))$('saveState').textContent=statusText}
+function state(msg){statusText=msg;notifyStorage();if($('cloudStatus'))$('cloudStatus').textContent=msg}
+function snapshot(){
+ return {format:'SoftHour-1',owner:accounts.has(owner)?owner:accounts.keys().next().value,profiles:[...accounts.values()].map(r=>({id:r.id,theme:r.theme,data:JSON.parse(r.value)}))}
+}
+function stage(){
+ if(!loaded||applying||demo||review)return
+ dirty=true;change++
+ try{localStorage['pending:'+uid]=JSON.stringify({base,doc:snapshot()});state('Saving…')}catch{state('Keep this tab open until synced')}
+ clearTimeout(delay);delay=setTimeout(syncNow,420)
+}
+function save(){
+ if(review||demo||applying||!loaded)return
+ let last=accounts.get(owner),value=JSON.stringify(db)
+ if(last?.value===value&&last.theme===preference)return
+ accounts.set(owner,{id:owner,name:db.name,value,theme:preference})
+ stage()
+}
+function useful(p){
+ let a=p.data
+ return a.name||a.books.length||Object.values(a.days).some(recorded)||!equal(a.h,starterHabits())||p.theme!==-1
+}
+function addSeparate(arr,p,label){
+ if(arr.some(x=>equal(x.data,p.data)&&x.theme===p.theme))return
+ let q=structuredClone(p)
+ if(arr.some(x=>x.id===q.id)){
+ q.id=makeID()
+ q.data.name=(q.data.name||'Planner')+' · '+label
  }
- preference=-1
- openAccount(owner)
- sqlMessage=sqlVersion?'✓ Saved to SQLite':'New database · Import your backup'
- sqlStatus()
- }catch(e){$('app').textContent='Unable to load the database. Reopen Start Planner. Your saved files have not been changed.'}
- finally{sqlBooting=false}
+ arr.push(q)
 }
-async function sqlSave(){
- if(review||demo||sqlBooting)return
- queued=true
- if(writing)return
- writing=true
- try{
- while(queued){
- queued=false
- sqlMessage='Saving to SQLite…';sqlStatus()
- const body=JSON.parse(packAll())
- body.version=sqlVersion
- const res=await fetch('/data',{method:'POST',headers:{'Content-Type':'application/json','X-Planner':'1'},body:JSON.stringify(body)})
- if(!res.ok)throw Error(res.status===409?'Another tab changed your data. Export your changes before reloading.':'Cannot save. Reopen Start Planner and retry.')
- sqlVersion=(await res.json()).version
+function reconcile(old,local,remote){
+ if(!remote)return local
+ if(!local)return remote
+ const out=structuredClone(remote)
+ for(let p of local.profiles){
+  const orig=old?.profiles.find(x=>x.id===p.id)
+  const index=out.profiles.findIndex(x=>x.id===p.id)
+  if(index<0){out.profiles.push(p);continue}
+  if(equal(orig,p))continue
+  const current=out.profiles[index]
+  if(equal(current,orig)||equal(p,current)){out.profiles[index]=p;continue}
+  let conflict=false
+  function merge(a,b,c){
+   if(equal(a,b)||equal(b,c))return c
+   if(equal(a,c))return b
+   if([a??{},b,c].every(x=>x&&typeof x==='object'&&!Array.isArray(x))){
+    let obj={}
+    for(const k of new Set([...Object.keys(b),...Object.keys(c)])){
+     if(['__proto__','constructor','prototype'].includes(k))continue
+     let val=merge(a?.[k],b[k],c[k]);if(val!==undefined)obj[k]=val
+    }
+    return obj
+   }
+   conflict=true;return c
+  }
+  let merged=merge(orig,p,current)
+  if(conflict){addSeparate(out.profiles,p,'Saved copy');tell('Concurrent edits preserved in a separate profile.')}
+  else out.profiles[index]=merged
  }
- diskError='';sqlMessage='✓ Saved to SQLite';$('warning').hidden=true
- }catch(e){
- queued=false;diskError=e.message;sqlMessage='Unsaved changes'
- $('warning').textContent='Unsaved changes. '+e.message+' Use Database to retry or download all profiles.'
- showWarning()
- }finally{writing=false;sqlStatus()}
+ return out
 }
-function sqlPanel(){
- const el=$('diskPanel')
- el.innerHTML=`<div class="row between"><h2>Local database</h2><button onclick="$('diskPanel').close()">Close</button></div>
- <p>${esc(sqlMessage)} · ${accounts.size} profile(s)</p><p>Planner Data / Planner.sqlite3</p>
- <p>Open Start Planner each time. Your data stays on this computer when you clear browser storage.</p>
- <div class=row><button class=on onclick="$('allFile').click()">Import all profiles</button><button onclick="downloadAll()">Download all profiles</button><button onclick="sqlSave().then(sqlPanel)">Save now</button></div>`
- if(!el.open)el.showModal()
+function replaceState(doc){
+ const {found,selected}=unpackAll(JSON.stringify(doc))
+ accounts=found
+ if(!accounts.has(owner))owner=selected
+ needsRender=true
+ refreshView()
+}
+function refreshView(){
+ if(!needsRender||review||demo||document.querySelector('dialog[open],textarea:focus,input:focus'))return
+ applying=true
+ try{
+ const row=accounts.get(owner)
+ db=JSON.parse(row.value);preference=row.theme;syncTheme();render();needsRender=false
+ }finally{applying=false}
+}
+function editing(){return review||demo||document.querySelector('dialog[open],textarea:focus,input:focus')}
+async function syncNow(){
+ if(!loaded||busy||review||demo)return
+ refreshView()
+ busy=true
+ try{
+ const n=change
+ let result=await client.from('planner_state').select('revision,content').eq('user_id',uid).maybeSingle()
+ if(result.error)throw result.error
+ if(n!==change||review||demo)return
+ const remote=result.data
+ if((remote?.revision||0)!==rev){
+  if(editing()){state('Finish editing to merge updates');return}
+  const merged=dirty?reconcile(base,snapshot(),remote?.content):remote?.content
+  if(!merged)throw Error('Missing cloud record')
+  replaceState(merged)
+  base=remote?.content||null;rev=remote?.revision||0
+  if(dirty)try{localStorage['pending:'+uid]=JSON.stringify({base,doc:merged})}catch{}
+ }
+ if(!dirty){state('✓ Synced');return}
+ const doc=snapshot()
+ unpackAll(JSON.stringify(doc))
+ const table=client.from('planner_state')
+ const write=rev?table.update({content:doc,revision:rev+1}).eq('user_id',uid).eq('revision',rev):table.insert({content:doc,user_id:uid})
+ const saved=await write.select('revision,content').maybeSingle()
+ if(saved.error)throw saved.error
+ if(!saved.data){state('Merging changes…');return}
+ if(!equal(saved.data.content,doc))throw Error('Verification failed')
+ rev=saved.data.revision;base=doc
+ if(n===change){
+ dirty=false
+ try{localStorage.removeItem('pending:'+uid);localStorage['migrated:'+uid]='yes'}catch{}
+ state('✓ Synced')
+ }else{
+ try{localStorage['pending:'+uid]=JSON.stringify({base,doc:snapshot()})}catch{}
+ }
+ }catch(err){state(dirty?'Unsynced · Retrying':'Connection interrupted · Retrying')}
+ finally{busy=false;if(dirty&&navigator.onLine&&!editing()){clearTimeout(delay);delay=setTimeout(syncNow,2000)}}
+}
+async function legacy(){
+ let rows=new Map()
+ try{
+ vault=await new Promise((ok,no)=>{
+ const r=indexedDB.open('SoftHourLocalProfiles',1)
+ r.onupgradeneeded=()=>r.result.createObjectStore('profiles',{keyPath:'id'})
+ r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error())
+ })
+ for(let row of await accountRows())rows.set(row.id,row)
+ vault.close();vault=null
+ }catch{}
+ try{
+ for(const id of ['main',...Object.keys(localStorage).filter(k=>/^gardenUser_[a-f0-9-]+$/.test(k)).map(k=>k.slice(11))]){
+ let v=localStorage[keyFor(id)]
+ if(v&&(!rows.has(id)||Number(localStorage['gardenStamp_'+id])>rows.get(id).stamp))rows.set(id,{id,value:v,theme:Number(localStorage['gardenTheme_'+id]??localStorage.gardenTheme??-1)})
+ }
+ }catch{}
+ return [...rows.values()].map(r=>({id:r.id,theme:r.theme??-1,data:JSON.parse(r.value)})).filter(useful)
+}
+async function unlock(session){
+ if(loaded||!session)return
+ uid=session.user.id
+ $('gateMsg').textContent='Checking your planner…'
+ try{
+ const r=await client.from('planner_state').select('content,revision').eq('user_id',uid).maybeSingle()
+ if(r.error)throw r.error
+ base=r.data?.content||null;rev=r.data?.revision||0
+ let doc=base?structuredClone(base):{format:'SoftHour-1',owner:'main',profiles:[]}
+ let saved=null,migrated=false
+ try{saved=JSON.parse(localStorage['pending:'+uid]||'null');migrated=!!localStorage['migrated:'+uid]}catch{}
+ if(saved)doc=reconcile(saved.base,saved.doc,base)
+ if(!migrated&&!saved){
+ for(let p of await legacy())addSeparate(doc.profiles,p,'From this device')
+ }
+ if(!doc.profiles.length)doc.profiles.push({id:'main',theme:-1,data:{name:'',h:starterHabits(),books:[],days:{}}})
+ if(!doc.profiles.some(p=>p.id===doc.owner))doc.owner=doc.profiles[0].id
+ owner=doc.owner
+ if(!base){
+ const initial=await client.from('planner_state').insert({content:doc,user_id:uid}).select('revision,content').single()
+ if(initial.error||!equal(initial.data?.content,doc))throw Error()
+ base=initial.data.content;rev=initial.data.revision
+ }
+ replaceState(doc)
+ loaded=true
+ $('gate').hidden=true;$('app').hidden=false;$('rail').hidden=false
+ if(saved||!equal(base,doc))stage()
+ else{state('✓ Synced');try{localStorage['migrated:'+uid]='yes'}catch{}}
+ client.channel('planner-'+uid).on('postgres_changes',{event:'*',schema:'public',table:'planner_state',filter:'user_id=eq.'+uid},()=>syncNow()).subscribe()
+ setInterval(()=>{if(!document.hidden)syncNow()},20000)
+ window.addEventListener('online',syncNow)
+ window.addEventListener('focus',syncNow)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()})
+ }catch(e){$('gateMsg').textContent='Could not open your private planner. Check your connection and try again.';$('retryAuth').hidden=false}
+}
+async function signOutPlanner(){
+ if(dirty||busy){await syncNow();if(dirty||busy)return tell('Wait for sync or export your changes before signing out.')}
+ await client.auth.signOut({scope:'local'})
+ location.reload()
+}
+async function connectAuth(){
+ try{
+ client=window.supabase.createClient('https://jriumqjgamhlbxlorzdb.supabase.co','sb_publishable_aGSkYunhU2dewXntCrJlOw_0iQgFb5j',{auth:{detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}})
+ const {data}=await client.auth.getSession()
+ client.auth.onAuthStateChange((event,session)=>{
+ if(loaded&&(event==='SIGNED_OUT'||(session&&session.user.id!==uid))){loaded=false;location.reload()}
+ })
+ if(data.session)await unlock(data.session)
+ else $('gateMsg').textContent='Sign in with your account email to access your planner.'
+ $('signForm').onsubmit=async e=>{
+ e.preventDefault()
+ const email=$('loginEmail').value.trim()
+ const token=$('loginCode').value.trim()
+ $('loginSubmit').disabled=true
+ try{
+ if(!token){
+ const sent=await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/'}})
+ if(sent.error)throw sent.error
+ $('codeBlock').hidden=false;$('loginSubmit').textContent='Verify code'
+ $('gateMsg').textContent='Check your inbox. Follow the sign-in link or enter the code if one was provided.'
+ }else{
+ const verified=await client.auth.verifyOtp({email,token,type:'email'})
+ if(verified.error||!verified.data.session)throw Error()
+ await unlock(verified.data.session)
+ }
+ }catch(err){$('gateMsg').textContent=err.status===429?'Email limit reached. Wait before trying again.':'Sign-in failed. Check the email address or request a new code.'}
+ finally{$('loginSubmit').disabled=false}
+ }
+ }catch{$('gateMsg').textContent='Unable to connect. Reload to try again.';$('retryAuth').hidden=false}
+}
+function diskPanelUI(){
+ const panel=$('diskPanel')
+ panel.innerHTML='<div class="row between"><h2>Cloud sync</h2><button onclick="this.closest(\'dialog\').close()">Close</button></div><p id=cloudStatus></p><p>Changes sync across signed-in devices. Import an older planner backup to add its profiles without replacing your current ones.</p><div class=row><button class=on onclick="syncNow()">Sync now</button><button onclick="document.getElementById(\'allFile\').click()">Import backup</button><button onclick="downloadAll()">Download all profiles</button><button onclick="signOutPlanner()">Sign out</button></div>'
+ panel.showModal();notifyStorage();state(statusText)
+}
+async function restoreAll(input){
+ try{
+ const text=await input.files[0].text()
+ const data=JSON.parse(text)
+ let rows
+ if(data.format==='SoftHour-1')rows=unpackAll(text).found
+ else{validateProfile(data);rows=new Map([['main',{id:'main',value:text,theme:-1}]])}
+ if(!confirm('Add these profiles to your private cloud account? Existing profiles will be preserved.'))return
+ const doc=snapshot()
+ for(let p of rows.values())addSeparate(doc.profiles,{id:p.id,theme:p.theme,data:JSON.parse(p.value)},'Imported')
+ $('diskPanel').close()
+ replaceState(doc);stage();await syncNow();tell(dirty?'Import waiting for sync':'Import saved. Open Profiles to switch.')
+ }catch{alert('Choose a valid SoftHour JSON backup.')}
+ finally{input.value=''}
 }
 
-function readData(){if(review)return null
- if(!demo&&pendingData)return pendingData
- if(desktopDB&&!demo)return accounts.has(owner)?JSON.parse(accounts.get(owner).value):null
- if(!demo&&accounts.has(owner)&&(vault||folder||owner!=='main'))return JSON.parse(accounts.get(owner).value)
- try{return JSON.parse(localStorage[demo?'gardenDemo':keyFor(owner)]||'null')}
- catch{storageOK=false;return null}
-}
-const colors=['#accfe9','#edb9a6','#b4b8df','#b6cebc','#e0c6ac','#b3c5d8','#f2cbb8','#dcbcd0','#c9d8ba','#efaab8','#ead7b9','#c4dacf'],groups=['Body','Mind','Life']
 function init(){
 db=readData()||{name:demo?'Maya':'',h:starterHabits(),days:{},books:[]}
 if(demo&&!Object.keys(db.days).length){db.days[day]={v:[7,45,8,10,8,45,1,1,0,1],tasks:[['Finish the portfolio case study',false],['Book flights to Lisbon',true],['Prep slides for Thursday',false]],events:[['07:00','Morning yoga'],['09:30','Team stand-up'],['18:00','Gym']],money:[['Lunch',-12]],mood:3};db.books=[['Little Women',98,450],['Emma',40,370],['The Odyssey',81,300]];for(let i=1;i<85;i++)db.days[shift(-i)]={v:db.h.map((h,j)=>(i*7+j*3)%11<7?h.g:0)}}
@@ -152,80 +327,18 @@ function accountRows(){
  request.onerror=()=>reject(request.error)
  })
 }
-function putAccount(record){
- const tx=vault.transaction('profiles','readwrite')
- tx.objectStore('profiles').put(record)
- tx.onabort=()=>{writeProblem=true;notifyStorage()}
- tx.oncomplete=()=>{writeProblem=false;notifyStorage()}
-}
-function notifyStorage(){
- if(desktopDB){sqlStatus();diskUI();return}
- diskUI()
- const out=$('saveState')
- if(out)out.textContent=demo?'Sample data':!storageOK?'Temporary session':writeProblem?'Database write failed · Export a backup':vault?'Local database · Autosave':'Browser storage · Autosave'
- if(writeProblem)tell('Database write failed. Export a backup.')
-}
-function save(){
- if(review||(!storageOK&&!folder))return
- const value=JSON.stringify(db)
- if(demo){try{localStorage.gardenDemo=value}catch{tell('Demo changes are temporary')}return}
- const last=accounts.get(owner)
- if(last?.value===value&&last.theme===preference)return
- const row={id:owner,name:db.name,value,theme:preference,stamp:Date.now()}
- accounts.set(owner,row)
- if(desktopDB){sqlSave();return}
- if(folder)flushDisk()
- let mirrored=false
- try{
- localStorage[keyFor(owner)]=value
- mirrored=true
- if(vault||owner!=='main'){localStorage['gardenStamp_'+owner]=String(row.stamp);localStorage['gardenTheme_'+owner]=String(preference)}
- }catch{}
- if(vault){try{putAccount(row);return}catch{writeProblem=true;notifyStorage()}}
- if(!mirrored&&!folder){storageOK=false;showWarning()}
-}
-async function startAccounts(){
- if(desktopDB)return loadSQLite()
- try{
- vault=await new Promise((resolve,reject)=>{
- const req=indexedDB.open('SoftHourLocalProfiles',1)
- req.onupgradeneeded=()=>req.result.createObjectStore('profiles',{keyPath:'id'})
- req.onsuccess=()=>resolve(req.result)
- req.onerror=()=>reject(req.error)
- req.onblocked=()=>reject(Error('Database unavailable'))
- })
- for(const row of await accountRows())accounts.set(row.id,row)
- }catch{vault=null}
- try{
- const ids=['main',...Object.keys(localStorage).filter(k=>/^gardenUser_[a-f0-9-]+$/.test(k)).map(k=>k.slice(11))]
- for(let id of ids){
-  let raw=localStorage[keyFor(id)],stamp=Number(localStorage['gardenStamp_'+id]||0)
-  if(!raw||stamp<=(accounts.get(id)?.stamp??-1))continue
-  try{
-   const data=JSON.parse(raw)
-   if(!Array.isArray(data.h)||!data.days||!Array.isArray(data.books))continue
-   const row={id,name:data.name,value:raw,theme:Number(localStorage['gardenTheme_'+id]??accounts.get(id)?.theme??preference),stamp}
-   accounts.set(id,row)
-   if(vault)putAccount(row)
-  }catch{}
- }
- let saved=localStorage.gardenCurrent
- if(accounts.has(saved))owner=saved
- }catch{}
- openAccount(owner)
- if(typeof window!=='undefined'&&window.showDirectoryPicker)recallFolder()
-}
+
 function openAccount(id,name){
  let row=accounts.get(id)
  owner=id;demo=false;day=today()
- try{if(!desktopDB)localStorage.gardenCurrent=id}catch{}
+ 
  preference=row?.theme??(id==='main'?preference:-1)
  pendingData=row?JSON.parse(row.value):null
  if(name)pendingData={name,h:starterHabits(),days:{},books:[]}
  clearInterval(timer);until=0
  syncTheme();init()
  pendingData=undefined
- if(desktopDB&&!sqlBooting)sqlSave()
+ 
  if(typeof window!=='undefined'&&window.scrollTo)window.scrollTo(0,0)
 }
 function recorded(r){
@@ -240,7 +353,7 @@ function profilePanel(){
  <div id=people></div>
  <form id=addPerson><label>New profile<input name=person required maxlength=24 placeholder="Your name"></label><button class=on>Create profile</button></form>
  <div class=row><button onclick="$('profiles').close();edit(5)">Rename current</button><button onclick="backup()">Export current</button></div>
- <p><small>Profiles have no passwords. Download a backup periodically.</small></p>`
+ <p><small>All profiles belong to this private account and sync together.</small></p>`
  list.forEach(row=>{
  const b=document.createElement('button')
  b.className='person'+(row.id===owner?' on':'')
@@ -310,7 +423,7 @@ d=db.days[day]??={};for(let k of ['tasks','events','money','v'])d[k]??=[]
 save();if(!storageOK)showWarning()
 let v=db.h.map((h,i)=>Math.min(1,(d.v[i]||0)/h.g)),done=v.filter(p=>p===1).length,dt=new Date(day+'T12:00'),start=(dt.getDay()+6)%7
 $('rail').innerHTML=['⌂ Home','＋ Add','◷ Schedule','◎ Habits','▤ Journal','▥ Books','＄ Money','▦ Progress','⚙ Profile'].map((s,i)=>`<button title="${s.slice(2)}" aria-label="${s.slice(2)}" class="${i===0?'on':''}" onclick="${i===1?'quick()':i===8?'settings()':"document.getElementById('"+s.slice(2)+"').scrollIntoView({behavior:'smooth'})"}">${s[0]}</button>`).join('')
-$('app').innerHTML=`${demo?'':'<div class="accountBar"><button onclick="profilePanel()"><span class=initial>'+esc(Array.from(db.name||'M')[0].toUpperCase())+'</span>'+esc(db.name||'My profile')+' ▾</button><button onclick="historyPanel()">↺ History</button><button id=pcSave onclick="diskPanelUI()">Save to PC</button><button onclick="downloadAll()">Download all profiles</button><small id=saveState></small></div>'}<header id=Home>${garden(v)}<div class="row between"><h1 onclick="edit(5)"><span id=salute>${greeting()}</span>${db.name?', '+esc(db.name):''}</h1><div class="row modes"><button id=modeButton aria-label="Time of day" onclick="themes()">${phaseLabel()}</button><small>✧ ${done*15} XP</small>${btn(demo?'Demo · Return to planner':'⚙ Settings',demo?'switchMode()':'settings()')}</div></div>
+$('app').innerHTML=`${demo?'':'<div class="accountBar"><button onclick="profilePanel()"><span class=initial>'+esc(Array.from(db.name||'M')[0].toUpperCase())+'</span>'+esc(db.name||'My profile')+' ▾</button><button onclick="historyPanel()">↺ History</button><button id=pcSave onclick="diskPanelUI()">Cloud sync</button><button onclick="signOutPlanner()">Sign out</button><button onclick="downloadAll()">Download all profiles</button><small id=saveState></small></div>'}<header id=Home>${garden(v)}<div class="row between"><h1 onclick="edit(5)"><span id=salute>${greeting()}</span>${db.name?', '+esc(db.name):''}</h1><div class="row modes"><button id=modeButton aria-label="Time of day" onclick="themes()">${phaseLabel()}</button><small>✧ ${done*15} XP</small>${btn(demo?'Demo · Return to planner':'⚙ Settings',demo?'switchMode()':'settings()')}</div></div>
 <div class=row>${btn('‹','go(shift(-1))')}<button onclick="pickDay()" >${dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</button><input type=date id=picker style="position:absolute;width:1px;opacity:0;padding:0" value="${day}" onchange="if(this.value)go(this.value)">${btn('›','go(shift(1))')}${day!==today()?btn('Today','go(today())'):''}<b>${done} of ${v.length} in bloom</b></div></header>
 <section class=wide id=Habits><div class="row between"><div><h2>Habits</h2><small>${done} of ${v.length} done</small></div><div style="color:var(--accent)">${v.map(p=>p===1?'✿':'·').join(' ─ ')}　${btn('＋','edit(0)')}</div></div><div class=grid>
 ${db.h.map((h,i)=>`<div class=tile style="--c:${colors[i%12]};--p:${100*v[i]}%"><div class="row between">${btn(v[i]===1?'✓':'○','update('+i+','+(v[i]===1?0:h.g)+')','check '+(v[i]===1?'done':''))}${(h.g>1?btn('+1','update('+i+',(d.v['+i+']||0)+1)'):'')+btn('···','edit(0,'+i+')')}</div><div onclick="edit(0,${i})" style="cursor:pointer"><b>${esc(h.n)}</b><small>${h.g===1?(v[i]?'Done':'Not yet'):(d.v[i]||0)+' / '+h.g+' '+esc(h.u)}</small></div><svg viewBox="0 0 48 105">${plant(i,v[i])}</svg></div>`).join('')}${btn('⚘  Plant another','edit(0)')}</div></section>
@@ -323,7 +436,7 @@ ${db.h.map((h,i)=>`<div class=tile style="--c:${colors[i%12]};--p:${100*v[i]}%">
 <section><h2>Life balance</h2>${groups.map((g,i)=>{let a=v.filter((_,j)=>db.h[j].c===i),p=Math.round(100*a.reduce((s,x)=>s+x,0)/(a.length||1));return `<p>${g} · ${p}%</p><div style="height:11px;border-radius:10px;background:linear-gradient(90deg,${['#cd865f','#a38db5','#c9a35f'][i]} ${p}%,#efe7dc ${p}%)"></div>`}).join('')}</section>
 <section id=Books><div class="row between"><h2>Bookshelf</h2>${btn('＋','edit(3)')}</div><div class=shelf>${db.books.map(([n,p,g],i)=>`<button style="background:${colors[i%12]}" onclick="edit(3,${i})">${esc(n)} · ${Math.round(p/g*100)}%</button>`).join('')||'Add a book to track your reading.'}</div></section>
 <section id=Money><div class="row between"><h2>Money</h2>${btn('＋','edit(4)')}</div><p><small>${day.slice(0,7)} · Monthly totals</small><div class=summary>${totals()}</div>Daily net　<b>${d.money.reduce((s,x)=>s+x[1],0).toFixed(2)}</b></p>${d.money.map(([n,x],i)=>btn(esc(n)+'　'+x.toFixed(2),'edit(4,'+i+')')).join(' ')}</section>
-<section class=full id=Journal><h2>Journal</h2><p>${day} · Saves as you type</p><textarea placeholder="What do you want to remember about today?" oninput="d.note=this.value;save()">${esc(d.note||'')}</textarea></section><section class="full row between"><small>${demo?'Demo entries':'Local planner'} · ${desktopDB?'SQLite on this PC':storageOK?'Saved in this browser':'Temporary session'}</small><div class=row>${btn('Export backup','backup()')}${btn('Settings','settings()')}</div></section>`
+<section class=full id=Journal><h2>Journal</h2><p>${day} · Saves as you type</p><textarea placeholder="What do you want to remember about today?" oninput="d.note=this.value;save()">${esc(d.note||'')}</textarea></section><section class="full row between"><small>${demo?'Demo entries':'Local planner'} · ${desktopDB?'SQLite on this PC':storageOK?'Private cloud planner':'Temporary session'}</small><div class=row>${btn('Export backup','backup()')}${btn('Settings','settings()')}</div></section>`
 notifyStorage()
 tick()
 for(const a of document.getAnimations?.()||[]){
@@ -346,21 +459,9 @@ function totals(){let plus=0,minus=0;for(let [k,r] of Object.entries(db.days))if
 return ['Income','Spent','Net'].map((n,i)=>'<span>'+n+'<b>'+[plus,minus,plus-minus][i].toFixed(2)+'</b></span>').join('')}
 function menu(title,items){$('editor').onsubmit=e=>e.preventDefault();$('editor').innerHTML='<h2>'+title+'</h2><div class=row>'+items.map(([n,a])=>btn(n,"document.getElementById('box').close();"+a)).join('')+btn('Close',"document.getElementById('box').close()","on")+'</div>';$('box').showModal()}
 function quick(){menu('Add to your planner',['Habit','Priority','Event','Book','Transaction'].map((n,i)=>[n,'edit('+i+')']).filter(([n])=>n!=='Priority'||d.tasks.length<3))}
-function settings(){menu(demo?'Demo settings':'My planner',[...demo?[]:[[desktopDB?'Database':'Save to PC','diskPanelUI()'],['Profiles','profilePanel()'],['History','historyPanel()']],['Time of day','themes()'],['Check all six modes','runReview()'],['Edit name','edit(5)'],['Export backup','backup()'],...demo?[]:[['Restore backup',"document.getElementById('restore').click()"]],[demo?'Return to planner':'View demo','switchMode()']])}
+function settings(){menu(demo?'Demo settings':'My planner',[...demo?[]:[['Cloud sync','diskPanelUI()'],['Profiles','profilePanel()'],['History','historyPanel()']],['Time of day','themes()'],['Check all six modes','runReview()'],['Edit name','edit(5)'],['Export backup','backup()'],...demo?[]:[['Restore backup',"document.getElementById('restore').click()"]],[demo?'Return to planner':'View demo','switchMode()']])}
 function backup(){let a=document.createElement('a');a.download=(demo?'Demo':'Planner-'+(db.name||'Personal').replace(/[^a-z0-9_-]/gi,'_'))+'-'+today()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-let folder=null,remembered=null,revision=null,writing=false,queued=false,diskError='',diskReady=false,linkStore=null
-const dbFile='SoftHour-Database.json',previousFile='SoftHour-Previous.json'
-function diskStatus(){
- if(desktopDB)return sqlVersion?"Database":"Import profiles"
- if(writing||queued)return 'Saving to PC…'
- if(diskError)return 'PC save paused'
- if(folder&&diskReady)return '✓ Saved to PC'
- return remembered?'Reconnect folder':'Save to PC'
-}
-function diskUI(){
- const b=$('pcSave')
- if(b){b.textContent=diskStatus();b.classList.toggle?.('on',!!diskError)}
-}
+
 function packAll(){
  return JSON.stringify({format:'SoftHour-1',owner,updated:new Date().toISOString(),profiles:Array.from(accounts.values(),r=>({id:r.id,theme:r.theme,data:JSON.parse(r.value)}))})
 }
@@ -382,153 +483,6 @@ function downloadAll(){
  a.href=URL.createObjectURL(new Blob([packAll()],{type:'application/json'}))
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-async function readDisk(dir,name){
- try{return await (await (await dir.getFileHandle(name)).getFile()).text()}
- catch(e){if(e.name==='NotFoundError')return null;throw e}
-}
-async function writeDisk(dir,name,text){
- const f=await dir.getFileHandle(name,{create:true})
- const stream=await f.createWritable()
- try{await stream.write(text);await stream.close()}catch(e){try{await stream.abort()}catch{}throw e}
- if(await readDisk(dir,name)!==text)throw Error('File verification failed.')
-}
-function pauseDisk(e){
- diskReady=false;diskError=e.message||'Folder access unavailable.'
- folder=null;queued=false;diskUI()
- tell('PC save paused. Open Save to PC to reconnect.')
-}
-async function flushDisk(){
- if(!folder||review)return
- queued=true
- if(writing)return
- writing=true;diskUI()
- try{
- while(queued){
-  queued=false
-  const dir=folder,body=packAll()
-  const commit=async()=>{
-   const current=await readDisk(dir,dbFile)
-   if(current!==revision)throw Error('The file changed outside this tab. Reconnect to review it.')
-   if(current!==null){
-    unpackAll(current)
-    await writeDisk(dir,previousFile,current)
-   }else if(await readDisk(dir,previousFile)!==null)throw Error('Only a previous copy was found. Import it before creating a new database in a new folder.')
-   await writeDisk(dir,dbFile,body)
-   revision=body;diskReady=true
-  }
-  if(navigator.locks)await navigator.locks.request('SoftHour-save',commit)
-  else await commit()
- }
- }catch(e){pauseDisk(e)}
- finally{writing=false;diskUI()}
-}
-async function rememberFolder(dir){
- remembered=dir
- if(!linkStore)return
- try{
- const store=linkStore.transaction('settings','readwrite').objectStore('settings')
- if(dir)store.put(dir,'folder');else store.delete('folder')
- }catch{}
-}
-async function recallFolder(){
- try{
- linkStore=await new Promise((ok,no)=>{
- const req=indexedDB.open('SoftHourFolderLink',1)
- req.onupgradeneeded=()=>req.result.createObjectStore('settings')
- req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error)
- })
- const read=linkStore.transaction('settings').objectStore('settings').get('folder')
- read.onsuccess=async()=>{
- const dir=read.result
- if(!dir||folder||remembered)return
- remembered=dir;diskUI()
- try{
- if(await dir.queryPermission({mode:'readwrite'})!=='granted')return
- const raw=await readDisk(dir,dbFile)
- if(!raw)return
- const {found}=unpackAll(raw)
- if(found.size!==accounts.size||Array.from(found).some(([id,r])=>{
- const current=accounts.get(id)
- if(!current||r.theme!==current.theme)return true
- const stored=JSON.parse(r.value),active=JSON.parse(current.value)
- for(const record of [stored,active])for(const k of Object.keys(record.days))if(!recorded(record.days[k]))delete record.days[k]
- return JSON.stringify(stored)!==JSON.stringify(active)
- }))return
- if(!folder&&remembered===dir){folder=dir;revision=raw;diskReady=true;diskUI()}
- }catch{}
- }
- }catch{}
-}
-function importRows({found,selected}){
- // Keep conflicting browser records under a distinct profile.
- const stamp=Date.now()
- for(const [id,row] of found){
-  const local=accounts.get(id)
-  if(local&&local.value!==row.value){
-   const data=JSON.parse(local.value)
-   if(data.name||data.books.length||Object.values(data.days).some(recorded)||data.h.length!==14){
-    let other=Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16)).join('')
-    data.name=(data.name||'My profile')+' (browser copy)'
-    accounts.set(other,{...local,id:other,name:data.name,value:JSON.stringify(data),stamp})
-   }
-  }
-  accounts.set(id,row)
- }
- if(!desktopDB)for(const row of accounts.values()){
-  try{
-   localStorage[keyFor(row.id)]=row.value
-   localStorage['gardenStamp_'+row.id]=String(row.stamp)
-   localStorage['gardenTheme_'+row.id]=String(row.theme)
-  }catch{}
-  if(vault)putAccount(row)
- }
- openAccount(selected)
-}
-async function connectPC(reuse=false){
- if(writing)return
- let dir
- try{
- dir=reuse?remembered:await window.showDirectoryPicker({mode:'readwrite',id:'softhour'})
- if(!dir||await dir.requestPermission({mode:'readwrite'})!=='granted')throw Error('Please allow folder access to save changes.')
- const raw=await readDisk(dir,dbFile)
- if(raw!==null){
-  const rows=unpackAll(raw)
-  if(!confirm('Load '+rows.found.size+' profile(s) from '+dir.name+'? Different browser entries will be kept in separate profiles. Future changes will save to this folder.'))return
-  importRows(rows)
- }
- folder=dir;revision=raw;diskError='';diskReady=false
- await rememberFolder(dir)
- await flushDisk()
- if(diskReady)tell('All profiles saved and verified on this PC.')
- }catch(e){if(e.name!=='AbortError')pauseDisk(e)}
- finally{if($('diskPanel').open)diskPanelUI()}
-}
-async function restoreAll(input){
- try{
- const data=unpackAll(await input.files[0].text())
- if(confirm('Import all profiles? Conflicting entries will be kept as separate browser copies.')){
- importRows(data);$('diskPanel').close();tell(desktopDB?'Profiles loaded. Check the SQLite save status.':'Profiles loaded. Connect a folder for automatic PC saves.')
- }
- }catch{alert('Select a valid all-profiles database or previous copy. For a single profile, use Settings → Restore backup.')}
- finally{input.value=''}
-}
-function diskPanelUI(){
- if(desktopDB)return sqlPanel()
- const box=$('diskPanel'),supported=!!window.showDirectoryPicker
- box.innerHTML=`<div class="row between"><h2>Save to PC</h2><button onclick="$('diskPanel').close()">Close</button></div>
- <p><b>${esc(diskStatus())}</b> · ${accounts.size} profile(s)</p>
- ${diskError?'<p>'+esc(diskError)+'</p>':''}
- ${folder?'<p>Folder · '+esc(folder.name)+'</p>':''}
- <p>${supported?'Choose a dedicated local folder. The planner saves all profiles in <b>SoftHour-Database.json</b> and keeps one previous copy. After clearing browser data, choose that same folder to load your history.':'Automatic folder saving needs desktop Chrome or Edge. Download a fresh copy after changes and import it to recover your profiles.'}</p>
- <div class=row>${writing?'Saving…':folder?btn('Save now','flushDisk().then(diskPanelUI)','on')+btn('Disconnect','disconnectPC()'):((remembered?btn('Reconnect','connectPC(true)','on'):'')+(supported?btn('Choose folder','connectPC()','on'):'')+btn('Import all profiles',"$('allFile').click()"))}
- ${btn('Download all profiles','downloadAll()')}</div>
- <p><small>Files contain unencrypted journal and financial records. Use a private folder. Wait for “Saved to PC” before clearing storage or closing this tab.</small></p>`
- if(!box.open)box.showModal()
-}
-function disconnectPC(){
- if(writing)return
- folder=null;revision=null;diskReady=false;diskError='';rememberFolder(null);diskUI();diskPanelUI()
-}
 
 function validateProfile(b){
 const str=x=>typeof x==='string',num=x=>Number.isFinite(x)&&x>=0,arr=(a,test)=>Array.isArray(a)&&a.every(x=>Array.isArray(x)&&test(...x))
@@ -540,7 +494,7 @@ if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!r||typeof r!=='object'||Array.isArray(r)||!A
 async function loadBackup(input){
 try{
 let b=JSON.parse(await input.files[0].text());validateProfile(b)
-if(confirm('Replace personal records with this backup? Your previous records will be retained in this browser as gardenPrevious.')){const prior=JSON.stringify(db);if(!desktopDB)localStorage['gardenPrevious_'+owner]=prior;db=b;storageOK=true;$('warning').hidden=true;go(today());tell('Backup restored')}
+if(confirm('Replace personal records with this backup? Your previous records will be retained in this browser as gardenPrevious.')){const prior=JSON.stringify(db);db=b;storageOK=true;$('warning').hidden=true;go(today());tell('Backup restored')}
 }catch{alert('Unable to restore. Choose a valid planner backup and check available storage.')}finally{input.value=''}
 }
 function edit(type,i=-1){
@@ -660,7 +614,7 @@ function syncTheme(now=new Date()){
 }
 function chooseTheme(value){
  preference=value
- try{if(!demo){if(!desktopDB&&owner==='main')localStorage.gardenTheme=String(value);save()}}catch{tell('Theme applied for this session')}
+ try{if(!demo){save()}}catch{tell('Theme applied for this session')}
  syncTheme()
  $('themeMenu').close()
 }
@@ -680,12 +634,12 @@ function clockCheck(){if(review||!db)return
  }
 }
 syncTheme()
-if(desktopDB||typeof window!=='undefined'&&window.location)startAccounts();else init()
+connectAuth()
 if(document.documentElement){
  setInterval(clockCheck,15000)
  document.addEventListener('visibilitychange',clockCheck)
  window.addEventListener('focus',clockCheck)
- window.addEventListener('beforeunload',e=>{if(writing||queued||(desktopDB&&diskError)){e.preventDefault();e.returnValue=true}})
+ window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
 }
 </script></html>
 
