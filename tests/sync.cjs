@@ -18,7 +18,7 @@ async function device(storage={},signed=true){
  const elements={},events={},timers=new Map()
  let changed,trigger,focused=false,num=0
  const api={
-  auth:{signInWithPassword:async({password})=>password==='test-fixture-only'?{data:{session}}:{error:Error('invalid')},getSession:async()=>({data:{session:signed?session:null}}),onAuthStateChange(fn){changed=fn}},
+  auth:{signInWithOtp:async()=>({error:{status:429,code:'over_email_send_rate_limit'}}),signInWithPassword:async({password})=>password==='test-fixture-only'?{data:{session}}:{error:Error('invalid')},getSession:async()=>({data:{session:signed?session:null}}),onAuthStateChange(fn){changed=fn}},
   from(){return {select:()=>query(),insert:row=>query({...row,revision:1}),update:row=>query(row)}},
   channel:()=>({on(k,f,fn){trigger=fn;return this},subscribe(){}})
  }
@@ -26,7 +26,7 @@ async function device(storage={},signed=true){
  const context=vm.createContext({
   document:{getElementById:el,querySelectorAll:()=>[],querySelector:()=>focused?{}:null,addEventListener:(k,f)=>events[k]=f},
   window:{supabase:{createClient:()=>api},addEventListener:(k,f)=>events[k]=f},
-  navigator:{onLine:true},localStorage:storage,structuredClone,crypto:require('node:crypto').webcrypto,
+  location:{origin:"https://example.invalid"},navigator:{onLine:true},localStorage:storage,structuredClone,crypto:require('node:crypto').webcrypto,
   setTimeout(fn){timers.set(++num,fn);return num},clearTimeout:id=>timers.delete(id),setInterval(){},clearInterval(){}
  })
  const run=text=>vm.runInContext(text,context)
@@ -36,8 +36,19 @@ async function device(storage={},signed=true){
  return {run,drain,events,focus(v){focused=v},login:()=>changed('SIGNED_IN',session),live:()=>trigger()}
 }
 ;(async()=>{
+ const cache={}
+ const limited=await device(cache,false)
+ limited.run("$('usePassword').onclick();$('loginEmail').value='test@example.invalid'")
+ await limited.run("$('signForm').onsubmit({preventDefault(){}})")
+ assert.match(limited.run("$('gateMsg').textContent"),/No email was sent/)
+ assert.equal(limited.run("$('loginSubmit').disabled"),true)
+ const reloaded=await device(cache,false)
+ reloaded.run("$('usePassword').onclick()")
+ assert.equal(reloaded.run("$('loginSubmit').disabled"),true)
+ reloaded.run("$('usePassword').onclick()")
+ assert.equal(reloaded.run("$('loginSubmit').disabled"),false)
  const byPassword=await device({},false)
- byPassword.run("$('usePassword').onclick();$('loginEmail').value='test@example.invalid';$('loginPassword').value='bad'")
+ byPassword.run("$('loginEmail').value='test@example.invalid';$('loginPassword').value='bad'")
  await byPassword.run("$('signForm').onsubmit({preventDefault(){}})")
  assert.equal(byPassword.run('loaded'),false)
  byPassword.run("$('loginPassword').value='test-fixture-only'")

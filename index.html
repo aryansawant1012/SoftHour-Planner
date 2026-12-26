@@ -68,7 +68,7 @@ header>svg>path:not([opacity]),header>svg>rect:not(:first-of-type),header>svg>g~
 #diskPanel{width:min(94vw,500px);line-height:1.55}#diskPanel button{margin-block:3px}#pcSave{color:var(--accent)}#pcSave.on{color:var(--ink);outline:2px solid #e39664}
 [hidden]{display:none!important}#gate{width:min(430px,94vw);margin:8vh auto 30px;overflow:hidden;padding:0}#gate form{padding:26px}#gate input{display:block;width:100%;margin:7px 0 19px;padding:13px 15px}#gate h1{font-size:36px;letter-spacing:-1px}#gate p{line-height:1.5}#gate .on{width:100%;padding:13px}#gate label{font-size:14px;font-weight:600}#gate .scene{background:radial-gradient(circle at 70% 39%,#fff3bc 0 22px,transparent 23px),radial-gradient(ellipse 95% 44% at 84% 109%,#39785c 0 99%,transparent 100%),radial-gradient(ellipse 84% 42% at 12% 104%,#79aa78 0 99%,transparent 100%),linear-gradient(var(--top),var(--edge));height:147px;display:flex;align-items:end;justify-content:space-around;color:#fff7ce;font-size:32px;padding-bottom:12px}#gateMsg{min-height:45px;font-size:14px}
 </style>
-<dialog id=passPanel><form id=passForm><h2>Set password</h2><p>Use this password with the same email on your other devices. Email sign-in stays available.</p><label>New password<input id=newPass type=password autocomplete=new-password required minlength=12 placeholder="At least 12 characters"></label><label>Confirm password<input id=confirmPass type=password autocomplete=new-password required minlength=12></label><p id=passMessage role=status></p><div class=row><button id=savePass class=on>Save password</button><button type=button onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog><section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label hidden id=passwordBlock>Password<input id=loginPassword type=password autocomplete=current-password disabled></label><button class=on id=loginSubmit disabled>Send sign-in link</button><button type=button id=usePassword style="margin-top:12px">Use password</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
+<dialog id=passPanel><form id=passForm><h2>Set password</h2><p>Use this password with the same email on your other devices. Email sign-in stays available.</p><label>New password<input id=newPass type=password autocomplete=new-password required minlength=12 placeholder="At least 12 characters"></label><label>Confirm password<input id=confirmPass type=password autocomplete=new-password required minlength=12></label><p id=passMessage role=status></p><div class=row><button id=savePass class=on>Save password</button><button type=button onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog><section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label id=passwordBlock>Password<input id=loginPassword type=password autocomplete=current-password required></label><button class=on id=loginSubmit disabled>Sign in</button><button type=button id=usePassword style="margin-top:12px">Use email link</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
 <script>
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),today=()=>dateKey(new Date())
 let day=today(),demo=false,db,d,timer,review=null
@@ -303,23 +303,43 @@ async function connectAuth(){
  if(loaded&&(event==='SIGNED_OUT'||(session&&session.user.id!==uid))){loaded=false;location.reload()}
  })
  if(data.session)await unlock(data.session)
- else $('gateMsg').textContent='Sign in with your account email to access your planner.'
- let passwordMode=false
- $('loginSubmit').disabled=false
- $('usePassword').onclick=()=>{
- passwordMode=!passwordMode
- $('loginPassword').value=''
- $('loginPassword').disabled=!passwordMode
- $('loginPassword').required=passwordMode
- $('passwordBlock').hidden=!passwordMode
- $('loginSubmit').textContent=passwordMode?'Sign in':'Send sign-in link'
- $('usePassword').textContent=passwordMode?'Use email link':'Use password'
- $('gateMsg').textContent=passwordMode?'Use the password set under Cloud sync on your signed-in device.':'Open the email link on this device, in this browser.'
+ let passwordMode=true,submitting=false,interval,emailWait=0
+ const waitKey='softHourEmailWait'
+ function readWait(){
+  try{const value=Number(localStorage[waitKey]);if(Number.isFinite(value)&&value>Date.now()&&value<=Date.now()+3600000)emailWait=value}catch{}
  }
+ function controls(){
+  const seconds=Math.max(0,Math.ceil((emailWait-Date.now())/1000))
+  $('loginSubmit').disabled=submitting||(!passwordMode&&seconds>0)
+  $('usePassword').disabled=submitting
+  $('loginSubmit').textContent=passwordMode?'Sign in':seconds?'Retry in '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):'Send sign-in link'
+  if(!seconds)clearInterval(interval)
+ }
+ function cooldown(seconds){
+  emailWait=Date.now()+seconds*1000
+  try{localStorage[waitKey]=String(emailWait)}catch{}
+  clearInterval(interval);interval=setInterval(controls,1000);controls()
+ }
+ function showMode(){
+  $('loginPassword').value=''
+  $('loginPassword').disabled=!passwordMode
+  $('loginPassword').required=passwordMode
+  $('passwordBlock').hidden=!passwordMode
+  $('usePassword').textContent=passwordMode?'Use email link':'Use password'
+  if(!passwordMode)readWait()
+  if(!loaded&&!data.session)$('gateMsg').textContent=passwordMode?'Use your planner password. To set one, open Cloud sync on a signed-in device.':emailWait>Date.now()?'Email requests are on cooldown. You can still sign in with a password.':'Open the link on this device in this browser. Email delivery is limited to two requests per hour.'
+  clearInterval(interval)
+  if(emailWait>Date.now())interval=setInterval(controls,1000)
+  controls()
+ }
+ showMode()
+ $('usePassword').onclick=()=>{passwordMode=!passwordMode;showMode()}
  $('signForm').onsubmit=async e=>{
  e.preventDefault()
+ if(!passwordMode)readWait()
+ if(submitting||(!passwordMode&&Date.now()<emailWait)){controls();return}
  const email=$('loginEmail').value.trim()
- $('loginSubmit').disabled=true;$('usePassword').disabled=true
+ submitting=true;controls()
  $('gateMsg').textContent=passwordMode?'Signing in…':'Requesting sign-in link…'
  try{
  if(passwordMode){
@@ -329,11 +349,19 @@ async function connectAuth(){
  }else{
   const sent=await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/',shouldCreateUser:false}})
   if(sent.error)throw sent.error
-  $('gateMsg').textContent='Open the newest link on this device in this browser. Opening it on your phone signs in only the phone.'
-  $('loginSubmit').textContent='Resend sign-in link'
+  cooldown(60)
+  $('gateMsg').textContent='Check your inbox and spam folder. Open the newest link in this browser. Opening it on your phone signs in only the phone.'
  }
- }catch(err){$('gateMsg').textContent=err.status===429?'Too many requests. Wait before retrying.':passwordMode?'Sign-in failed. Check your credentials or use an email link.':'Could not request a link. Check your approved email and connection.'}
- finally{$('loginPassword').value='';$('loginSubmit').disabled=false;$('usePassword').disabled=false}
+ }catch(err){
+  if(!passwordMode&&err.code==='over_email_send_rate_limit'){
+   cooldown(60)
+   $('gateMsg').textContent='No email was sent. The two-email hourly limit was reached. Use your password now or wait up to an hour for email delivery. The timer only prevents rapid retries.'
+  }else if(err.status===429){
+   if(!passwordMode)cooldown(60)
+   $('gateMsg').textContent='Too many requests. Please wait before trying again.'
+  }else $('gateMsg').textContent=passwordMode?'Sign-in failed. Check your email and password or use an email link.':'Could not request a link. Check your account email and connection.'
+ }
+ finally{$('loginPassword').value='';submitting=false;controls()}
  }
  }catch{$('gateMsg').textContent='Unable to connect. Reload to try again.';$('retryAuth').hidden=false}
 }
