@@ -3,7 +3,7 @@ async function main(){
 const key='SoftHour.widget.v1',home='https://softhour-planner-beryl.vercel.app/'
 const fm=FileManager.local(),path=fm.joinPath(fm.documentsDirectory(),'SoftHourWallpaper.jpg')
 let wall=null
-if(!config.runsInWidget&&args.queryParameters.refresh!=='1'){
+if(!config.runsInWidget){
  if(Keychain.contains(key)){
  const menu=new Alert()
  menu.title='SoftHour'
@@ -52,7 +52,7 @@ if(Keychain.contains(key)){
 }
 const w=new ListWidget()
 w.url=home
-w.setPadding(10,13,10,13)
+w.setPadding(7,10,7,10)
 const phase=data&&data.theme>=0&&data.theme<=5?Number(data.theme):[0,5,8,12,17,20].filter(h=>hour>=h).length-1
 const small=config.widgetFamily==='small'
 w.backgroundImage=landscape(phase,small,hour*60+now.getMinutes(),wall)
@@ -67,16 +67,17 @@ function line(box,str,size,bold=false){
 }
 const header=w.addStack()
 header.centerAlignContent()
-line(header,small?(data?pad(hour)+':'+pad(now.getMinutes()):'Retry'):['Good evening','Good morning','Good morning','Good afternoon','Good evening','Good evening'][phase],11,true)
+if(!small)line(header,['Good evening','Good morning','Good morning','Good afternoon','Good evening','Good evening'][phase],11,true)
 header.addSpacer()
 const refresh=header.addStack()
-refresh.url='scriptable:///run?scriptName='+encodeURIComponent(Script.name())+'&refresh=1'
+refresh.url=home+'?widget=1'
+if(small)header.addSpacer()
 const stamp=pad(hour)+':'+pad(now.getMinutes())
 refresh.backgroundColor=new Color('FFCF9E')
-refresh.cornerRadius=15
-refresh.setPadding(6,small?7:12,6,small?7:12)
+refresh.cornerRadius=22
+refresh.setPadding(12,small?13:20,12,small?13:20)
 const caption=refresh.addText('↻ Refresh')
-caption.font=Font.boldSystemFont(13)
+caption.font=Font.boldSystemFont(small?16:17)
 caption.textColor=new Color('29192E')
 caption.lineLimit=1
 caption.minimumScaleFactor=.85
@@ -89,9 +90,9 @@ if(data){
  w.addSpacer()
  const tasks=data.tasks.filter(t=>!t[1])
  const event=data.events.filter(t=>t[0]>=pad(hour)+':'+pad(now.getMinutes())).sort()[0]
- if(!tasks.length)line(w,data.tasks.length?'Priorities complete':'No priorities yet',13,true)
+ if(!tasks.length)line(w,small&&event?event.join('   '):data.tasks.length?'Priorities complete':'No priorities yet',13,true)
  for(const t of tasks.slice(0,small||event?1:2))line(w,'○  '+t[0],13,true)
- if(event)line(w,event.join('   '),12)
+ if(event&&!small)line(w,event.join('   '),12)
  else if(!small&&tasks.length<2)line(w,'No more events today',11)
 }else {w.addSpacer();line(w,warning,13,true)}
 w.refreshAfterDate=new Date(Date.now()+(data?5:2)*60000)

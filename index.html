@@ -506,7 +506,7 @@ async function showWidgets(){
  <h3>iPhone Home Screen widget</h3><p id=widgetStatus role=status>Checking last Home Screen request…</p><button class=on onclick="checkWidget()">↻ Refresh status</button><p>Already paired? Copy the updated script, replace the contents of your existing SoftHour script and run it. Keep your existing key. Choose a wallpaper crop for a glass effect. The landscape changes on refresh.</p>
  <ol><li>Install <a style="color:inherit" href="https://apps.apple.com/app/id1405459188" target="_blank" rel="noopener">Scriptable</a>. Tap Copy script below. In Scriptable tap +, paste and name it SoftHour.</li>
  <li>Return here and create a private key. Copy it, run SoftHour in Scriptable and paste the key when asked.</li>
- <li>On your Home Screen add a medium Scriptable widget. Edit the widget and select SoftHour. Tap the peach Refresh button to see a fresh preview in Scriptable. Updated shows when data was fetched. iOS decides when to redraw the Home Screen.</li></ol>
+ <li>On your Home Screen add a medium Scriptable widget. Edit the widget and select SoftHour. Tap the large Refresh button for the live dashboard in your browser. Sign in there once if needed. The Home Screen snapshot updates separately on the iOS schedule.</li></ol>
  <p>Anyone with this key can read this profile’s priorities, events, habit counts and water totals for today and adjacent dates. Creating a key replaces the previous one for this account. Revoke it here before sharing a device. Signing out does not revoke it.</p>
  <div class=row><button disabled id=copyScript onclick="copyWidget(false)">Copy script</button><button onclick="pairWidget(false)">Create key</button><button onclick="pairWidget(true)">Revoke key</button></div>
  <div id=keyBox hidden><input readonly type=password id=widgetKey aria-label="Private widget key"><button onclick="copyWidget(true)">Copy key</button></div><p role=status id=widgetInfo></p>`
@@ -535,7 +535,7 @@ function widgetStatusMessage(data){
  if(!data.fetched)return 'Waiting for a Home Screen request. A Scriptable preview is separate. If the widget is stuck, remove it from the Home Screen and add it again with the same script.'
  const time=new Date(data.fetched).toLocaleString()
  const recent=data.current&&data.day===today()
- return 'Last Home Screen request · '+time+' · '+(dirty?'Local edits still syncing.':recent?'Latest save served.':'Waiting for iOS to request the latest save.')+' Tap Refresh on your widget for a current preview. iOS controls Home Screen timing.'
+ return 'Last Home Screen request · '+time+' · '+(dirty?'Local edits still syncing.':recent?'Latest save served.':'Waiting for iOS to request the latest save.')+' Tap Refresh to open the live dashboard. iOS controls Home Screen timing.'
 }
 async function checkWidget(){
  const label=$('widgetStatus')

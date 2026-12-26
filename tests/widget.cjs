@@ -1,8 +1,8 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict')
 ;(async()=>{
- const lines=[]
+ const lines=[],stacks=[]
  class Widget{
- addStack(){return new Widget()} centerAlignContent(){} setPadding(){} addSpacer(){} addText(t){lines.push(t);return {}}
+ addStack(){const box=new Widget();stacks.push(box);return box} centerAlignContent(){} setPadding(...args){this.insets=args} addSpacer(){} addText(t){lines.push(t);return {}}
  }
  let phase=0
  const env={
@@ -17,9 +17,12 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
  for(phase=0;phase<6;phase++)await vm.runInNewContext('(async()=>{'+fs.readFileSync('SoftHour.js','utf8')+'})()',env)
  assert.ok(lines.includes('○  Read')&&lines.some(x=>x.includes('4/8')))
  assert.ok(lines.includes('↻ Refresh')&&lines.some(x=>x.includes('Updated ')))
+ const live='https://softhour-planner-beryl.vercel.app/?widget=1'
+ assert.ok(stacks.some(box=>box.url===live&&box.insets.join(',')==='12,20,12,20'))
  env.config.widgetFamily='small'
- env.Script.setWidget=w=>assert.match(w.url,/refresh=1/)
+ env.Script.setWidget=w=>assert.equal(w.url,live)
  await vm.runInNewContext('(async()=>{'+fs.readFileSync('SoftHour.js','utf8')+'})()',env)
+ assert.ok(stacks.some(box=>box.url===live&&box.insets.join(',')==='12,13,12,13'))
  const hooks={},cache=new Map()
  const context={self:{addEventListener:(k,f)=>hooks[k]=f,skipWaiting(){}},location:{origin:'https://fixture.test'},URL,Request:class{constructor(url){this.url=url}},
  caches:{open:async()=>({addAll:rs=>rs.forEach(r=>cache.set(r.url,r.url)),match:k=>cache.get(k)})},fetch:async()=>{throw Error('offline')}}
