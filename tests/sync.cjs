@@ -32,7 +32,7 @@ async function device(storage={},signed=true,widget=false){
  const run=text=>vm.runInContext(text,context)
  const drain=async()=>{const batch=[...timers.values()];timers.clear();for(let f of batch)await f();await new Promise(r=>setImmediate(r))}
  run(source)
- await run('connectAuth()')
+ if(widget)run('document.documentElement={classList:{add(){},toggle(){}},dataset:{}}');await run('connectAuth()')
  return {run,drain,events,focus(v){focused=v},login:()=>changed('SIGNED_IN',session),live:()=>trigger()}
 }
 ;(async()=>{
@@ -107,15 +107,29 @@ async function device(storage={},signed=true,widget=false){
  await first.drain()
  console.log("PASS: shared stopwatch, pause, resume, countdown limit and saved history")
  const mini=await device({},true,true)
- mini.run("document.documentElement={classList:{add(){}}};render()")
+ mini.run("render()")
  assert.match(mini.run("$('app').innerHTML"),/priorities/)
+ mini.run("d.tasks=[['Test priority',false]];d.events=[['23:59','Last event']];render()")
+ assert.match(mini.run("$('nextEvent').textContent"),/Last event/)
+ const action=mini.run("$('app').innerHTML").split('class=miniTask')[1].split('onclick="')[1].split('"')[0]
+ mini.run(action)
+ assert.equal(mini.run("d.tasks[0][1]"),true)
+ assert.equal(mini.run("$('app').innerHTML").includes('aria-pressed="true"'),true)
+ mini.run('toggleWatch()')
+ assert.match(mini.run("$('watchTime').textContent"),/^[0-9]{2}:[0-9]{2}$/)
+ mini.run('toggleWatch()')
+ assert.match(mini.run("$('watchTime').textContent"),/ (AM|PM)$/)
  mini.run("addWater(0)")
  await mini.drain()
  assert.ok(mini.run('d.v[0]')>=1)
- console.log('PASS: compact dashboard and water control')
+ const reopened=await device({},true,true)
+ assert.equal(reopened.run('d.tasks[0][1]'),true)
+ assert.equal(reopened.run('d.v[0]'),mini.run('d.v[0]'))
+ console.log('PASS: widget clock, event, priority and water across simulated restart')
  const legacy=await device({gardenData:JSON.stringify({name:'Legacy',h:[{n:'Read',g:1,u:'',c:0}],days:{'2025-01-01':{note:'kept'}},books:[]})})
  await legacy.drain()
  assert.equal(cloud.content.profiles.length,3)
  assert.equal(cloud.content.profiles[2].data.days['2025-01-01'].note,'kept')
  console.log('PASS: auth event, automatic save, live refresh, deferred edit, merge, retry, conflict copy and migration')
 })().catch(error=>{console.error(error);process.exitCode=1})
+
