@@ -23,7 +23,22 @@ class SoftHour {
         const int extended=-20,layered=0x80000;
         int old=GetWindowLongW(hwnd,extended);
         SetWindowLongW(hwnd,extended,old|layered);
-        if(!SetLayeredWindowAttributes(hwnd,0,230,2))SetWindowLongW(hwnd,extended,old);
+        if(!SetLayeredWindowAttributes(hwnd,0,209,2))SetWindowLongW(hwnd,extended,old);
+    }
+
+    [DllImport("gdi32.dll")] static extern IntPtr CreateRoundRectRgn(int x1,int y1,int x2,int y2,int w,int h);
+    [DllImport("user32.dll")] static extern int SetWindowRgn(IntPtr hwnd,IntPtr region,bool repaint);
+    [DllImport("gdi32.dll")] static extern bool DeleteObject(IntPtr obj);
+    [DllImport("user32.dll")] static extern uint GetDpiForWindow(IntPtr hwnd);
+    static void ClipFrame(IntPtr hwnd,int width,int height){
+        // Chrome paints its own caption. Clip the noninteractive frame in window coordinates.
+        // SetWindowPos uses logical dimensions, regions use physical pixels.
+        double scale=GetDpiForWindow(hwnd)/96.0;
+        width=(int)Math.Round(width*scale);
+        height=(int)Math.Round(height*scale);
+        int inset=(int)(11*scale),top=(int)(40*scale),arc=(int)(30*scale);
+        var region=CreateRoundRectRgn(inset,top,width-inset+1,height-inset+1,arc,arc);
+        if(region!=IntPtr.Zero && SetWindowRgn(hwnd,region,true)==0)DeleteObject(region);
     }
 
     static IntPtr Find(){
@@ -62,6 +77,7 @@ class SoftHour {
                 int width=Math.Min(380,area.Width-32),height=Math.Min(452,area.Height-32);
                 SetWindowPos(h,IntPtr.Zero,area.Right-width-16,area.Top+16,width,height,0x0040);
                 Tint(h);
+                ClipFrame(h,width,height);
                 SetForegroundWindow(h);
             }finally{gate.ReleaseMutex();}
         }
