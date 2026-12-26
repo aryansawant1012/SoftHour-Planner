@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Soft Hour · Daily garden</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#352f57"><meta name="apple-mobile-web-app-capable" content="yes"><title>Soft Hour · Daily garden</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f0e9df;color:#38291f;font:14px 'Segoe UI',sans-serif}main{max-width:1440px;margin:auto;padding:18px 22px 60px 92px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}nav,section,header,dialog{background:#fffcf5;border-radius:23px;padding:19px;box-shadow:0 8px 20px #61441e12,0 1px 3px #61441e09;border:none}nav{position:fixed;top:18px;bottom:18px;left:14px;display:flex;flex-direction:column;gap:12px;padding:10px;z-index:4;overflow:auto}button,input,select,textarea{font:inherit;color:inherit;border:0;border-radius:20px;background:#f3ede5;padding:9px 13px}button{cursor:pointer;transition:.18s}button:hover{filter:brightness(.95);transform:translateY(-1px)}nav button{font-size:20px;width:39px;background:none;padding:7px}.on,nav button:hover{background:#89603f;color:white}header,.full{grid-column:1/-1}header{position:relative;overflow:hidden;aspect-ratio:2.84;min-height:265px;color:#193248;padding:2.5%}header>svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}header>*:not(svg){position:relative}h1,h2{font:normal 26px Georgia;margin:0 0 5px;letter-spacing:-1.2px}h1{font-size:clamp(30px,4vw,62px);letter-spacing:-2px}.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.between{justify-content:space-between}header button,header small{background:#ffffffad;border-radius:25px;padding:7px 11px}small{font-size:12px;opacity:.82}.wide{grid-column:span 2}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.tile{border-radius:18px;min-height:111px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:11px;background:linear-gradient(0deg,var(--c) var(--p),transparent var(--p)),linear-gradient(120deg,#ffffff99,#ffffff66),var(--c)}.tile button{background:#ffffff65;padding:5px 8px}.tile .check{border:1px solid #39231444;border-radius:50%;width:31px;height:31px}.tile .done{background:#50332499;color:white}.tile svg{position:absolute;right:0;bottom:0;width:39px;pointer-events:none}.tile b{font-size:13px;display:block;overflow-wrap:anywhere;margin-right:18px}.stack{display:grid;gap:16px;grid-template-rows:1fr auto}.water{background:linear-gradient(#f9f7f0,#b8d8ee);display:flex;flex-direction:column}.glass{width:43%;height:160px;margin:auto;clip-path:polygon(0 0,100% 0,89% 100%,11% 100%);background:#ffffff77;padding:6px;position:relative}.glass div{height:100%;background:linear-gradient(90deg,#ffffff99,transparent 20%,#ffffff60 24%,transparent 30%,#ffffff66),repeating-linear-gradient(0deg,transparent 0 17px,#ffffff77 18px 19px),linear-gradient(#539ad600,#3577ae);background-color:#8bc4ea;transform:translateY(var(--level));transition:transform .6s}.blue{flex:1;background:#40759f;color:white}.faces button{font-size:clamp(19px,2vw,32px);padding:4px;background:none}.faces small{display:block;font-size:11px}.faces .chosen{background:#f4e4c9}input[type=range]{width:100%;accent-color:#936745}.task{padding:12px;margin:8px 0;border-radius:14px;background:#f2ebe3;overflow-wrap:anywhere}.task span{flex:1}.sky{background:radial-gradient(circle at 20% 28%,#fff8b1 0 12px,transparent 17px),linear-gradient(120deg,#94cce9,#fff0ce 45%,#9b889e 70%,#232550);min-height:225px}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:40px}.week div{min-height:105px;background:#ffffff77;border-radius:12px;padding:5px;text-align:center}.week button{width:100%;font-size:12px;padding:6px 2px;border-radius:8px;overflow-wrap:anywhere;margin-top:4px}.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;margin-top:18px}.heat button{aspect-ratio:1;border-radius:3px;padding:0}.breath{background:linear-gradient(135deg,#cde8de,#d6d7ee);text-align:center}.orb{display:block;margin:22px auto;width:94px;height:94px;border-radius:50%;background:#b4cbdc99;box-shadow:17px 0 #99cabb66,-17px 0 #99cabb66,0 17px #9ba5cf66,0 -17px #9ba5cf66}.running{animation:breathe 8s infinite}@keyframes breathe{50%{scale:1.35}}.shelf{border-bottom:10px solid #a77a55;display:flex;align-items:end;gap:4px;overflow:auto;min-height:160px}.shelf button{writing-mode:vertical-rl;border-radius:4px;height:143px;overflow:hidden}textarea{width:100%;height:145px;resize:vertical}dialog{width:min(390px,94vw);color:inherit}dialog::backdrop{background:#35200e55}dialog input,select{display:block;width:100%;margin:6px 0 15px}section{min-width:0;scroll-margin:15px}
 @media(max-width:1050px){.grid{grid-template-columns:repeat(3,1fr)}main{grid-template-columns:repeat(2,minmax(0,1fr))}.stack{grid-column:span 2;grid-template-columns:1fr 1fr;grid-template-rows:auto}.glass{height:112px}}
@@ -69,8 +69,8 @@ header>svg>path:not([opacity]),header>svg>rect:not(:first-of-type),header>svg>g~
 [hidden]{display:none!important}#gate{width:min(430px,94vw);margin:8vh auto 30px;overflow:hidden;padding:0}#gate form{padding:26px}#gate input{display:block;width:100%;margin:7px 0 19px;padding:13px 15px}#gate h1{font-size:36px;letter-spacing:-1px}#gate p{line-height:1.5}#gate .on{width:100%;padding:13px}#gate label{font-size:14px;font-weight:600}#gate .scene{background:radial-gradient(circle at 70% 39%,#fff3bc 0 22px,transparent 23px),radial-gradient(ellipse 95% 44% at 84% 109%,#39785c 0 99%,transparent 100%),radial-gradient(ellipse 84% 42% at 12% 104%,#79aa78 0 99%,transparent 100%),linear-gradient(var(--top),var(--edge));height:147px;display:flex;align-items:end;justify-content:space-around;color:#fff7ce;font-size:32px;padding-bottom:12px}#gateMsg{min-height:45px;font-size:14px}
 #counter{padding:16px 22px}#counter h2{font-size:23px}#focusTime{font:500 clamp(24px,3vw,36px) Georgia,serif;font-variant-numeric:tabular-nums;color:var(--accent);margin-right:10px}#minutes{width:82px}#clockControls{border-top:1px solid var(--outline);margin-top:14px;padding-top:13px}#clockControls small{display:block;margin-top:10px}#counter button:disabled{opacity:.48;cursor:default}#focusTrack{background:var(--soft);height:5px;border-radius:6px;margin-top:12px;overflow:hidden}#focusFill{height:100%;background:var(--accent)}#focusNote:not(:empty){font-size:13px;color:var(--accent);margin-top:8px}#counter .row{gap:10px}#focusStart{min-width:85px}
 #watch{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;white-space:nowrap}#watch svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}#watch line{transform-origin:12px 12px}
-</style>
-<dialog id=passPanel><form id=passForm><h2>Set password</h2><p>Use this password with the same email on your other devices. Email sign-in stays available.</p><label>New password<input id=newPass type=password autocomplete=new-password required minlength=12 placeholder="At least 12 characters"></label><label>Confirm password<input id=confirmPass type=password autocomplete=new-password required minlength=12></label><label class=row><input id=showPass type=checkbox style="width:auto;margin:0" onchange="togglePasswordVisibility(this.checked)"> Show both passwords</label><p id=passMessage role=status></p><div class=row><button id=savePass class=on>Save password</button><button type=button onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog><section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label id=passwordBlock>Password<input id=loginPassword type=password autocomplete=current-password required></label><button class=on id=loginSubmit disabled>Sign in</button><button type=button id=usePassword style="margin-top:12px">Use email link</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
+#widgets li{margin-bottom:10px}#widgets{line-height:1.5}.compact #rail{display:none!important}.compact body{padding:0}.compact #app:not([hidden]){margin:auto;display:grid;grid-template-columns:1fr;gap:10px;max-width:510px;padding:10px}.compact #Home{min-height:170px;padding:16px}.compact #Home h1{font-size:28px;margin:22px 0}.compact section{padding:16px}.compact .miniTask{display:block;width:100%;text-align:left;overflow-wrap:anywhere;margin:5px 0}.miniTask[aria-pressed=true]{text-decoration:line-through;opacity:.65}</style>
+<dialog id=passPanel><form id=passForm><h2>Set password</h2><p>Use this password with the same email on your other devices. Email sign-in stays available.</p><label>New password<input id=newPass type=password autocomplete=new-password required minlength=12 placeholder="At least 12 characters"></label><label>Confirm password<input id=confirmPass type=password autocomplete=new-password required minlength=12></label><label class=row><input id=showPass type=checkbox style="width:auto;margin:0" onchange="togglePasswordVisibility(this.checked)"> Show both passwords</label><p id=passMessage role=status></p><div class=row><button id=savePass class=on>Save password</button><button type=button onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog><section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label id=passwordBlock>Password<input id=loginPassword type=password autocomplete=current-password required></label><button class=on id=loginSubmit disabled>Sign in</button><button type=button id=usePassword style="margin-top:12px">Use email link</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=widgets></dialog><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
 <script>
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),today=()=>dateKey(new Date())
 let day=today(),demo=false,db,d,timer,review=null
@@ -195,7 +195,7 @@ async function syncNow(){
   const merged=dirty?reconcile(base,snapshot(),remote?.content):remote?.content
   if(!merged)throw Error('Missing cloud record')
   replaceState(merged)
-  base=remote?.content||null;rev=remote?.revision||0
+  base=remote?.content||null;rev=remote?.revision||0;rememberCloud()
   if(dirty)try{cachePending(merged)}catch{}
  }
  if(!dirty){state('✓ Synced');return}
@@ -207,7 +207,7 @@ async function syncNow(){
  if(saved.error)throw saved.error
  if(!saved.data){state('Merging changes…');return}
  if(!equal(saved.data.content,doc))throw Error('Verification failed')
- rev=saved.data.revision;base=doc
+ rev=saved.data.revision;base=doc;rememberCloud()
  if(n===change){
  dirty=false
  try{clearMyPending()}catch{}
@@ -248,8 +248,17 @@ async function openSession(session){
  uid=session.user.id
  $('gateMsg').textContent='Checking your planner…'
  try{
- const r=await client.from('planner_state').select('content,revision').eq('user_id',uid).maybeSingle()
+ let r,offline=false
+ try{
+ if(navigator.onLine===false)throw Error('offline')
+ r=await client.from('planner_state').select('content,revision').eq('user_id',uid).maybeSingle()
  if(r.error)throw r.error
+ }catch(error){
+ if(navigator.onLine!==false)throw error
+ const cached=JSON.parse(localStorage['offline:'+uid]||'null')
+ if(!cached?.content)throw error
+ r={data:cached};offline=true
+ }
  base=r.data?.content||null;rev=r.data?.revision||0
  let doc=base?structuredClone(base):{format:'SoftHour-1',owner:'main',profiles:[]}
  let saved=null,migrated=false
@@ -275,11 +284,13 @@ async function openSession(session){
   base=initial.data.content;rev=initial.data.revision
  }
  }
+ rememberCloud()
  replaceState(doc)
  loaded=true
  $('gate').hidden=true;$('app').hidden=false;$('rail').hidden=false
  if(saved||!equal(base,doc))stage()
  else{state('✓ Synced');try{localStorage['migrated:'+uid]='yes'}catch{}}
+ if(offline)state('Offline · Changes queued on this device')
  client.channel('planner-'+uid).on('postgres_changes',{event:'*',schema:'public',table:'planner_state',filter:'user_id=eq.'+uid},()=>syncNow()).subscribe()
  setInterval(()=>{if(!document.hidden)syncNow()},20000)
  const resume=()=>{if(remoteWaiting||dirty||needsRender)setTimeout(()=>{if(!editing())syncNow()},100)}
@@ -294,6 +305,7 @@ async function signOutPlanner(){
  if(dirty||busy){await syncNow();if(dirty||busy)return tell('Wait for sync or export your changes before signing out.')}
  const {error}=await client.auth.signOut({scope:'local'})
  if(error)return tell('Sign-out failed. Check your network and try again.')
+ try{localStorage.removeItem('offline:'+uid)}catch{}
  loaded=false;location.reload()
 }
 async function connectAuth(){
@@ -302,7 +314,7 @@ async function connectAuth(){
  const {data}=await client.auth.getSession()
  client.auth.onAuthStateChange((event,session)=>{
  if(event==='SIGNED_IN'&&session&&!loaded)setTimeout(()=>unlock(session),0)
- if(loaded&&(event==='SIGNED_OUT'||(session&&session.user.id!==uid))){loaded=false;location.reload()}
+ if(loaded&&(event==='SIGNED_OUT'||(session&&session.user.id!==uid))){try{localStorage.removeItem('offline:'+uid)}catch{}loaded=false;location.reload()}
  })
  if(data.session)await unlock(data.session)
  let passwordMode=true,submitting=false,interval,emailWait=0
@@ -443,12 +455,80 @@ function openAccount(id,name){
 function recorded(r){
  return focusSeconds(r)>0||r.archived?.length||r.v?.some(v=>v>0)||r.note?.trim()||r.energy!=null||r.mood!=null||['tasks','events','money'].some(k=>r[k]?.length)
 }
+const compact=location.search==='?widget=1'
+let installEvent
+window.addEventListener('beforeinstallprompt',e=>{installEvent=e})
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>tell('Offline setup failed. Reload online.'))
+async function showWidgets(){
+ $('profiles').close()
+ const panel=$('widgets')
+ panel.innerHTML=`<div class="row between"><h2>Apps & widgets</h2><button onclick="$('widgets').close()">Close</button></div>
+ <p>On iPhone, open this planner in Safari and choose Share → Add to Home Screen. On desktop, use your browser’s Install app menu.</p>
+ <div class=row>${installEvent?'<button onclick="installEvent.prompt();installEvent=null;this.hidden=true">Install SoftHour</button>':''}<button onclick="window.open('/?widget=1','SoftHourToday','popup,width=395,height=510')">Open desktop widget</button></div>
+ <h3>iPhone Home Screen widget</h3>
+ <ol><li>Install <a style="color:inherit" href="https://apps.apple.com/app/id1405459188" target="_blank" rel="noopener">Scriptable</a>. Tap Copy script below. In Scriptable tap +, paste and name it SoftHour.</li>
+ <li>Return here and create a private key. Copy it, run SoftHour in Scriptable and paste the key when asked.</li>
+ <li>On your Home Screen add a medium Scriptable widget. Edit the widget and select SoftHour. The ↻ time shows its last refresh.</li></ol>
+ <p>Anyone with this key can read this profile’s priorities, events, habit counts and water totals for today and adjacent dates. Creating a key replaces the previous one for this account. Revoke it here before sharing a device. Signing out does not revoke it.</p>
+ <div class=row><button disabled id=copyScript onclick="copyWidget(false)">Copy script</button><button onclick="pairWidget(false)">Create key</button><button onclick="pairWidget(true)">Revoke key</button></div>
+ <div id=keyBox hidden><input readonly type=password id=widgetKey aria-label="Private widget key"><button onclick="copyWidget(true)">Copy key</button></div><p role=status id=widgetInfo></p>`
+ panel.onclose=()=>{panel.innerHTML=''}
+ panel.showModal()
+ const button=$('copyScript')
+ try{
+ const response=await fetch('/SoftHour.js')
+ if(!response.ok)throw Error()
+ button.source=await response.text()
+ button.disabled=false
+ }catch{button.textContent='Reconnect to load script'}
+}
+async function copyWidget(key){
+ try{
+ let source=$('widgetKey').value
+ if(!key)source=$('copyScript').source
+ await navigator.clipboard.writeText(source)
+ $('widgetInfo').textContent=key?'Key copied. Paste it only into your SoftHour script.':'Script copied. Paste into a new Scriptable script.'
+ }catch{if($('widgetInfo'))$('widgetInfo').textContent='Copy failed. Allow clipboard access and retry.'}
+}
+async function pairWidget(disable){
+ if(!confirm(disable?'Disconnect your iPhone widget?':'Replace any existing widget key for this account?'))return
+ const {data,error}=await client.rpc('widget_pair',{profile:owner,disable})
+ if(!$('widgets').open)return
+ $('keyBox').hidden=disable||!!error
+ $('widgetKey').value=data||''
+ $('widgetInfo').textContent=error?'Unable to pair. Check sync and retry.':disable?'Access revoked.':'Copy your key before closing.'
+}
+function rememberCloud(){
+ try{if(uid&&base)localStorage['offline:'+uid]=JSON.stringify({content:base,revision:rev})}catch{}
+}
+function renderCompact(v,done){
+ const water=db.h.findIndex(h=>/water/i.test(h.n))
+ document.title='Today · SoftHour'
+ document.documentElement.classList.add('compact')
+ $('app').innerHTML=`<header id=Home>${garden(v)}<div class="row between"><small id=salute>${greeting()}</small>${watchMarkup()}</div>
+ <h1>${done} of ${v.length} in bloom</h1>
+ <div class=row>${water<0?'':`<button onclick="addWater(${water})">＋ Water · ${d.v[water]||0}/${db.h[water].g}</button>`}<button onclick="window.open('/','_blank','noopener')">Open planner ↗</button></div></header>
+ <section><h2>Today’s priorities</h2>${d.tasks.map(([n,y],i)=>`<button class=miniTask aria-pressed="${!!y}" onclick="d.tasks[${i}][1]=!d.tasks[${i}][1];render()">${y?'✓':'○'}  ${esc(n)}</button>`).join('')||'<p>No priorities yet</p>'}
+ <p id=nextEvent></p><small id=saveState></small></section>`
+ notifyStorage();paintWatch();nextEvent()
+}
+function addWater(i){
+ while(d.v.length<=i)d.v.push(0)
+ d.v[i]=(d.v[i]||0)+1
+ render()
+}
+function nextEvent(){
+ const now=new Date().toTimeString().slice(0,5)
+ const event=d.events.filter(e=>e[0]>=now).sort()[0]
+ $('nextEvent').textContent=event?'Up next · '+event.join('  '):'No more events today'
+}
+
 function profilePanel(){
  if(demo||review)return
  const panel=$('profiles')
  const list=Array.from(accounts.values())
  panel.innerHTML=`<div class="row between"><h2>Profiles</h2><button onclick="$('profiles').close()">Close</button></div>
- <div class=row><button onclick="$('profiles').close();settings()">Settings</button><button id=modeButton aria-label="Time of day" onclick="$('profiles').close();themes()">${phaseLabel()}</button></div>
+ <div class=row><button onclick="showWidgets()">Apps & widgets</button><button onclick="$('profiles').close();settings()">Settings</button><button id=modeButton aria-label="Time of day" onclick="$('profiles').close();themes()">${phaseLabel()}</button></div>
  <p>Each profile has its own habits, journal, schedule, money and books on this browser.</p>
  <div id=people></div>
  <form id=addPerson><label>New profile<input name=person required maxlength=24 placeholder="Your name"></label><button class=on>Create profile</button></form>
@@ -620,6 +700,7 @@ for(const a of document.getAnimations?.()||[]){
 d=db.days[day]??={};for(let k of ['tasks','events','money','v'])d[k]??=[]
 save();if(!storageOK)showWarning()
 let v=db.h.map((h,i)=>Math.min(1,(d.v[i]||0)/h.g)),done=v.filter(p=>p===1).length,dt=new Date(day+'T12:00'),start=(dt.getDay()+6)%7
+if(compact)return renderCompact(v,done)
 $('rail').innerHTML=['⌂ Home','＋ Add','◷ Schedule','◎ Habits','▤ Journal','▥ Books','＄ Money','▦ Progress','⚙ Profile'].map((s,i)=>`<button title="${s.slice(2)}" aria-label="${s.slice(2)}" class="${i===0?'on':''}" onclick="${i===1?'quick()':i===8?'settings()':"document.getElementById('"+s.slice(2)+"').scrollIntoView({behavior:'smooth'})"}">${s[0]}</button>`).join('')
 $('app').innerHTML=`${demo?'':'<div class="accountBar"><button onclick="profilePanel()"><span class=initial>'+esc(Array.from(db.name||'M')[0].toUpperCase())+'</span>'+esc(db.name||'My profile')+' ▾</button><button onclick="historyPanel()">↺ History</button><button id=pcSave onclick="diskPanelUI()">Cloud sync</button><button onclick="setupPassword()">Set password</button><button onclick="signOutPlanner()">Sign out</button><button onclick="downloadAll()">Download all profiles</button><small id=saveState></small></div>'}<header id=Home>${garden(v)}<div class="row between"><h1 onclick="edit(5)"><span id=salute>${greeting()}</span>${db.name?', '+esc(db.name):''}</h1><div class="row modes">${watchMarkup()}<small>✧ ${done*15} XP</small>${demo?btn('Demo · Return to planner','switchMode()'):''}</div></div>
 <div class=row>${btn('‹','go(shift(-1))')}<button onclick="pickDay()" >${dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</button><input type=date id=picker style="position:absolute;width:1px;opacity:0;padding:0" value="${day}" onchange="if(this.value)go(this.value)">${btn('›','go(shift(1))')}${day!==today()?btn('Today','go(today())'):''}<b>${done} of ${v.length} in bloom</b></div></header>
@@ -830,6 +911,7 @@ function themes(){
  m.showModal()
 }
 function clockCheck(){if(review||!db)return
+ if(compact&&loaded)nextEvent()
  syncTheme()
  let next=today()
  if(next!==clockDay&&!document.querySelector('dialog[open],textarea:focus,input:focus')){

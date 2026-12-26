@@ -38,3 +38,16 @@ Use a separate Supabase project for development. The checked-in browser configur
 - `tests/sync.cjs` runs the application logic in isolated browser simulations.
 
 See [deployment and database setup](docs/DEPLOYMENT.md) for provisioning, verification and rollback. The private license is in [LICENSE](LICENSE).
+
+
+## Install and widgets
+
+Open the production site over HTTPS. Install from Chrome’s app menu or Safari Share → Add to Home Screen. Open online and sign in before trying offline. The service worker caches static assets only. A signed-in device stores a local planner snapshot and pending edits in browser storage. Use only on trusted devices. Sign out online to remove the offline snapshot. Sign-in and synchronization require internet. Wait for Synced before clearing data.
+
+### Windows
+Launch Chrome with `--app=https://softhour-planner-beryl.vercel.app/?widget=1 --window-size=395,510` or use Profiles → Apps & widgets → Open desktop widget. This is a compact browser window with live updates, priorities and water controls. It is not registered with the Windows Widgets board.
+
+### iPhone
+Install Scriptable. Under Profiles → Apps & widgets copy the script into a new script named SoftHour. Create a key in the planner and paste it into the script's secure prompt on first run. Add the medium Scriptable widget and select SoftHour. The refresh time depends on iOS. Tap to open the planner. Widget contents can be visible to others. Revoke the key in the planner and remove the widget to disconnect.
+
+Deploy the widget SQL migration after planner_state. The key grants read-only summaries for one profile for UTC yesterday, today and tomorrow to accommodate time zones. One key per account. Treat it like a secret. The database stores its digest, Scriptable saves the original in Keychain. Changing Supabase projects requires updating SoftHour.js and index.html. Run `node tests/widget.cjs` alongside npm test. Test iPhone delivery on-device.

@@ -14,7 +14,7 @@ function query(data){
   return {data:structuredClone(cloud)}
  },single(){return this.maybeSingle()}}
 }
-async function device(storage={},signed=true){
+async function device(storage={},signed=true,widget=false){
  const elements={},events={},timers=new Map()
  let changed,trigger,focused=false,num=0
  const api={
@@ -26,7 +26,7 @@ async function device(storage={},signed=true){
  const context=vm.createContext({
   document:{getElementById:el,querySelectorAll:()=>[],querySelector:()=>focused?{}:null,addEventListener:(k,f)=>events[k]=f},
   window:{supabase:{createClient:()=>api},addEventListener:(k,f)=>events[k]=f},
-  location:{origin:"https://example.invalid"},navigator:{onLine:true},localStorage:storage,structuredClone,crypto:require('node:crypto').webcrypto,
+  location:{search:widget?'?widget=1':'',origin:"https://example.invalid"},navigator:{onLine:!down},localStorage:storage,structuredClone,crypto:require('node:crypto').webcrypto,
   setTimeout(fn){timers.set(++num,fn);return num},clearTimeout:id=>timers.delete(id),setInterval(){},clearInterval(){}
  })
  const run=text=>vm.runInContext(text,context)
@@ -75,6 +75,10 @@ async function device(storage={},signed=true){
  assert.equal(first.run('d.energy'),23);assert.equal(second.run('d.note'),'beta')
  down=true;second.run("d.note='offline';save()");await second.drain()
  assert.equal(second.run('dirty'),true)
+ const cold=await device(storage)
+ assert.equal(cold.run('loaded'),true)
+ assert.equal(cold.run('d.note'),'offline')
+ console.log('PASS: reopen offline with pending edits')
  down=false;second=await device(storage);await second.drain();await first.live()
  assert.equal(first.run('d.note'),'offline','pending edit survives client restart')
  first.run("d.note='one';save()");second.run("d.note='two';save()")
@@ -95,6 +99,13 @@ async function device(storage={},signed=true){
  assert.equal(first.run("Object.keys(d.focusSessions).length"),2)
  await first.drain()
  console.log("PASS: shared stopwatch, pause, resume, countdown limit and saved history")
+ const mini=await device({},true,true)
+ mini.run("document.documentElement={classList:{add(){}}};render()")
+ assert.match(mini.run("$('app').innerHTML"),/priorities/)
+ mini.run("addWater(0)")
+ await mini.drain()
+ assert.ok(mini.run('d.v[0]')>=1)
+ console.log('PASS: compact dashboard and water control')
  const legacy=await device({gardenData:JSON.stringify({name:'Legacy',h:[{n:'Read',g:1,u:'',c:0}],days:{'2025-01-01':{note:'kept'}},books:[]})})
  await legacy.drain()
  assert.equal(cloud.content.profiles.length,3)
