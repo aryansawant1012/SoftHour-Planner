@@ -70,18 +70,19 @@ header.centerAlignContent()
 if(!small)line(header,['Good evening','Good morning','Good morning','Good afternoon','Good evening','Good evening'][phase],11,true)
 header.addSpacer()
 const refresh=header.addStack()
-refresh.url=home+'?widget=1'
 if(small)header.addSpacer()
 const stamp=pad(hour)+':'+pad(now.getMinutes())
-refresh.backgroundColor=new Color('FFCF9E')
-refresh.cornerRadius=22
-refresh.setPadding(12,small?13:20,12,small?13:20)
-const caption=refresh.addText('↻ Refresh')
-caption.font=Font.boldSystemFont(small?16:17)
-caption.textColor=new Color('29192E')
-caption.lineLimit=1
-caption.minimumScaleFactor=.85
-if(small)w.url=refresh.url
+const interactive=parseInt(Device.systemVersion(),10)>=17
+if(interactive&&typeof refresh.addRefreshButton==='function'){
+ refresh.cornerRadius=22
+ refresh.backgroundColor=new Color('241D36',.78)
+ refresh.setPadding(5,small?5:12,5,small?5:12)
+ refresh.addRefreshButton('↻ Refresh')
+}else if(interactive&&typeof w.addRefreshButton==='function'){
+ w.addRefreshButton('↻ Refresh')
+}else{
+ line(refresh,interactive?'Update Scriptable':'Requires iOS 17',11,true)
+}
 w.addSpacer(3)
 if(data){
  line(w,data.done+' of '+data.total+' in bloom',small?16:20,true)

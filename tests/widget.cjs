@@ -1,11 +1,11 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict')
 ;(async()=>{
- const lines=[],stacks=[]
+ const lines=[],stacks=[],buttons=[]
  class Widget{
- addStack(){const box=new Widget();stacks.push(box);return box} centerAlignContent(){} setPadding(...args){this.insets=args} addSpacer(){} addText(t){lines.push(t);return {}}
+ addRefreshButton(title){buttons.push({title,box:this})} addStack(){const box=new Widget();stacks.push(box);return box} centerAlignContent(){} setPadding(...args){this.insets=args} addSpacer(){} addText(t){lines.push(t);return {}}
  }
  let phase=0
- const env={
+ const env={Device:{systemVersion:()=>"17.0"},
   FileManager:{local:()=>({documentsDirectory(){return ''},joinPath(){return ''},fileExists(){return false}})},
   Rect:class{},Point:class{},Size:class{},Path:class{move(){} addLine(){} closeSubpath(){}},
   DrawContext:class{setFillColor(){} fillRect(){} fillEllipse(){} addPath(){} fillPath(){} getImage(){return true}},
@@ -16,13 +16,22 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
  }
  for(phase=0;phase<6;phase++)await vm.runInNewContext('(async()=>{'+fs.readFileSync('SoftHour.js','utf8')+'})()',env)
  assert.ok(lines.includes('○  Read')&&lines.some(x=>x.includes('4/8')))
- assert.ok(lines.includes('↻ Refresh')&&lines.some(x=>x.includes('Updated ')))
- const live='https://softhour-planner-beryl.vercel.app/?widget=1'
- assert.ok(stacks.some(box=>box.url===live&&box.insets.join(',')==='12,20,12,20'))
+ assert.ok(lines.some(x=>x.includes('Updated ')))
+ assert.equal(buttons.length,6)
+ const render=()=>vm.runInNewContext('(async()=>{'+fs.readFileSync('SoftHour.js','utf8')+'})()',env)
  env.config.widgetFamily='small'
- env.Script.setWidget=w=>assert.equal(w.url,live)
- await vm.runInNewContext('(async()=>{'+fs.readFileSync('SoftHour.js','utf8')+'})()',env)
- assert.ok(stacks.some(box=>box.url===live&&box.insets.join(',')==='12,13,12,13'))
+ env.Request=class{async loadJSON(){return {tasks:[],events:[],water:[5,8],done:3,total:7,theme:0}}}
+ await render()
+ assert.ok(lines.some(x=>x.includes('5/8')))
+ assert.equal(buttons.length,7)
+ assert.ok(buttons.every(b=>b.title==='↻ Refresh'&&!b.box.url))
+ delete Widget.prototype.addRefreshButton
+ await render()
+ assert.ok(lines.includes('Update Scriptable'))
+ env.Device.systemVersion=()=>'16.5'
+ await render()
+ assert.ok(lines.includes('Requires iOS 17'))
+ console.log('PASS: in-place refresh registration, changed water data and unsupported versions')
  const hooks={},cache=new Map()
  const context={self:{addEventListener:(k,f)=>hooks[k]=f,skipWaiting(){}},location:{origin:'https://fixture.test'},URL,Request:class{constructor(url){this.url=url}},
  caches:{open:async()=>({addAll:rs=>rs.forEach(r=>cache.set(r.url,r.url)),match:k=>cache.get(k)})},fetch:async()=>{throw Error('offline')}}
