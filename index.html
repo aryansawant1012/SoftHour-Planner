@@ -67,8 +67,9 @@ header>svg>path:not([opacity]),header>svg>rect:not(:first-of-type),header>svg>g~
 #profiles,#pastDays{width:min(475px,94vw);max-height:85dvh}#profiles p,#pastDays p{line-height:1.5}.person{display:grid;gap:6px;width:100%;border-radius:13px;text-align:left;margin:8px 0;padding:14px;overflow-wrap:anywhere}.person span{font-size:13px}#addPerson{margin:20px 0}#addPerson input{margin:7px 0}.accountBar{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.accountBar button{background:var(--paper);box-shadow:inset 0 0 0 1px var(--outline);font-weight:600}.accountBar small{margin-left:auto}.accountBar .initial{background:var(--accent);color:var(--paper);display:inline-grid;place-items:center;border-radius:50%;width:26px;height:26px;margin-right:7px}.accountBar button:first-child{padding:5px 14px 5px 6px}#people{max-height:28vh;overflow:auto}
 #diskPanel{width:min(94vw,500px);line-height:1.55}#diskPanel button{margin-block:3px}#pcSave{color:var(--accent)}#pcSave.on{color:var(--ink);outline:2px solid #e39664}
 [hidden]{display:none!important}#gate{width:min(430px,94vw);margin:8vh auto 30px;overflow:hidden;padding:0}#gate form{padding:26px}#gate input{display:block;width:100%;margin:7px 0 19px;padding:13px 15px}#gate h1{font-size:36px;letter-spacing:-1px}#gate p{line-height:1.5}#gate .on{width:100%;padding:13px}#gate label{font-size:14px;font-weight:600}#gate .scene{background:radial-gradient(circle at 70% 39%,#fff3bc 0 22px,transparent 23px),radial-gradient(ellipse 95% 44% at 84% 109%,#39785c 0 99%,transparent 100%),radial-gradient(ellipse 84% 42% at 12% 104%,#79aa78 0 99%,transparent 100%),linear-gradient(var(--top),var(--edge));height:147px;display:flex;align-items:end;justify-content:space-around;color:#fff7ce;font-size:32px;padding-bottom:12px}#gateMsg{min-height:45px;font-size:14px}
+#counter{padding:16px 22px}#counter h2{font-size:23px}#focusTime{font:500 clamp(24px,3vw,36px) Georgia,serif;font-variant-numeric:tabular-nums;color:var(--accent);margin-right:10px}#minutes{width:82px}#clockControls{border-top:1px solid var(--outline);margin-top:14px;padding-top:13px}#clockControls small{display:block;margin-top:10px}#counter button:disabled{opacity:.48;cursor:default}#focusTrack{background:var(--soft);height:5px;border-radius:6px;margin-top:12px;overflow:hidden}#focusFill{height:100%;background:var(--accent)}#focusNote:not(:empty){font-size:13px;color:var(--accent);margin-top:8px}#counter .row{gap:10px}#focusStart{min-width:85px}
 </style>
-<dialog id=passPanel><form id=passForm><h2>Set password</h2><p>Use this password with the same email on your other devices. Email sign-in stays available.</p><label>New password<input id=newPass type=password autocomplete=new-password required minlength=12 placeholder="At least 12 characters"></label><label>Confirm password<input id=confirmPass type=password autocomplete=new-password required minlength=12></label><p id=passMessage role=status></p><div class=row><button id=savePass class=on>Save password</button><button type=button onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog><section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label id=passwordBlock>Password<input id=loginPassword type=password autocomplete=current-password required></label><button class=on id=loginSubmit disabled>Sign in</button><button type=button id=usePassword style="margin-top:12px">Use email link</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
+<dialog id=passPanel><form id=passForm><h2>Set password</h2><p>Use this password with the same email on your other devices. Email sign-in stays available.</p><label>New password<input id=newPass type=password autocomplete=new-password required minlength=12 placeholder="At least 12 characters"></label><label>Confirm password<input id=confirmPass type=password autocomplete=new-password required minlength=12></label><label class=row><input id=showPass type=checkbox style="width:auto;margin:0" onchange="togglePasswordVisibility(this.checked)"> Show both passwords</label><p id=passMessage role=status></p><div class=row><button id=savePass class=on>Save password</button><button type=button onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog><section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label id=passwordBlock>Password<input id=loginPassword type=password autocomplete=current-password required></label><button class=on id=loginSubmit disabled>Sign in</button><button type=button id=usePassword style="margin-top:12px">Use email link</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
 <script>
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),today=()=>dateKey(new Date())
 let day=today(),demo=false,db,d,timer,review=null
@@ -365,10 +366,13 @@ async function connectAuth(){
  }
  }catch{$('gateMsg').textContent='Unable to connect. Reload to try again.';$('retryAuth').hidden=false}
 }
+function togglePasswordVisibility(show){
+ for(let id of ['newPass','confirmPass'])$(id).type=show?'text':'password'
+}
 function setupPassword(){
- $('diskPanel').close()
+ if($('diskPanel').open)$('diskPanel').close()
  const panel=$('passPanel'),form=$('passForm'),message=$('passMessage')
- form.reset();message.textContent=''
+ form.reset();togglePasswordVisibility(false);message.textContent=''
  panel.onclose=()=>form.reset()
  form.onsubmit=async e=>{
   e.preventDefault()
@@ -379,7 +383,7 @@ function setupPassword(){
    if(error)throw error
    panel.close();tell('Password saved. You can now sign in on another device.')
   }catch(err){message.textContent=err.code==='weak_password'?'Choose a stronger password.':'Password not changed. Sign in again with a fresh email link and retry.'}
-  finally{$('savePass').disabled=false;form.reset()}
+  finally{$('savePass').disabled=false;form.reset();togglePasswordVisibility(false)}
  }
  panel.showModal()
 }
@@ -436,7 +440,7 @@ function openAccount(id,name){
  if(typeof window!=='undefined'&&window.scrollTo)window.scrollTo(0,0)
 }
 function recorded(r){
- return r.archived?.length||r.v?.some(v=>v>0)||r.note?.trim()||r.energy!=null||r.mood!=null||['tasks','events','money'].some(k=>r[k]?.length)
+ return focusSeconds(r)>0||r.archived?.length||r.v?.some(v=>v>0)||r.note?.trim()||r.energy!=null||r.mood!=null||['tasks','events','money'].some(k=>r[k]?.length)
 }
 function profilePanel(){
  if(demo||review)return
@@ -474,7 +478,7 @@ function historyPanel(){
  const items=rows.filter(([k,r])=>[k,r.note,...(Array.isArray(r.archived)?r.archived:[]),...(r.tasks||[]).flat(),...(r.events||[]).flat(),...(r.money||[]).flat()].join(' ').toLowerCase().includes(term))
  $('records').innerHTML=items.map(([k,r])=>{
  const mood=['Rough','Low','Okay','Good','Great'][r.mood]
- let details=[db.h.filter((h,i)=>r.v?.[i]>=h.g).length+' habits done',mood,r.tasks?.length?r.tasks.filter(t=>t[1]).length+'/'+r.tasks.length+' tasks':'',r.events?.length?r.events.length+' events':'',r.money?.length?r.money.length+' transactions':''].filter(Boolean)
+ let details=[focusSeconds(r)?formatTime(focusSeconds(r))+' focus':'',db.h.filter((h,i)=>r.v?.[i]>=h.g).length+' habits done',mood,r.tasks?.length?r.tasks.filter(t=>t[1]).length+'/'+r.tasks.length+' tasks':'',r.events?.length?r.events.length+' events':'',r.money?.length?r.money.length+' transactions':''].filter(Boolean)
  return `<button class=person onclick="revisit('${k}')"><b>${k}</b><small>${details.join(' · ')}</small>${Array.isArray(r.archived)&&r.archived.length?'<span>Archived · '+esc(r.archived.join(' · '))+'</span>':''}${r.note?'<span>'+esc(r.note.slice(0,85))+'</span>':''}</button>`
  }).join('')||'<p>No matching days yet. Add an entry to see it here.</p>'
  }
@@ -508,6 +512,88 @@ tell(db.h[i].n+' in bloom  ·  +15 XP')
 }
 }
 function switchMode(){if(!storageOK)return tell('Export your changes before leaving this temporary session.');demo=!demo;day=today();init()}
+
+// Store elapsed milliseconds and a start timestamp, never individual ticks.
+function formatTime(seconds){
+ const n=Math.max(0,Math.floor(seconds))
+ return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>String(v).padStart(2,'0')).join(':')
+}
+function focusSeconds(record){
+ return Object.values(record?.focusSessions||{}).reduce((sum,n)=>sum+(Number.isSafeInteger(n)&&n>0?n:0),0)
+}
+function counterAt(clock,now=Date.now()){
+ const raw=clock.elapsed+(clock.start===null?0:Math.max(0,now-clock.start))
+ const complete=clock.limit>0&&raw>=clock.limit
+ return {elapsed:complete?clock.limit:raw,complete,display:clock.limit?Math.max(0,Math.ceil((clock.limit-raw)/1000)):Math.floor(raw/1000)}
+}
+let clockOpen=false,announced=''
+function timerBlock(){
+ const c=db.focusTimer
+ return `<section id=counter class=full>
+ <div class="row between"><div><h2>Focus timer</h2><small id=focusTotal>${day} · ${formatTime(focusSeconds(d))} saved</small></div>
+ <div class="row timeButtons"><output id=focusTime role=timer>00:00:00</output>
+ <button class=on id=focusStart onclick="toggleFocus()">Start</button>
+ <button aria-controls=clockControls aria-expanded="${clockOpen}" onclick="expandClock()">${clockOpen?'Hide options':'Timer options'}</button></div></div>
+ <div id=clockControls ${clockOpen?'':'hidden'}>
+ <div class="row between"><div class=row>
+ <button onclick="setCounter(0)" class="${!c?.limit?'on':''}" ${c?'disabled':''}>Stopwatch</button>
+ <label>Countdown <input type=number min=1 max=1440 id=minutes value="${c?.limit?c.limit/60000:25}" ${c?'disabled':''}> min</label>
+ <button onclick="setCounter(1)" ${c?'disabled':''}>Start countdown</button></div>
+ <div class=row><button onclick="logFocus()" id=finishClock>Save session</button><button onclick="resetFocus()" ${c?'':'disabled'}>Reset</button></div></div>
+ <small>Sessions are saved to their start date in History. Reset discards the current session.</small>
+ </div>
+ <div id=focusTrack hidden><div id=focusFill></div></div>
+ <div id=focusNote aria-live=polite></div></section>`
+}
+function expandClock(){
+ clockOpen=!clockOpen
+ const button=document.querySelector('[aria-controls="clockControls"]')
+ button.textContent=clockOpen?'Hide options':'Timer options'
+ button.setAttribute('aria-expanded',String(clockOpen))
+ $('clockControls').hidden=!clockOpen
+}
+function paintCounter(){
+ if(!loaded||demo||review||!db||!$('focusTime'))return
+ const c=db.focusTimer,view=c?counterAt(c):null
+ $('focusTime').textContent=formatTime(view?.display||0)
+ $('focusStart').textContent=!c?'Start':view.complete?'Save session':c.start===null?'Resume':'Pause'
+ $('finishClock').disabled=!view||view.elapsed<1000
+ $('focusTrack').hidden=!c?.limit
+ if(c?.limit)$('focusFill').style.width=100*view.elapsed/c.limit+'%'
+ let note=!c?'':view.complete?'Time’s up · Save your session to History.':(c.limit?'Countdown':'Stopwatch')+(c.start===null?' · Paused':' · Running')
+ if($('focusNote').textContent!==note)$('focusNote').textContent=note
+ if(view?.complete&&announced!==c.id){announced=c.id;tell('Countdown complete')}
+}
+function setCounter(countdown){
+ if(db.focusTimer||review||demo)return
+ let minutes=countdown?Number($('minutes').value):0
+ if(countdown&&(!Number.isInteger(minutes)||minutes<1||minutes>1440))return tell('Enter 1 to 1,440 whole minutes.')
+ db.focusTimer={id:makeID(),date:today(),limit:minutes*60000,elapsed:0,start:Date.now()}
+ clockOpen=true;render()
+}
+function toggleFocus(){
+ let c=db.focusTimer
+ if(!c)return setCounter(0)
+ const now=Date.now(),view=counterAt(c,now)
+ if(view.complete)return logFocus()
+ if(c.start===null)c.start=now
+ else{c.elapsed=view.elapsed;c.start=null}
+ render()
+}
+function logFocus(){
+ let c=db.focusTimer
+ if(!c)return
+ const n=Math.floor(counterAt(c).elapsed/1000)
+ if(!n)return tell('Wait at least one second.')
+ const r=db.days[c.date]??={}
+ ;(r.focusSessions??={})[c.id]=n
+ delete db.focusTimer
+ render();tell(formatTime(n)+' saved · '+c.date)
+}
+function resetFocus(){
+ if(db.focusTimer&&confirm('Discard this timer without saving the session?')){delete db.focusTimer;render()}
+}
+
 function render(){
 const phases=new Map()
 for(const a of document.getAnimations?.()||[]){
@@ -517,8 +603,9 @@ d=db.days[day]??={};for(let k of ['tasks','events','money','v'])d[k]??=[]
 save();if(!storageOK)showWarning()
 let v=db.h.map((h,i)=>Math.min(1,(d.v[i]||0)/h.g)),done=v.filter(p=>p===1).length,dt=new Date(day+'T12:00'),start=(dt.getDay()+6)%7
 $('rail').innerHTML=['⌂ Home','＋ Add','◷ Schedule','◎ Habits','▤ Journal','▥ Books','＄ Money','▦ Progress','⚙ Profile'].map((s,i)=>`<button title="${s.slice(2)}" aria-label="${s.slice(2)}" class="${i===0?'on':''}" onclick="${i===1?'quick()':i===8?'settings()':"document.getElementById('"+s.slice(2)+"').scrollIntoView({behavior:'smooth'})"}">${s[0]}</button>`).join('')
-$('app').innerHTML=`${demo?'':'<div class="accountBar"><button onclick="profilePanel()"><span class=initial>'+esc(Array.from(db.name||'M')[0].toUpperCase())+'</span>'+esc(db.name||'My profile')+' ▾</button><button onclick="historyPanel()">↺ History</button><button id=pcSave onclick="diskPanelUI()">Cloud sync</button><button onclick="signOutPlanner()">Sign out</button><button onclick="downloadAll()">Download all profiles</button><small id=saveState></small></div>'}<header id=Home>${garden(v)}<div class="row between"><h1 onclick="edit(5)"><span id=salute>${greeting()}</span>${db.name?', '+esc(db.name):''}</h1><div class="row modes"><button id=modeButton aria-label="Time of day" onclick="themes()">${phaseLabel()}</button><small>✧ ${done*15} XP</small>${btn(demo?'Demo · Return to planner':'⚙ Settings',demo?'switchMode()':'settings()')}</div></div>
+$('app').innerHTML=`${demo?'':'<div class="accountBar"><button onclick="profilePanel()"><span class=initial>'+esc(Array.from(db.name||'M')[0].toUpperCase())+'</span>'+esc(db.name||'My profile')+' ▾</button><button onclick="historyPanel()">↺ History</button><button id=pcSave onclick="diskPanelUI()">Cloud sync</button><button onclick="setupPassword()">Set password</button><button onclick="signOutPlanner()">Sign out</button><button onclick="downloadAll()">Download all profiles</button><small id=saveState></small></div>'}<header id=Home>${garden(v)}<div class="row between"><h1 onclick="edit(5)"><span id=salute>${greeting()}</span>${db.name?', '+esc(db.name):''}</h1><div class="row modes"><button id=modeButton aria-label="Time of day" onclick="themes()">${phaseLabel()}</button><small>✧ ${done*15} XP</small>${btn(demo?'Demo · Return to planner':'⚙ Settings',demo?'switchMode()':'settings()')}</div></div>
 <div class=row>${btn('‹','go(shift(-1))')}<button onclick="pickDay()" >${dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</button><input type=date id=picker style="position:absolute;width:1px;opacity:0;padding:0" value="${day}" onchange="if(this.value)go(this.value)">${btn('›','go(shift(1))')}${day!==today()?btn('Today','go(today())'):''}<b>${done} of ${v.length} in bloom</b></div></header>
+${demo?'':timerBlock()}
 <section class=wide id=Habits><div class="row between"><div><h2>Habits</h2><small>${done} of ${v.length} done</small></div><div style="color:var(--accent)">${v.map(p=>p===1?'✿':'·').join(' ─ ')}　${btn('＋','edit(0)')}</div></div><div class=grid>
 ${db.h.map((h,i)=>`<div class=tile style="--c:${colors[i%12]};--p:${100*v[i]}%"><div class="row between">${btn(v[i]===1?'✓':'○','update('+i+','+(v[i]===1?0:h.g)+')','check '+(v[i]===1?'done':''))}${(h.g>1?btn('+1','update('+i+',(d.v['+i+']||0)+1)'):'')+btn('···','edit(0,'+i+')')}</div><div onclick="edit(0,${i})" style="cursor:pointer"><b>${esc(h.n)}</b><small>${h.g===1?(v[i]?'Done':'Not yet'):(d.v[i]||0)+' / '+h.g+' '+esc(h.u)}</small></div><svg viewBox="0 0 48 105">${plant(i,v[i])}</svg></div>`).join('')}${btn('⚘  Plant another','edit(0)')}</div></section>
 <div class=stack><section class=water><h2>Drink water</h2><small>${d.v[0]||0} of ${db.h[0].g} glasses</small><div class=glass><div style="--level:${100-100*v[0]}%">${seq(7,i=>'<i style="left:'+(12+i*12)+'%;animation-delay:-'+i*.43+'s"></i>')}</div></div><div class=row>${btn('−','update(0,(d.v[0]||0)-1)')}${btn('＋  Pour a glass','update(0,(d.v[0]||0)+1)','blue')}</div></section>
@@ -532,7 +619,7 @@ ${db.h.map((h,i)=>`<div class=tile style="--c:${colors[i%12]};--p:${100*v[i]}%">
 <section id=Money><div class="row between"><h2>Money</h2>${btn('＋','edit(4)')}</div><p><small>${day.slice(0,7)} · Monthly totals</small><div class=summary>${totals()}</div>Daily net　<b>${d.money.reduce((s,x)=>s+x[1],0).toFixed(2)}</b></p>${d.money.map(([n,x],i)=>btn(esc(n)+'　'+x.toFixed(2),'edit(4,'+i+')')).join(' ')}</section>
 <section class=full id=Journal><h2>Journal</h2><p>${day} · Saves as you type</p><textarea placeholder="What do you want to remember about today?" oninput="d.note=this.value;save()">${esc(d.note||'')}</textarea></section><section class="full row between"><small>${demo?'Demo entries':'Local planner'} · ${desktopDB?'SQLite on this PC':storageOK?'Private cloud planner':'Temporary session'}</small><div class=row>${btn('Export backup','backup()')}${btn('Settings','settings()')}</div></section>`
 notifyStorage()
-tick()
+tick();paintCounter()
 for(const a of document.getAnimations?.()||[]){
  if(phases.has(a.animationName))a.currentTime=phases.get(a.animationName)
 }
@@ -581,7 +668,12 @@ function downloadAll(){
 function validateProfile(b){
 const str=x=>typeof x==='string',num=x=>Number.isFinite(x)&&x>=0,arr=(a,test)=>Array.isArray(a)&&a.every(x=>Array.isArray(x)&&test(...x))
 if(!str(b.name)||!Array.isArray(b.h)||!b.h.length||!b.h.every(h=>str(h.n)&&str(h.u)&&num(h.g)&&h.g>0&&[0,1,2].includes(h.c))||!arr(b.books,(n,p,g)=>str(n)&&num(p)&&num(g)&&g>0)||!b.days||typeof b.days!=='object'||Array.isArray(b.days))throw Error()
+if(b.focusTimer!=null){
+ const c=b.focusTimer
+ if(!/^[a-f0-9]{32}$/.test(c.id)||!/^\d{4}-\d{2}-\d{2}$/.test(c.date)||!num(c.limit)||!num(c.elapsed)||!(c.start===null||num(c.start)))throw Error()
+}
 for(let [k,r] of Object.entries(b.days)){
+ if(r?.focusSessions&&(!Object.values(r.focusSessions).every(num)||typeof r.focusSessions!=='object'||Array.isArray(r.focusSessions)))throw Error()
 if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!r||typeof r!=='object'||Array.isArray(r)||!Array.isArray(r.v??[])||!(r.v??[]).every(x=>x===null||num(x))||!num(r.energy??0)||!str(r.note??'')||!arr(r.tasks??[],(n,y)=>str(n)&&typeof y==='boolean')||!arr(r.money??[],(n,v)=>str(n)&&Number.isFinite(v))||!arr(r.events??[],(t,n)=>/^\d\d:\d\d$/.test(t)&&str(t)&&str(n)))throw Error()
 }
 }
@@ -731,6 +823,7 @@ syncTheme()
 connectAuth()
 if(document.documentElement){
  setInterval(clockCheck,15000)
+ setInterval(paintCounter,500)
  document.addEventListener('visibilitychange',clockCheck)
  window.addEventListener('focus',clockCheck)
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})

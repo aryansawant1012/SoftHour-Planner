@@ -13,6 +13,10 @@ A private daily planner with an animated garden, six time-of-day themes, habit t
 
 The website is public. Planner records require the approved Supabase account. Profiles inside that account share access. The standalone Windows planner and SQLite file are separate from this hosted version.
 
+## Focus timer
+
+Press Start to count up or open Timer options to start a 1–1440 minute countdown. Pause and resume across devices with the same profile. The clock uses device timestamps, so keep automatic time enabled. Use Save session to add the time to History under the start date. Reset discards only the current session.
+
 ## Run locally
 
 Use Node.js 22 and npm. Run these from the repository root.
