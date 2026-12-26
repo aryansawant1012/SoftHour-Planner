@@ -71,8 +71,94 @@ header>svg>path:not([opacity]),header>svg>rect:not(:first-of-type),header>svg>g~
 #watch{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;white-space:nowrap}#watch svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}#watch line{transform-origin:12px 12px}
 #widgets li{margin-bottom:10px}#widgets{line-height:1.5}.compact #rail{display:none!important}.compact body{padding:0}.compact #app:not([hidden]){margin:auto;display:grid;grid-template-columns:1fr;gap:10px;max-width:510px;padding:10px}.compact #Home{min-height:170px;padding:16px}.compact #Home h1{font-size:28px;margin:22px 0}.compact section{padding:16px}.compact .miniTask{display:block;width:100%;text-align:left;overflow-wrap:anywhere;margin:5px 0}.miniTask[aria-pressed=true]{text-decoration:line-through;opacity:.65}.compact #gate{margin:10px auto}.compact #gate .scene{height:82px;font-size:20px;padding-bottom:4px}.compact #gate form{padding:16px}.compact #gate h1{font-size:27px;margin:6px 0}.compact #gateMsg{min-height:0;margin:6px 0 10px}.compact #gate input{padding:10px 12px;margin:5px 0 12px}.compact #gate .on{padding:10px}.compact #Home{aspect-ratio:auto;width:100%;min-width:0}.compact #app:not([hidden]){grid-template-columns:minmax(0,1fr)}.compact #nextEvent{overflow-wrap:anywhere}.compact #app section{min-width:0}.compact .miniTask[aria-pressed=true]{text-decoration:line-through;opacity:.7}
 #gate .keepLogin{display:flex;gap:8px;align-items:center;margin:6px 0 12px;font-size:13px}#gate #remember{width:16px;height:16px;margin:0;padding:0;accent-color:#805477}.compact #gate .scene{height:58px}.compact #gate form{padding:12px}
+
+/* Depth and light */
+html{--surf:#7adddb;--mid:#267fa0;--deep:#123556;--rock:#275c79}
+html[data-phase="0"]{--surf:#101c42;--mid:#102148;--deep:#050e25;--rock:#1e305b}
+html[data-phase="1"]{--surf:#ffc5ad;--mid:#6c86ab;--deep:#22395e;--rock:#585782}
+html[data-phase="3"]{--surf:#99e9ef;--mid:#299db6;--deep:#114464;--rock:#216887}
+html[data-phase="4"]{--surf:#ee997f;--mid:#534984;--deep:#0f1b3c;--rock:#413668}
+html[data-phase="5"]{--surf:#223c71;--mid:#11294e;--deep:#09132e;--rock:#263967}
+html[data-scene=reef]{--bg:#e3eff3;--ink:#142f45;--paper:#f6fcff;--soft:#e0eef6;--accent:#206285}
+html.dark[data-scene=reef]{--bg:#0c1320;--paper:#1b2638;--ink:#f1f5ff;--soft:#29374b;--accent:#90dcec;--water:#294766}
+html[data-scene] body{background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--surf) 16%,transparent),transparent 57%),radial-gradient(ellipse at 98% 74%,color-mix(in srgb,var(--mid) 14%,transparent),transparent 60%),var(--bg);background-attachment:fixed}
+#app section:not(.water,.breath),body nav,.accountBar button{background:linear-gradient(130deg,#ffffff0d,transparent 60%),color-mix(in srgb,var(--paper) 77%,transparent);backdrop-filter:blur(18px) saturate(126%);box-shadow:inset 0 1px 0 #ffffff29,inset 0 0 0 1px var(--outline),0 10px 28px #08172a0b}
+#app section,.accountBar button{border-radius:20px}
+#app section h2{font-weight:normal;letter-spacing:-.8px}
+#app .tile{border-radius:16px;box-shadow:inset 0 1px 0 #fff4,inset 0 0 0 1px var(--outline);background:radial-gradient(ellipse at 80% 96%,color-mix(in srgb,var(--c) 48%,transparent),transparent 72%),linear-gradient(to top,color-mix(in srgb,var(--c) 60%,transparent) var(--p),color-mix(in srgb,var(--c) 18%,transparent) var(--p));transition:translate .25s,box-shadow .25s}
+.dark #app .tile{background:radial-gradient(ellipse at 80% 96%,color-mix(in srgb,var(--c) 25%,transparent),transparent 70%),linear-gradient(to top,color-mix(in srgb,var(--c) 26%,#0a1124ad) var(--p),color-mix(in srgb,var(--c) 8%,#0a1124ad) var(--p))}
+#app .tile:hover{translate:0 -2px;box-shadow:inset 0 0 0 1px var(--accent)}
+html[data-scene=reef] .tile svg{width:40px;right:5px;bottom:6px}
+html[data-scene=reef] .tile b,html[data-scene=reef] .tile small{margin-right:34px}
+#Home .panorama{width:100%;left:0;pointer-events:none}
+#Home .panorama>*{filter:none}#Home .panorama>g:not(.boat),#Home .panorama>path[opacity]{animation:none}#Home .panorama>.boat{animation:bob 6s ease-in-out infinite alternate;animation-delay:0s}
+#Home .panorama>g:first-of-type{animation:none}
+#Home .panorama>g.stars{opacity:0}
+html:is([data-phase="0"],[data-phase="5"]) #Home .panorama>g.stars{opacity:1}
+#Home .panorama>path[opacity]{opacity:.38}
+#Home .row{position:relative;z-index:2}
+html:not([data-scene=garden]) #Home{color:#fff;--chip:#07193180;text-shadow:0 2px 9px #00132e9e}
+html:not([data-scene=garden]) #Home button,html:not([data-scene=garden]) #Home small{color:white;box-shadow:inset 0 0 0 1px #ffffff29;background:#07193191}
+html:not([data-scene=garden]) #Home:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,#06112d73,transparent 56%)}
+#Home .colony{position:absolute;inset:0;pointer-events:none;z-index:1}
+.colony span{position:absolute;transform:translateX(-50%);line-height:0}
+.colony .lit{filter:drop-shadow(0 0 9px #ffbec6bd)}
+.colony svg{width:100%}
+#views{max-width:min(820px,94vw);width:800px}
+.postcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.postcards button{border-radius:18px;padding:6px 6px 16px}
+.postcards [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
+.postcard svg{display:block;border-radius:14px;width:100%;height:120px;margin-bottom:12px}
+.panorama .sun,.panorama .moon{filter:drop-shadow(0 0 26px #ffedba)}
+#Home .reef .sun,#Home .reef .moon,.postcard .reef :is(.sun,.moon){filter:blur(15px);fill-opacity:.48}
+.dark .rays{opacity:.46}
+#Home .reef .rays{animation:lightshift 12s ease-in-out infinite alternate}
+.medusa,.boat{animation:bob 6s ease-in-out infinite alternate}
+.tendril,.fan{transform-origin:50% 100%;transform-box:fill-box;animation:current 3.6s infinite ease-in-out alternate}
+.tendril{transform-origin:top;animation-duration:1.5s}
+.school{animation:swim 28s linear infinite}
+.air{animation:bubble 14s linear infinite}
+.glint{animation:shimmer 4s infinite alternate ease-in-out}
+@keyframes lightshift{to{transform:translateX(48px) skewX(-7deg)}}
+@keyframes bob{to{transform:translate(20px,-15px)}}
+@keyframes current{from{transform:skewX(-5deg)}to{transform:skewX(6deg)}}
+@keyframes swim{0%{translate:-210px 5px;opacity:0}15%,75%{opacity:.82}50%{translate:85px -32px}100%{translate:460px 8px;opacity:0}}
+@keyframes bubble{0%{transform:translate(0,160px);opacity:0}24%,67%{opacity:.75}100%{transform:translate(16px,-255px);opacity:0}}
+@keyframes shimmer{to{translate:22px 0;opacity:.22}}
+#app .water{background:radial-gradient(ellipse at 50% 93%,#79bff45e,transparent 75%),linear-gradient(162deg,var(--paper),var(--water));box-shadow:inset 0 1px 0 #fff3,inset 0 0 0 1px var(--outline)}
+.water .row{flex-wrap:nowrap}
+.water .blue{background:#185d91;color:white;box-shadow:inset 0 1px #fff4}
+.vessel{width:164px;height:213px;position:relative;align-self:center;margin:auto;cursor:pointer;flex:none}
+.vessel .glass{position:absolute;inset:46px 5px 8px;width:auto;height:auto;padding:5px;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);border:0;border-radius:0;background:linear-gradient(100deg,#fff6,transparent 28%,#fff1 77%,#fffb);box-shadow:none}
+.vessel .glass div{border-radius:50% 50% 0 0 / 8px 8px 0 0;background:linear-gradient(95deg,#ffffff6e,transparent 36%,#ffffff42),linear-gradient(#74c4f8c9,#187bc7c2)}
+.vessel .glass div:before{background:#c6ebffb8;box-shadow:0 0 12px #ffffffb0}
+.tumbler{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.jug,.jet,.splash{opacity:0}
+.pouring .jug{transform-origin:82px 22px;animation:tip 1.15s both}
+.pouring .jet{transform-origin:82px 22px;animation:stream 1.15s both}
+.pouring .splash{transform-origin:82px var(--surface);animation:spray 1s .16s both}
+@keyframes tip{0%,100%{opacity:0;transform:translate(26px,-12px) rotate(27deg)}21%,77%{opacity:1;transform:rotate(-9deg)}}
+@keyframes stream{0%,16%{opacity:0;scale:1 0}30%,70%{opacity:1;scale:1 1}86%,100%{opacity:0;scale:.1 1}}
+@keyframes spray{0%,100%{opacity:0;scale:.2}45%{opacity:1;scale:1.1}}
+@media(max-width:700px){
+ .postcards{grid-template-columns:1fr}.postcard svg{height:88px}
+ .postcards button{padding:5px 5px 9px}
+ #Home .row{row-gap:6px}#Home .modes{flex-wrap:wrap}
+ #Home .reef .medusa{scale:.8}
+ .compact #Home .colony{display:none}
+ #app .tile b{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.vessel .glass div:before{animation:none!important}}
+#Home .reef .rays{filter:blur(7px)}#views .keepsake{height:180px;display:grid;place-items:center;margin:15px auto;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,var(--rock),var(--deep))}
+.keepsake svg{height:140px;max-width:100%;filter:drop-shadow(0 0 18px #ffcccc73);animation:bob 5s ease-in-out infinite alternate}
+.keepsake .panorama{width:100%;height:180px;animation:none;filter:none}
+#views progress{width:100%;accent-color:var(--accent);margin-top:10px}
+@media(max-width:700px){.colony span{left:var(--mobile-x)!important;bottom:var(--mobile-y)!important;width:min(12%,42px)!important}.water .vessel{margin:14px auto}#Home .modes button{font-size:12px}}
+@media(max-width:480px){#app #Home>div.row{gap:5px}#Home h1{letter-spacing:-1px}.tile .row{flex-wrap:wrap}#app .grid .tile .row button{min-width:24px}#Home .modes{gap:4px}}
+#Habits .habitTrack{display:flex;align-items:center;gap:10px}#Habits .habitTrack progress{width:clamp(76px,19vw,260px);height:8px;accent-color:var(--accent)}
+@media(min-width:701px) and (max-width:1150px){#app #Home{aspect-ratio:auto;width:100%;min-width:0;min-height:clamp(265px,31vw,360px)}#Home .modes{flex-wrap:wrap}}
 </style>
-<dialog id=passPanel><form id=passForm><h2>Set password</h2><p>Use this password with the same email on your other devices. Email sign-in stays available.</p><label>New password<input id=newPass type=password autocomplete=new-password required minlength=12 placeholder="At least 12 characters"></label><label>Confirm password<input id=confirmPass type=password autocomplete=new-password required minlength=12></label><label class=row><input id=showPass type=checkbox style="width:auto;margin:0" onchange="togglePasswordVisibility(this.checked)"> Show both passwords</label><p id=passMessage role=status></p><div class=row><button id=savePass class=on>Save password</button><button type=button onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog><section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label id=passwordBlock>Password<input id=loginPassword type=password autocomplete=current-password required></label><label class=keepLogin><input type=checkbox id=remember checked>Remember me on this device</label><button class=on id=loginSubmit disabled>Sign in</button><button type=button id=usePassword style="margin-top:12px">Use email link</button><button type=button id=createPassword style="margin-top:10px">Create or reset password</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=widgets></dialog><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
+<dialog id=passPanel><form id=passForm><h2>Set password</h2><p>Use this password with the same email on your other devices. Email sign-in stays available.</p><label>New password<input id=newPass type=password autocomplete=new-password required minlength=12 placeholder="At least 12 characters"></label><label>Confirm password<input id=confirmPass type=password autocomplete=new-password required minlength=12></label><label class=row><input id=showPass type=checkbox style="width:auto;margin:0" onchange="togglePasswordVisibility(this.checked)"> Show both passwords</label><p id=passMessage role=status></p><div class=row><button id=savePass class=on>Save password</button><button type=button onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog><section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label id=passwordBlock>Password<input id=loginPassword type=password autocomplete=current-password required></label><label class=keepLogin><input type=checkbox id=remember checked>Remember me on this device</label><button class=on id=loginSubmit disabled>Sign in</button><button type=button id=usePassword style="margin-top:12px">Use email link</button><button type=button id=createPassword style="margin-top:10px">Create or reset password</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=views></dialog><dialog id=widgets></dialog><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
 <script>
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),today=()=>dateKey(new Date())
 let day=today(),demo=false,db,d,timer,review=null
@@ -561,8 +647,8 @@ function renderCompact(v,done){
  const water=db.h.findIndex(h=>/water/i.test(h.n))
  document.title='Today · SoftHour'
  document.documentElement.classList.add('compact')
- $('app').innerHTML=`<header id=Home>${garden(v)}<div class="row between"><small id=salute>${greeting()}</small>${watchMarkup()}</div>
- <h1>${done} of ${v.length} in bloom</h1>
+ $('app').innerHTML=`<header id=Home>${scenery(v)}<div class="row between"><small id=salute>${greeting()}</small>${watchMarkup()}</div>
+ <h1>${done} of ${v.length} ${sceneName()==='garden'?'in bloom':'complete'}</h1>
  <div class=row>${water<0?'':`<button onclick="addWater(${water})">＋ Water · ${d.v[water]||0}/${db.h[water].g}</button>`}<button onclick="window.open('/','_blank','noopener')">Open planner ↗</button></div></header>
  <section><h2>Today’s priorities</h2>${d.tasks.map(([n,y],i)=>`<button class=miniTask aria-pressed="${!!y}" onclick="d.tasks[${i}][1]=!d.tasks[${i}][1];render()">${y?'✓':'○'}  ${esc(n)}</button>`).join('')||'<p>No priorities yet</p>'}
  <p id=nextEvent></p><div class="row between"><small id=saveState></small><button onclick="setupPassword()">Set password</button></div></section>`
@@ -626,6 +712,91 @@ function revisit(k){$('pastDays').close();go(k);window.scrollTo(0,0)}
 
 function showWarning(){let el=$('warning');if(el)el.hidden=false}
 function plant(i,p){let y=77-57*p;return `<path d="M24 105 Q20 70 24 ${y}" stroke="#396c41" stroke-width="2.4" fill="none"/><g transform="translate(24 ${y})"><path d="M0 20 Q-22 19 -19 8 Q-4 8 0 20 M0 28 Q20 27 18 15 Q4 15 0 28" fill="#427e49"/>${p>=1?seq(9,j=>`<ellipse cy="-10" rx="5" ry="11" transform="rotate(${j*40})" fill="${['#85a5eb','#ef9675','#8785cd','#fffbe1','#ed91af'][i%5]}" opacity=".91"/>`)+'<circle r="6" fill="#ffce65"/>':'<ellipse rx="5" ry="9" fill="'+(p?'#dca487':'#649656')+'"/>'}</g>`}
+function sceneName(){return ['reef','garden','lake'].includes(db?.scenery)?db.scenery:'reef'}
+const places={reef:'Coral reef',garden:'Garden',lake:'Alpine lake'}
+function changeView(name){
+ if(!Object.hasOwn(places,name))return
+ db.scenery=name
+ $('views').close();$('views').innerHTML=''
+ render()
+}
+function progressPanel(){
+ const panel=$('views'),completed=db.h.filter((h,i)=>(d.v[i]||0)>=h.g).length
+ const xp=completed*15,max=db.h.length*15
+ const name=sceneName()
+ panel.innerHTML=`<div class="row between"><h2>${places[name]}</h2><button onclick="$('views').close()">Close</button></div>
+ <p>${day} · ${completed} of ${db.h.length} habits complete</p>
+ <div class=keepsake>${name==='reef'?clam(completed?1:0):name==='garden'?`<svg viewBox="0 0 48 105">${plant(0,completed/db.h.length)}</svg>`:world('lake')}</div>
+ <div class="row between"><strong>${xp} / ${max} XP</strong><small>${max-xp} XP left today</small></div>
+ <progress max="${max}" value="${xp}" aria-label="Daily experience"></progress>
+ <p>Each completed habit earns 15 XP.${name==='reef'?' Each pearl marks a completed habit.':''}</p>
+ <button class=on onclick="$('views').close();$('Habits').scrollIntoView()">View habits</button>`
+ panel.onclose=()=>{panel.innerHTML=''}
+ panel.showModal()
+}
+function chooseView(){
+ const panel=$('views')
+ panel.innerHTML=`<div class="row between"><h2>Scenery</h2><button onclick="$('views').close()">Close</button></div><p>Choose a landscape. Your time of day stays the same.</p><div class=postcards>${Object.entries(places).map(([key,name])=>`<button onclick="changeView('${key}')" aria-pressed="${sceneName()===key}"><span class=postcard>${(key==='garden'?garden([1,.5,.8,1]):world(key)).replace(/id="([^"]+)"/g,`id="${key}-$1"`).replaceAll('url(#','url(#'+key+'-')}</span><strong>${name}</strong>${key===sceneName()?' ✓':''}</button>`).join('')}</div>`
+ panel.onclose=()=>{panel.innerHTML=''}
+ panel.showModal()
+}
+function clam(p){
+ const c=p>=1
+ return `<svg aria-hidden="true" viewBox="0 0 64 52"><g fill="none" stroke-linecap="round">${c?`<path fill="#ed9fa9" stroke="#ffd6bf" d="M10 32Q-1 19 12 14Q14 6 23 8Q31 -1 40 7Q51 5 53 15Q66 20 54 32Z"/>${seq(7,i=>`<path d="M32 34L${10+i*7} ${10+Math.pow(i-3,2)}" stroke="#ffe0c9" stroke-width="3"/>`)}<ellipse cx="32" cy="32" rx="24" ry="8" fill="#874563"/><circle cx="32" cy="25" r="12" fill="#ffe7c5"/><circle cx="31" cy="23" r="10" fill="#fffcf3"/><circle cx="28" cy="20" r="4" fill="white"/>`:`<path d="M7 34C7 9 55 9 57 34Z" fill="#959abc" stroke="#c7cfeb"/><path d="M15 27Q28 17 42 22" stroke="#cddbf0" stroke-width="2"/>`}
+ <path d="M6 31Q13 35 21 31T35 31T49 31L58 31Q53 48 32 48Q11 48 6 31" fill="${c?'#e38d96':'#677097'}" stroke="${c?'#fff0d3':'#d3dcff'}" stroke-width="2"/><path d="M15 36Q28 46 47 39" stroke="#fff" opacity=".32" stroke-width="3"/></g></svg>`
+}
+function scenery(v){
+ const scene=sceneName()
+ if(document.documentElement)document.documentElement.dataset.scene=scene
+ if(scene==='garden')return garden(v)
+ return world(scene)+(scene==='reef'?`<div class=colony aria-hidden=true>${v.slice(0,20).map((p,i)=>`<span class="${p===1?'lit':''}" style="--mobile-x:${(i%Math.ceil(Math.min(20,v.length)/2)+.5)/Math.ceil(Math.min(20,v.length)/2)*100}%;--mobile-y:${i<Math.ceil(Math.min(v.length,20)/2)?4:14}%;left:${(i+.5)/Math.min(v.length,20)*100}%;bottom:${(i*7%4)*5+2}%;width:min(${90/Math.min(v.length,20)}%,58px)">${clam(p)}</span>`).join('')}</div>`:'')
+}
+function world(kind){
+ const reef=kind==='reef'
+ const gradient=(id,c)=>`<linearGradient id="${id}" x2="0%" y2="100%">${c.map((v,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${v}"/>`).join('')}</linearGradient>`
+ const defs=`<defs>${gradient('depth',['var(--surf)','var(--mid)','var(--deep)'])}${gradient('shell',['#ecffff','#84e6fc','#7274cd'])}${gradient('hills',['var(--rock)','var(--deep)'])}${gradient('fan',['#ffceb9','#f88a87','#974775'])}<radialGradient id="shine"><stop stop-color="#c3ffff" stop-opacity=".64"/><stop offset="1" stop-color="#60dcff" stop-opacity="0"/></radialGradient><linearGradient id="ray" x2="0%" y2="100%"><stop stop-color="#efffff" stop-opacity=".17"/><stop offset="1" stop-color="#cdffff" stop-opacity="0"/></linearGradient></defs>`
+ const jelly=(x,y,size,i)=>`<g transform="translate(${x} ${y}) scale(${size})"><g class=medusa style="animation-delay:-${i*2.3}s"><circle r="68" fill="url(#shine)"/>${seq(7,j=>`<path class=tendril style="animation-delay:-${j*.6}s" d="M${(j-3)*6} 0q-9 13 0 24t-4 ${16+j%3*5}" stroke="#a6f2ff" opacity=".72" fill="none" stroke-width="${1+j%2}"/>`)}<path d="M-26 3C-27-34 27-34 26 3Q19 9 13 4T0 4T-13 4T-26 3Z" fill="url(#shell)" stroke="#c5ffff"/><path d="M-17-9Q-10-21 3-18" stroke="white" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/></g></g>`
+ const coral=(x,y,k,color)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class=fan stroke="${color}" stroke-linecap="round" fill="none">${seq(9,i=>{const a=(i-4)*10,b=-88+Math.abs(i-4)*9;return `<path d="M0 0 Q0 -32 ${a*.62} -46 L${a} ${b} m${-a*.15} 13 l${i%2?9:-10} -15" stroke-width="${3+i%2}"/>`})}<path d="M0 0L0 -35" stroke-width="9"/></g></g>`
+ const swimmer=(x,y,i)=>`<g transform="translate(${x} ${y})"><g class=school style="animation-delay:-${i*3}s">${seq(5,j=>`<g transform="translate(${j*21} ${Math.sin(j*4)*15}) scale(${.5+j%3*.16})" fill="${i?'#74bdca':'#ffd29b'}"><path d="M-12 0L-20-6V6ZM-13 0Q0-11 12 0Q0 11-13 0"/><circle cx="6" cy="-1" r="1.7" fill="#0c294d"/></g>`)}</g></g>`
+ return `<svg class="panorama ${kind}" viewBox="0 0 1100 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${defs}<rect width="1100" height="380" fill="url(#depth)"/>
+ <g class=stars>${seq(65,i=>`<circle fill="white" cx="${i*233%1100}" cy="${i*41%201}" r="${.5+i%4*.36}"/>`)}</g>
+ <circle class=sun cx="805" cy="118" r="46" fill="#fff5c7"/><circle class=moon cx="805" cy="118" r="36" fill="#eaf6ff"/>
+ ${reef?`<g class=rays>${seq(12,i=>`<path fill="url(#ray)" d="M${i*101} 0h${18+i%3*32}l-167 292h-121z"/>`)}</g>
+ <path d="M0 206Q173 128 313 231T640 225T900 196T1100 158V380H0" fill="var(--deep)" opacity=".36"/>
+ ${swimmer(340,172,0)}${swimmer(841,140,1)}
+ <path d="M0 217Q182 277 352 249T655 234T973 207L1100 184V380H0" fill="url(#hills)"/>
+ ${jelly(183,199,.65,0)}${jelly(618,152,.9,1)}${jelly(937,191,.56,2)}
+ ${[[46,312,1.55],[123,289,.72],[508,304,1.05],[750,285,.7],[1002,285,1.34],[1062,304,.8]].map(([x,y,k],i)=>coral(x,y,k,i%2?'#b178b5':'#e99094')).join('')}
+ ${seq(18,i=>`<g transform="translate(${[50,435,826][i%3]+i*5} ${305-i%5*9})"><path d="M0 0l-5 -30h10L9 0" fill="#9873ae"/><ellipse cy="-30" rx="6" ry="3" fill="#efb4d5"/></g>`)}
+ <path d="M0 277Q215 330 374 300T683 279T1100 253V380H0" fill="url(#hills)"/>
+ ${seq(29,i=>`<path d="M${[0,276,665,970][i%4]+i*4} 329q${i%2?30:-30} -19 0 -${28+i*13%65}q${i%2?14:-14} 37 0 65" fill="${i%2?'#277688':'#379696'}"/>`)}
+ <path d="M0 334Q207 288 387 334T713 328T1100 318V380H0" fill="var(--deep)"/>
+ ${seq(53,i=>`<circle class=air cx="${i*151%1100}" cy="${i*29%350}" r="${1+i%5}" fill="#c9f9ff33" stroke="#ddffff" stroke-width=".6" style="animation-delay:-${i*1.39}s;animation-duration:${8+i%12}s"/>`)}
+ `:`<path fill="var(--rock)" d="M0 250L141 128L272 222L482 78L625 196L694 148L840 249L993 105L1100 233V380H0Z"/>
+ <path fill="#eefbff" opacity=".8" d="M388 142L482 78L560 142L505 118L490 141L461 112L452 127ZM935 161L993 105L1057 182L996 142L983 161L970 147Z"/>
+ <path d="M0 181Q260 257 437 193L670 249Q922 175 1100 180V380H0Z" fill="url(#hills)"/>
+ <rect y="258" width="1100" height="123" fill="url(#depth)"/>
+ ${seq(29,i=>`<path class=glint d="M${i*133%1070} ${262+i*67%110}h${24+i%5*10}" stroke="#ffffff88" style="animation-delay:-${i*.9}s"/>`)}
+ <g class=boat><path fill="#fff4dd" d="M716 282h-41l41-65ZM720 282h31l-31-49Z"/><path fill="#8d4c40" d="M668 286h90l-12 11h-64Z"/></g>
+ ${seq(27,i=>`<g transform="translate(${i%2?1100-i*9:i*15} ${362-i%4*10}) scale(${.4+(26-i)*.04})"><path fill="var(--deep)" d="M-27 0L-9-34H-20L-6-62H-14L0-103L14-62H6L20-34H9L27 0Z"/></g>`)}
+ <path fill="var(--deep)" d="M0 321Q191 307 429 380H0ZM1100 309Q984 309 826 380H1100Z"/>`}</svg>`
+}
+function cup(level){
+ const y=200-Math.min(1,level)*146
+ return `<div class=vessel onclick="update(0,(d.v[0]||0)+1)" title="Pour a glass" style="--surface:${y}px">
+ <div class=glass><div style="--level:${100-100*level}%">${seq(9,i=>'<i style="left:'+(9+i*10)+'%;animation-delay:-'+i*.36+'s"></i>')}</div></div>
+ <svg class=tumbler viewBox="0 0 164 213" fill="none" aria-hidden="true">
+ <defs><linearGradient id="crystal"><stop stop-color="#ffffff" stop-opacity=".63"/><stop offset=".2" stop-color="#fff" stop-opacity=".02"/><stop offset=".76" stop-color="#e8fbff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity=".56"/></linearGradient></defs>
+ <ellipse cx="82" cy="204" rx="62" ry="7" fill="#25486833"/>
+ <path d="M5 47L23 199Q82 213 141 199L159 47Q82 61 5 47Z" stroke="#ecffffbb" stroke-width="2" fill="url(#crystal)"/>
+ <ellipse cx="82" cy="47" rx="77" ry="8" stroke="white" stroke-width="2" opacity=".76"/>
+ <ellipse cx="82" cy="199" rx="59" ry="6" fill="#c5edff77" stroke="#ffffff99"/>
+ <path d="M17 62L24 115M26 127L28 142M150 62L141 141" stroke="#fff" stroke-width="3.5" opacity=".75" stroke-linecap="round"/>
+ <g class=jug><path d="M95 5C99-21 132-19 134 6" stroke="#dcf8ff" stroke-width="3"/><path d="M82 23L91 2H146L141 29Q119 39 104 26L93 18Z" fill="#83b9e1" stroke="#e4f7ff" stroke-width="2"/><path d="M91 3H145L142 15H96Z" fill="#355e7b"/><path d="M111 25Q119 29 131 26" stroke="white" stroke-width="2"/></g>
+ <path class=jet d="M82 22Q78 33 82 ${y}" stroke="#cdedff" stroke-width="5" stroke-linecap="round"/>
+ <g class=splash><ellipse cx="82" cy="${y}" rx="30" ry="5" stroke="white" stroke-width="2"/>${seq(10,i=>`<circle cx="${47+i*8}" cy="${y-6-i*11%28}" r="${2+i%3}" fill="#d2f5ff"/>`)}</g>
+ </svg></div>`
+}
 function garden(v){return `<svg viewBox="0 0 1100 380" preserveAspectRatio="none"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#78bdec"/><stop offset=".68" stop-color="#fffbe4"/><stop offset="1" stop-color="#69add9"/></linearGradient><radialGradient id="sun"><stop stop-color="#fffed1"/><stop offset=".32" stop-color="#ffe292"/><stop offset=".34" stop-color="#ffea99" stop-opacity=".55"/><stop offset="1" stop-color="#ffe496" stop-opacity="0"/></radialGradient></defs><rect width="1100" height="380" fill="url(#sky)"/><svg class="stars" width="1100" height="230">${seq(74,i=>'<circle cx="'+(i*137%1100)+'" cy="'+(i*53%216)+'" r="'+(.6+i%4*.35)+'" fill="#fff9da" style="animation-delay:-'+i%7+'s"/>')}</svg><circle class="sun" cx="700" cy="94" r="102" fill="url(#sun)"/><svg class="moon" x="641" y="33" width="122" height="122"><circle cx="61" cy="61" r="56" fill="#fffbdf" opacity=".08"/><circle cx="61" cy="61" r="38" fill="#fffbdf" opacity=".14"/><circle cx="61" cy="61" r="27" fill="#fffae4"/><path d="M46 66a5 5 0 1 0 1 0M57 76a3 3 0 1 0 1 0" fill="#e1ddca"/></svg>
 ${[380,970,85].map((x,i)=>`<path transform="translate(${x} ${145+i*20})" d="M0 20 Q-5 0 20 0 Q32 -33 63 -10 Q96 -24 104 3 Q130 0 130 20Z" fill="white" opacity=".8"/>`).join('')}
 <g transform="translate(585 120)"><path d="M-8 27 Q-43 -13 0 -21 Q43 -13 8 27Z" fill="#e77956"/><path d="M-6 27 Q-24 -11 0 -21 Q-9 -4 -2 27 M6 27 Q24 -11 0 -21 Q9 -4 2 27" fill="#fff1c7"/><path d="M-22 0 Q0 7 22 0" stroke="#436e76" stroke-width="6"/><rect x="-5" y="31" width="10" height="8" fill="#805438"/></g>
@@ -642,11 +813,12 @@ function update(i,v){
 let old=d.v[i]||0,g=db.h[i].g
 d.v[i]=Math.max(0,v);render()
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
-if(!i)document.querySelector('.glass div').animate([{transform:'translateY('+Math.max(0,100-old/g*100)+'%)'},{transform:'translateY('+Math.max(0,100-v/g*100)+'%)'}],{duration:680,easing:'ease-out'})
+if(!i&&v>old)document.querySelector('.vessel').classList.add('pouring')
+if(!i)document.querySelector('.glass div').animate([{transform:'translateY('+Math.max(0,100-old/g*100)+'%)'},{transform:'translateY('+Math.max(0,100-v/g*100)+'%)'}],{duration:680,delay:v>old?220:0,fill:'backwards',easing:'ease-out'})
 if(old<g&&v>=g){
 let tile=document.querySelectorAll('.tile')[i]
-for(let el of [tile.querySelector('svg'),document.querySelectorAll('header>svg>g')[i+1],tile.querySelector('.check')])el?.animate([{scale:'.2',transformOrigin:'50% 100%'},{scale:'1.18',offset:.7},{scale:'1'}],550)
-tell(db.h[i].n+' in bloom  ·  +15 XP')
+for(let el of [tile.querySelector('svg'),sceneName()==='garden'?document.querySelectorAll('header>svg>g')[i+1]:document.querySelectorAll('.colony span')[i],tile.querySelector('.check')])el?.animate([{scale:'.2',transformOrigin:'50% 100%'},{scale:'1.18',offset:.7},{scale:'1'}],550)
+tell(db.h[i].n+' complete  ·  +15 XP')
 }
 }
 function switchMode(){if(!storageOK)return tell('Export your changes before leaving this temporary session.');demo=!demo;day=today();init()}
@@ -751,19 +923,19 @@ function resetFocus(){
 function render(){
 const phases=new Map()
 for(const a of document.getAnimations?.()||[]){
- if(['drift','float','sway','wave','rise'].includes(a.animationName))phases.set(a.animationName,a.currentTime)
+ if(['drift','float','sway','wave','rise','lightshift','current','bob','bubble','swim','shimmer'].includes(a.animationName))phases.set(a.animationName,a.currentTime)
 }
 d=db.days[day]??={};for(let k of ['tasks','events','money','v'])d[k]??=[]
 save();if(!storageOK)showWarning()
 let v=db.h.map((h,i)=>Math.min(1,(d.v[i]||0)/h.g)),done=v.filter(p=>p===1).length,dt=new Date(day+'T12:00'),start=(dt.getDay()+6)%7
 if(compact)return renderCompact(v,done)
 $('rail').innerHTML=['⌂ Home','＋ Add','◷ Schedule','◎ Habits','▤ Journal','▥ Books','＄ Money','▦ Progress','⚙ Profile'].map((s,i)=>`<button title="${s.slice(2)}" aria-label="${s.slice(2)}" class="${i===0?'on':''}" onclick="${i===1?'quick()':i===8?'settings()':"document.getElementById('"+s.slice(2)+"').scrollIntoView({behavior:'smooth'})"}">${s[0]}</button>`).join('')
-$('app').innerHTML=`${demo?'':'<div class="accountBar"><button onclick="profilePanel()"><span class=initial>'+esc(Array.from(db.name||'M')[0].toUpperCase())+'</span>'+esc(db.name||'My profile')+' ▾</button><button onclick="historyPanel()">↺ History</button><button id=pcSave onclick="diskPanelUI()">Cloud sync</button><button onclick="setupPassword()">Set password</button><button onclick="signOutPlanner()">Sign out</button><button onclick="downloadAll()">Download all profiles</button><small id=saveState></small></div>'}<header id=Home>${garden(v)}<div class="row between"><h1 onclick="edit(5)"><span id=salute>${greeting()}</span>${db.name?', '+esc(db.name):''}</h1><div class="row modes">${watchMarkup()}<small>✧ ${done*15} XP</small>${demo?btn('Demo · Return to planner','switchMode()'):''}</div></div>
-<div class=row>${btn('‹','go(shift(-1))')}<button onclick="pickDay()" >${dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</button><input type=date id=picker style="position:absolute;width:1px;opacity:0;padding:0" value="${day}" onchange="if(this.value)go(this.value)">${btn('›','go(shift(1))')}${day!==today()?btn('Today','go(today())'):''}<b>${done} of ${v.length} in bloom</b></div></header>
+$('app').innerHTML=`${demo?'':'<div class="accountBar"><button onclick="profilePanel()"><span class=initial>'+esc(Array.from(db.name||'M')[0].toUpperCase())+'</span>'+esc(db.name||'My profile')+' ▾</button><button onclick="historyPanel()">↺ History</button><button id=pcSave onclick="diskPanelUI()">Cloud sync</button><button onclick="setupPassword()">Set password</button><button onclick="signOutPlanner()">Sign out</button><button onclick="downloadAll()">Download all profiles</button><small id=saveState></small></div>'}<header id=Home>${scenery(v)}<div class="row between"><h1 onclick="edit(5)"><span id=salute>${greeting()}</span>${db.name?', '+esc(db.name):''}</h1><div class="row modes">${watchMarkup()}<button aria-label="Change scenery" onclick="chooseView()">▧ ${places[sceneName()]} ▾</button><button onclick="progressPanel()" aria-label="Daily progress, ${done*15} XP">✧ ${done*15} XP</button>${demo?btn('Demo · Return to planner','switchMode()'):''}</div></div>
+<div class=row>${btn('‹','go(shift(-1))')}<button onclick="pickDay()" >${dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</button><input type=date id=picker style="position:absolute;width:1px;opacity:0;padding:0" value="${day}" onchange="if(this.value)go(this.value)">${btn('›','go(shift(1))')}${day!==today()?btn('Today','go(today())'):''}<b>${done} of ${v.length} ${sceneName()==='garden'?'in bloom':'complete'}</b></div></header>
 ${!demo&&db.focusTimer?timerBlock():''}
-<section class=wide id=Habits><div class="row between"><div><h2>Habits</h2><small>${done} of ${v.length} done</small></div><div style="color:var(--accent)">${v.map(p=>p===1?'✿':'·').join(' ─ ')}　${btn('＋','edit(0)')}</div></div><div class=grid>
-${db.h.map((h,i)=>`<div class=tile style="--c:${colors[i%12]};--p:${100*v[i]}%"><div class="row between">${btn(v[i]===1?'✓':'○','update('+i+','+(v[i]===1?0:h.g)+')','check '+(v[i]===1?'done':''))}${(h.g>1?btn('+1','update('+i+',(d.v['+i+']||0)+1)'):'')+btn('···','edit(0,'+i+')')}</div><div onclick="edit(0,${i})" style="cursor:pointer"><b>${esc(h.n)}</b><small>${h.g===1?(v[i]?'Done':'Not yet'):(d.v[i]||0)+' / '+h.g+' '+esc(h.u)}</small></div><svg viewBox="0 0 48 105">${plant(i,v[i])}</svg></div>`).join('')}${btn('⚘  Plant another','edit(0)')}</div></section>
-<div class=stack><section class=water><h2>Drink water</h2><small>${d.v[0]||0} of ${db.h[0].g} glasses</small><div class=glass><div style="--level:${100-100*v[0]}%">${seq(7,i=>'<i style="left:'+(12+i*12)+'%;animation-delay:-'+i*.43+'s"></i>')}</div></div><div class=row>${btn('−','update(0,(d.v[0]||0)-1)')}${btn('＋  Pour a glass','update(0,(d.v[0]||0)+1)','blue')}</div></section>
+<section class=wide id=Habits><div class="row between"><div><h2>Habits</h2><small>${done} of ${v.length} done</small></div><div class=habitTrack><progress value="${done}" max="${v.length}" aria-label="Habits completed"></progress>${btn('＋','edit(0)')}</div></div><div class=grid>
+${db.h.map((h,i)=>`<div class=tile style="--c:${colors[i%12]};--p:${100*v[i]}%"><div class="row between">${btn(v[i]===1?'✓':'○','update('+i+','+(v[i]===1?0:h.g)+')','check '+(v[i]===1?'done':''))}${(h.g>1?btn('+1','update('+i+',(d.v['+i+']||0)+1)'):'')+btn('···','edit(0,'+i+')')}</div><div onclick="edit(0,${i})" style="cursor:pointer"><b>${esc(h.n)}</b><small>${h.g===1?(v[i]?'Done':'Not yet'):(d.v[i]||0)+' / '+h.g+' '+esc(h.u)}</small></div>${sceneName()==='reef'?clam(v[i]):`<svg viewBox="0 0 48 105">${plant(i,v[i])}</svg>`}</div>`).join('')}${btn(sceneName()==='garden'?'⚘  Plant another':'＋ Add habit','edit(0)')}</div></section>
+<div class=stack><section class=water><h2>Drink water</h2><small>${d.v[0]||0} of ${db.h[0].g} glasses</small>${cup(v[0])}<div class=row>${btn('−','update(0,(d.v[0]||0)-1)')}${btn('＋  Pour a glass','update(0,(d.v[0]||0)+1)','blue')}</div></section>
 <section><h2>How do you feel?</h2><div class="faces row between">${['Rough','Low','Okay','Good','Great'].map((s,i)=>btn(['😞','🙁','😐','🙂','😁'][i]+'<small>'+s+'</small>','d.mood='+i+';render()',d.mood===i?'chosen':'')).join('')}</div><p>How’s your energy?</p><input aria-label=Energy type=range value="${d.energy??50}" oninput="d.energy=+this.value;save()"></section></div>
 <section><div class="row between"><h2>Top 3 today</h2>${d.tasks.length<3?btn('＋','edit(1)'):''}</div>${d.tasks.map(([n,y],i)=>`<div class="task row ${!y&&i===0?'on':''}">${btn(y?'✓':i+1,'d.tasks['+i+'][1]=!d.tasks['+i+'][1];render()','on')}<span style="text-decoration:${y?'line-through':'none'}">${esc(n)}</span>${btn('···','edit(1,'+i+')','on')}</div>`).join('')||'<p>Add your first priority for the day.</p>'}</section>
 <section class="wide sky" id=Schedule><div class="row between"><h2>This week</h2><div class=row>${btn('‹','go(shift(-7))')}<small>${day}</small>${btn('›','go(shift(7))')}</div>${btn('＋ Event','edit(2)')}</div><div class=week>${seq(7,i=>{let k=shift(i-start);return `<div ondragover="event.preventDefault()" ondrop="moveEvent(event,'${k}')">${btn('Mon Tue Wed Thu Fri Sat Sun'.split(' ')[i]+' '+k.slice(-2),"go('"+k+"')",day===k?'on':'')}${(db.days[k]?.events||[]).map(([time,n],j)=>`<button draggable=true ondragstart="event.dataTransfer.setData('text/plain','${k}:${j}')" onclick="go('${k}');edit(2,${j})">${time}<br>${esc(n)}</button>`).join('')}</div>`})}</div></section>
@@ -884,7 +1056,7 @@ async function runReview(){
   const name=phasesList[i][0],issues=new Set()
   $('reviewTitle').textContent=name+' · '+(results.length+1)+' of 6'
   $('reviewStep').value=results.length
-  preference=i;syncTheme();init()
+  preference=i;syncTheme();init();if(original.db?.scenery){db.scenery=original.db.scenery;render()}
   window.scrollTo({top:0,behavior:'instant'})
   await pause(950);if(review!==original)return
   const q=s=>document.querySelector(s)
@@ -898,11 +1070,11 @@ async function runReview(){
    check(el.scrollWidth<=el.clientWidth+2,'overflow in '+(el.className||el.tagName))
   }
   if(!reduced){
-   for(let [selector,key] of [['#Home>svg>g','float'],['#Home>svg>path[opacity]','drift'],['#Home>svg>g~g','sway'],['.glass i','rise'],['.glass div:before','wave']]){
+   for(let [selector,key] of [...(sceneName()==='reef'?[['.medusa','bob'],['.air','bubble'],['.fan','current']]:sceneName()==='lake'?[['.boat','bob']]:[['#Home>svg>g','float'],['#Home>svg>path[opacity]','drift'],['#Home>svg>g~g','sway']]),['.glass i','rise'],['.glass div:before','wave']]){
     if(key==='wave')check(getComputedStyle(q('.glass div'),'::before').animationName==='wave',key)
     else check(playing(q(selector),key),key)
    }
-   if(night)check(playing(q('.stars circle'),'gleam'),'stars')
+   if(night)check(playing(q('#Home .stars circle'),'gleam'),'stars')
   }
   update(0,8)
   check(d.v[0]===8&&q('.tile .done'),'water total')

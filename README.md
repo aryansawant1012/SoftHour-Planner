@@ -57,3 +57,11 @@ Deploy the widget SQL migration after planner_state. The key grants read-only su
 Remember me is checked by default per browser. Clear it for a tab session. Temporary offline edits must sync before closing the tab. A separate browser or iPhone Home Screen app may need its own sign-in.
 
 Existing Scriptable users can replace the code in their SoftHour script from Apps & widgets without rotating the pairing key. Run the script to preview or choose a locally stored wallpaper crop. The illustration is redrawn on refresh. It simulates translucent glass and changes with the time of day. Scriptable requests a new snapshot after five minutes. iOS decides the actual schedule. With iOS 17 or later and a compatible Scriptable version, tap Refresh to run the widget render in place. Automatic refresh timing is managed separately by iOS. The displayed time is the last refresh attempt.
+
+## Scenery and daily progress
+
+Use the scenery selector beside the clock to choose Coral reef, Alpine lake or Garden. The default is Coral reef. The selection is part of the profile, independent of the six time-of-day palettes. The browser dashboard and Windows widget use the same landscape. The separate Scriptable renderer on iOS is unchanged.
+
+In the reef, each of the first 20 habits has a shell in the landscape. Meeting its goal reveals a pearl. Tap XP for the selected date’s progress. The glass and the Pour a glass button both add one serving. Use the minus button to undo a serving. Reduced motion follows the operating system setting.
+
+The artwork is drawn locally with SVG and CSS. No reference video or audio is distributed. Use Settings → Check all six modes to exercise the current scene with sample data.
