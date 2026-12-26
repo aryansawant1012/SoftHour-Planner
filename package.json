@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "echo \"export * from '@supabase/supabase-js'\" > client.js && esbuild client.js --bundle --minify --platform=browser --format=iife --global-name=supabase --outfile=dist/supabase.js && cp index.html dist/index.html"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.57.4",
+    "esbuild": "0.25.10"
+  }
+}
