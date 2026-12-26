@@ -6,7 +6,7 @@ Run `npm test` in Node.js. The test executes the page script with two isolated J
 
 Use the same authorized account, profile and date on two devices. Avoid real journal entries during testing.
 
-1. Check that a signed-out browser shows only login. Request one sign-in link per device and open it in the requesting browser. Reload and confirm the session survives.
+1. Check that a signed-out browser shows only login. Open an email link in the requesting browser. On another device test Use password after setting a password in Cloud sync. Reload and confirm the session survives.
 2. Record the original value of an energy slider. Change it on device A. Wait for **✓ Synced** and check device B without refreshing. Allow at least one 20-second poll with both pages visible and no open editors.
 3. Restore the original value from B and verify A. Reload both. Confirm the value persisted and no unexpected profile appeared.
 4. On a test profile, disconnect one device after loading, make a change, and confirm it is not marked synced. Restore connectivity and wait for confirmation before closing.

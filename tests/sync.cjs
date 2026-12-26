@@ -18,7 +18,7 @@ async function device(storage={},signed=true){
  const elements={},events={},timers=new Map()
  let changed,trigger,focused=false,num=0
  const api={
-  auth:{getSession:async()=>({data:{session:signed?session:null}}),onAuthStateChange(fn){changed=fn}},
+  auth:{signInWithPassword:async({password})=>password==='test-fixture-only'?{data:{session}}:{error:Error('invalid')},getSession:async()=>({data:{session:signed?session:null}}),onAuthStateChange(fn){changed=fn}},
   from(){return {select:()=>query(),insert:row=>query({...row,revision:1}),update:row=>query(row)}},
   channel:()=>({on(k,f,fn){trigger=fn;return this},subscribe(){}})
  }
@@ -36,6 +36,14 @@ async function device(storage={},signed=true){
  return {run,drain,events,focus(v){focused=v},login:()=>changed('SIGNED_IN',session),live:()=>trigger()}
 }
 ;(async()=>{
+ const byPassword=await device({},false)
+ byPassword.run("$('usePassword').onclick();$('loginEmail').value='test@example.invalid';$('loginPassword').value='bad'")
+ await byPassword.run("$('signForm').onsubmit({preventDefault(){}})")
+ assert.equal(byPassword.run('loaded'),false)
+ byPassword.run("$('loginPassword').value='test-fixture-only'")
+ await byPassword.run("$('signForm').onsubmit({preventDefault(){}})")
+ assert.equal(byPassword.run('loaded'),true)
+ assert.equal(byPassword.run("$('loginPassword').value"),'')
  const first=await device({},false)
  assert.equal(first.run('loaded'),false)
  first.login();await first.drain()

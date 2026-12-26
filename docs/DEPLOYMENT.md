@@ -4,7 +4,7 @@
 
 1. Create a dedicated project. In the SQL editor, review and run [bootstrap.sql](../supabase/bootstrap.sql) once. It restricts new Auth signups project-wide and must not be applied to an unrelated or existing database.
 2. In the private SQL editor add the approved lowercase email to `planner_private.owner_email`. Never commit the email. Use an INSERT with one text value.
-3. Enable email authentication and confirmation. Set the Auth Site URL and exact allowed callback to the deployed origin with a trailing slash. For development use a separate project with the local callback. The login uses passwordless email links or an OTP if the email template includes one. Check email delivery limits and SMTP configuration before inviting additional users.
+3. Enable email authentication and confirmation. Set the Auth Site URL and exact allowed callback to the deployed origin with a trailing slash. For development use a separate project with the local callback. The login uses email links or an optional password. Sign-in requests do not create accounts. Invite the allowlisted email in Supabase Auth before first use. Check email delivery limits and SMTP configuration before inviting additional users.
 4. Replace the two public client arguments to `window.supabase.createClient` in index.html with the new project URL and publishable key. No privileged secrets are needed by the browser.
 5. Check that Row Level Security is enabled on public.planner_state and that it is in the supabase_realtime publication. Review Supabase security advisors.
 

@@ -7,7 +7,7 @@ A private daily planner with an animated garden, six time-of-day themes, habit t
 ## Use it on two devices
 
 1. Open the production URL on each device. Use the same approved email address.
-2. Open each sign-in link in the browser you intend to use. If the email includes a code, enter it in the requesting tab. A link opened in another browser authenticates that browser.
+2. Open each sign-in link in the browser you intend to use. A link opened on a phone signs in that phone. Alternatively, on a signed-in device select **Cloud sync → Set password**. On the other device choose **Use password** with the same email.
 3. Pick the same profile and date on both devices. Wait for **✓ Synced** after an edit.
 4. Finish typing and close editors to receive deferred changes. **Cloud sync → Sync now** requests an immediate check.
 

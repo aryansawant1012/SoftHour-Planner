@@ -68,7 +68,7 @@ header>svg>path:not([opacity]),header>svg>rect:not(:first-of-type),header>svg>g~
 #diskPanel{width:min(94vw,500px);line-height:1.55}#diskPanel button{margin-block:3px}#pcSave{color:var(--accent)}#pcSave.on{color:var(--ink);outline:2px solid #e39664}
 [hidden]{display:none!important}#gate{width:min(430px,94vw);margin:8vh auto 30px;overflow:hidden;padding:0}#gate form{padding:26px}#gate input{display:block;width:100%;margin:7px 0 19px;padding:13px 15px}#gate h1{font-size:36px;letter-spacing:-1px}#gate p{line-height:1.5}#gate .on{width:100%;padding:13px}#gate label{font-size:14px;font-weight:600}#gate .scene{background:radial-gradient(circle at 70% 39%,#fff3bc 0 22px,transparent 23px),radial-gradient(ellipse 95% 44% at 84% 109%,#39785c 0 99%,transparent 100%),radial-gradient(ellipse 84% 42% at 12% 104%,#79aa78 0 99%,transparent 100%),linear-gradient(var(--top),var(--edge));height:147px;display:flex;align-items:end;justify-content:space-around;color:#fff7ce;font-size:32px;padding-bottom:12px}#gateMsg{min-height:45px;font-size:14px}
 </style>
-<section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label hidden id=codeBlock>Email code<input id=loginCode inputmode=numeric autocomplete=one-time-code placeholder="Enter your code"></label><button class=on id=loginSubmit>Send sign-in link</button><button type=button hidden id=sendAgain style="margin-top:12px">Use another email or resend</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
+<dialog id=passPanel><form id=passForm><h2>Set password</h2><p>Use this password with the same email on your other devices. Email sign-in stays available.</p><label>New password<input id=newPass type=password autocomplete=new-password required minlength=12 placeholder="At least 12 characters"></label><label>Confirm password<input id=confirmPass type=password autocomplete=new-password required minlength=12></label><p id=passMessage role=status></p><div class=row><button id=savePass class=on>Save password</button><button type=button onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog><section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label hidden id=passwordBlock>Password<input id=loginPassword type=password autocomplete=current-password disabled></label><button class=on id=loginSubmit disabled>Send sign-in link</button><button type=button id=usePassword style="margin-top:12px">Use password</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
 <script>
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),today=()=>dateKey(new Date())
 let day=today(),demo=false,db,d,timer,review=null
@@ -304,35 +304,60 @@ async function connectAuth(){
  })
  if(data.session)await unlock(data.session)
  else $('gateMsg').textContent='Sign in with your account email to access your planner.'
- $('sendAgain').onclick=()=>{
- $('loginCode').required=false;$('loginCode').value='';$('sendAgain').hidden=true;$('codeBlock').hidden=true
- $('loginSubmit').textContent='Send sign-in link';$('gateMsg').textContent='Check your email address before requesting another link.'
+ let passwordMode=false
+ $('loginSubmit').disabled=false
+ $('usePassword').onclick=()=>{
+ passwordMode=!passwordMode
+ $('loginPassword').value=''
+ $('loginPassword').disabled=!passwordMode
+ $('loginPassword').required=passwordMode
+ $('passwordBlock').hidden=!passwordMode
+ $('loginSubmit').textContent=passwordMode?'Sign in':'Send sign-in link'
+ $('usePassword').textContent=passwordMode?'Use email link':'Use password'
+ $('gateMsg').textContent=passwordMode?'Use the password set under Cloud sync on your signed-in device.':'Open the email link on this device, in this browser.'
  }
  $('signForm').onsubmit=async e=>{
  e.preventDefault()
  const email=$('loginEmail').value.trim()
- const token=$('loginCode').value.trim()
- $('loginSubmit').disabled=true
- $('gateMsg').textContent=token?'Checking code…':'Requesting sign-in link…'
+ $('loginSubmit').disabled=true;$('usePassword').disabled=true
+ $('gateMsg').textContent=passwordMode?'Signing in…':'Requesting sign-in link…'
  try{
- if(!token){
- const sent=await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/'}})
- if(sent.error)throw sent.error
- $('codeBlock').hidden=false;$('loginSubmit').textContent='Verify code';$('loginCode').required=true;$('sendAgain').hidden=false
- $('gateMsg').textContent='Check your inbox. Follow the sign-in link or enter the code if one was provided.'
+ if(passwordMode){
+  const {data,error}=await client.auth.signInWithPassword({email,password:$('loginPassword').value})
+  if(error||!data.session)throw error||Error()
+  await unlock(data.session)
  }else{
- const verified=await client.auth.verifyOtp({email,token,type:'email'})
- if(verified.error||!verified.data.session)throw Error()
- await unlock(verified.data.session)
+  const sent=await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/',shouldCreateUser:false}})
+  if(sent.error)throw sent.error
+  $('gateMsg').textContent='Open the newest link on this device in this browser. Opening it on your phone signs in only the phone.'
+  $('loginSubmit').textContent='Resend sign-in link'
  }
- }catch(err){$('gateMsg').textContent=err.status===429?'Email limit reached. Wait before trying again.':'Sign-in failed. Check the email address or request a new code.'}
- finally{$('loginSubmit').disabled=false}
+ }catch(err){$('gateMsg').textContent=err.status===429?'Too many requests. Wait before retrying.':passwordMode?'Sign-in failed. Check your credentials or use an email link.':'Could not request a link. Check your approved email and connection.'}
+ finally{$('loginPassword').value='';$('loginSubmit').disabled=false;$('usePassword').disabled=false}
  }
  }catch{$('gateMsg').textContent='Unable to connect. Reload to try again.';$('retryAuth').hidden=false}
 }
+function setupPassword(){
+ $('diskPanel').close()
+ const panel=$('passPanel'),form=$('passForm'),message=$('passMessage')
+ form.reset();message.textContent=''
+ panel.onclose=()=>form.reset()
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  if($('newPass').value!==$('confirmPass').value){message.textContent='Passwords do not match.';return}
+  $('savePass').disabled=true;message.textContent='Saving…'
+  try{
+   const {error}=await client.auth.updateUser({password:$('newPass').value})
+   if(error)throw error
+   panel.close();tell('Password saved. You can now sign in on another device.')
+  }catch(err){message.textContent=err.code==='weak_password'?'Choose a stronger password.':'Password not changed. Sign in again with a fresh email link and retry.'}
+  finally{$('savePass').disabled=false;form.reset()}
+ }
+ panel.showModal()
+}
 function diskPanelUI(){
  const panel=$('diskPanel')
- panel.innerHTML='<div class="row between"><h2>Cloud sync</h2><button onclick="this.closest(\'dialog\').close()">Close</button></div><p id=cloudStatus></p><p>Changes sync across signed-in devices. Import an older planner backup to add its profiles without replacing your current ones.</p><div class=row><button class=on onclick="syncNow()">Sync now</button><button onclick="document.getElementById(\'allFile\').click()">Import backup</button><button onclick="downloadAll()">Download all profiles</button><button onclick="signOutPlanner()">Sign out</button></div>'
+ panel.innerHTML='<div class="row between"><h2>Cloud sync</h2><button onclick="this.closest(\'dialog\').close()">Close</button></div><p id=cloudStatus></p><p>Changes sync across signed-in devices. Import an older planner backup to add its profiles without replacing your current ones.</p><div class=row><button class=on onclick="syncNow()">Sync now</button><button onclick="document.getElementById(\'allFile\').click()">Import backup</button><button onclick="setupPassword()">Set password</button><button onclick="downloadAll()">Download all profiles</button><button onclick="signOutPlanner()">Sign out</button></div>'
  panel.showModal();notifyStorage();state(statusText)
 }
 async function restoreAll(input){
