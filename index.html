@@ -69,8 +69,9 @@ header>svg>path:not([opacity]),header>svg>rect:not(:first-of-type),header>svg>g~
 [hidden]{display:none!important}#gate{width:min(430px,94vw);margin:8vh auto 30px;overflow:hidden;padding:0}#gate form{padding:26px}#gate input{display:block;width:100%;margin:7px 0 19px;padding:13px 15px}#gate h1{font-size:36px;letter-spacing:-1px}#gate p{line-height:1.5}#gate .on{width:100%;padding:13px}#gate label{font-size:14px;font-weight:600}#gate .scene{background:radial-gradient(circle at 70% 39%,#fff3bc 0 22px,transparent 23px),radial-gradient(ellipse 95% 44% at 84% 109%,#39785c 0 99%,transparent 100%),radial-gradient(ellipse 84% 42% at 12% 104%,#79aa78 0 99%,transparent 100%),linear-gradient(var(--top),var(--edge));height:147px;display:flex;align-items:end;justify-content:space-around;color:#fff7ce;font-size:32px;padding-bottom:12px}#gateMsg{min-height:45px;font-size:14px}
 #counter{padding:16px 22px}#counter h2{font-size:23px}#focusTime{font:500 clamp(24px,3vw,36px) Georgia,serif;font-variant-numeric:tabular-nums;color:var(--accent);margin-right:10px}#minutes{width:82px}#clockControls{border-top:1px solid var(--outline);margin-top:14px;padding-top:13px}#clockControls small{display:block;margin-top:10px}#counter button:disabled{opacity:.48;cursor:default}#focusTrack{background:var(--soft);height:5px;border-radius:6px;margin-top:12px;overflow:hidden}#focusFill{height:100%;background:var(--accent)}#focusNote:not(:empty){font-size:13px;color:var(--accent);margin-top:8px}#counter .row{gap:10px}#focusStart{min-width:85px}
 #watch{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;white-space:nowrap}#watch svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}#watch line{transform-origin:12px 12px}
-#widgets li{margin-bottom:10px}#widgets{line-height:1.5}.compact #rail{display:none!important}.compact body{padding:0}.compact #app:not([hidden]){margin:auto;display:grid;grid-template-columns:1fr;gap:10px;max-width:510px;padding:10px}.compact #Home{min-height:170px;padding:16px}.compact #Home h1{font-size:28px;margin:22px 0}.compact section{padding:16px}.compact .miniTask{display:block;width:100%;text-align:left;overflow-wrap:anywhere;margin:5px 0}.miniTask[aria-pressed=true]{text-decoration:line-through;opacity:.65}</style>
-<dialog id=passPanel><form id=passForm><h2>Set password</h2><p>Use this password with the same email on your other devices. Email sign-in stays available.</p><label>New password<input id=newPass type=password autocomplete=new-password required minlength=12 placeholder="At least 12 characters"></label><label>Confirm password<input id=confirmPass type=password autocomplete=new-password required minlength=12></label><label class=row><input id=showPass type=checkbox style="width:auto;margin:0" onchange="togglePasswordVisibility(this.checked)"> Show both passwords</label><p id=passMessage role=status></p><div class=row><button id=savePass class=on>Save password</button><button type=button onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog><section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label id=passwordBlock>Password<input id=loginPassword type=password autocomplete=current-password required></label><button class=on id=loginSubmit disabled>Sign in</button><button type=button id=usePassword style="margin-top:12px">Use email link</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=widgets></dialog><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
+#widgets li{margin-bottom:10px}#widgets{line-height:1.5}.compact #rail{display:none!important}.compact body{padding:0}.compact #app:not([hidden]){margin:auto;display:grid;grid-template-columns:1fr;gap:10px;max-width:510px;padding:10px}.compact #Home{min-height:170px;padding:16px}.compact #Home h1{font-size:28px;margin:22px 0}.compact section{padding:16px}.compact .miniTask{display:block;width:100%;text-align:left;overflow-wrap:anywhere;margin:5px 0}.miniTask[aria-pressed=true]{text-decoration:line-through;opacity:.65}.compact #gate{margin:10px auto}.compact #gate .scene{height:82px;font-size:20px;padding-bottom:4px}.compact #gate form{padding:16px}.compact #gate h1{font-size:27px;margin:6px 0}.compact #gateMsg{min-height:0;margin:6px 0 10px}.compact #gate input{padding:10px 12px;margin:5px 0 12px}.compact #gate .on{padding:10px}.compact #Home{aspect-ratio:auto;width:100%;min-width:0}.compact #app:not([hidden]){grid-template-columns:minmax(0,1fr)}.compact #nextEvent{overflow-wrap:anywhere}.compact #app section{min-width:0}.compact .miniTask[aria-pressed=true]{text-decoration:line-through;opacity:.7}
+</style>
+<dialog id=passPanel><form id=passForm><h2>Set password</h2><p>Use this password with the same email on your other devices. Email sign-in stays available.</p><label>New password<input id=newPass type=password autocomplete=new-password required minlength=12 placeholder="At least 12 characters"></label><label>Confirm password<input id=confirmPass type=password autocomplete=new-password required minlength=12></label><label class=row><input id=showPass type=checkbox style="width:auto;margin:0" onchange="togglePasswordVisibility(this.checked)"> Show both passwords</label><p id=passMessage role=status></p><div class=row><button id=savePass class=on>Save password</button><button type=button onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog><section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label id=passwordBlock>Password<input id=loginPassword type=password autocomplete=current-password required></label><button class=on id=loginSubmit disabled>Sign in</button><button type=button id=usePassword style="margin-top:12px">Use email link</button><button type=button id=createPassword style="margin-top:10px">Create or reset password</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=widgets></dialog><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
 <script>
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),today=()=>dateKey(new Date())
 let day=today(),demo=false,db,d,timer,review=null
@@ -310,14 +311,22 @@ async function signOutPlanner(){
 }
 async function connectAuth(){
  try{
+ let wantsPassword=location.search==='?set-password=1'||/(^#|&)type=recovery(&|$)/.test(location.hash||'')
+ function promptPassword(){
+  if(!wantsPassword||!loaded)return
+  wantsPassword=false
+  if(location.search==='?set-password=1')history.replaceState(null,'','/')
+  if(!$('passPanel').open)setupPassword()
+ }
  client=window.supabase.createClient('https://jriumqjgamhlbxlorzdb.supabase.co','sb_publishable_aGSkYunhU2dewXntCrJlOw_0iQgFb5j',{auth:{detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}})
  const {data}=await client.auth.getSession()
  client.auth.onAuthStateChange((event,session)=>{
- if(event==='SIGNED_IN'&&session&&!loaded)setTimeout(()=>unlock(session),0)
+ if(event==='PASSWORD_RECOVERY')wantsPassword=true
+ if((event==='SIGNED_IN'||event==='PASSWORD_RECOVERY')&&session)setTimeout(async()=>{await unlock(session);promptPassword()},0)
  if(loaded&&(event==='SIGNED_OUT'||(session&&session.user.id!==uid))){try{localStorage.removeItem('offline:'+uid)}catch{}loaded=false;location.reload()}
  })
- if(data.session)await unlock(data.session)
- let passwordMode=true,submitting=false,interval,emailWait=0
+ if(data.session){await unlock(data.session);promptPassword()}
+ let passwordMode=true,recovery=false,submitting=false,interval,emailWait=0
  const waitKey='softHourEmailWait'
  function readWait(){
   try{const value=Number(localStorage[waitKey]);if(Number.isFinite(value)&&value>Date.now()&&value<=Date.now()+3600000)emailWait=value}catch{}
@@ -326,7 +335,9 @@ async function connectAuth(){
   const seconds=Math.max(0,Math.ceil((emailWait-Date.now())/1000))
   $('loginSubmit').disabled=submitting||(!passwordMode&&seconds>0)
   $('usePassword').disabled=submitting
-  $('loginSubmit').textContent=passwordMode?'Sign in':seconds?'Retry in '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):'Send sign-in link'
+  $('createPassword').disabled=submitting
+  $('createPassword').hidden=recovery
+  $('loginSubmit').textContent=passwordMode?'Sign in':seconds?'Retry in '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):recovery?'Send password setup link':'Send sign-in link'
   if(!seconds)clearInterval(interval)
  }
  function cooldown(seconds){
@@ -341,13 +352,14 @@ async function connectAuth(){
   $('passwordBlock').hidden=!passwordMode
   $('usePassword').textContent=passwordMode?'Use email link':'Use password'
   if(!passwordMode)readWait()
-  if(!loaded&&!data.session)$('gateMsg').textContent=passwordMode?'Use your planner password. To set one, open Cloud sync on a signed-in device.':emailWait>Date.now()?'Email requests are on cooldown. You can still sign in with a password.':'Open the link on this device in this browser. Email delivery is limited to two requests per hour.'
+  if(!loaded&&!data.session)$('gateMsg').textContent=passwordMode?'Sign in or choose Create or reset password below.':emailWait>Date.now()?'Email requests are on cooldown. You can still sign in with a password.':recovery?'Enter your account email. Open the verification link in Chrome to choose a new password.':'Open the link on this device in this browser. Email delivery is limited to two requests per hour.'
   clearInterval(interval)
   if(emailWait>Date.now())interval=setInterval(controls,1000)
   controls()
  }
  showMode()
- $('usePassword').onclick=()=>{passwordMode=!passwordMode;showMode()}
+ $('usePassword').onclick=()=>{recovery=false;passwordMode=!passwordMode;showMode()}
+ $('createPassword').onclick=()=>{passwordMode=false;recovery=true;showMode();$('loginEmail').focus()}
  $('signForm').onsubmit=async e=>{
  e.preventDefault()
  if(!passwordMode)readWait()
@@ -361,10 +373,10 @@ async function connectAuth(){
   if(error||!data.session)throw error||Error()
   await unlock(data.session)
  }else{
-  const sent=await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/',shouldCreateUser:false}})
+  const sent=recovery?await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/?set-password=1'}):await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/',shouldCreateUser:false}})
   if(sent.error)throw sent.error
   cooldown(60)
-  $('gateMsg').textContent='Check your inbox and spam folder. Open the newest link in this browser. Opening it on your phone signs in only the phone.'
+  $('gateMsg').textContent=recovery?'Check your email. Open the newest password setup link in this browser and enter your new password.':'Check your inbox and spam folder. Open the newest link in this browser. Opening it on your phone signs in only the phone.'
  }
  }catch(err){
   if(!passwordMode&&err.code==='over_email_send_rate_limit'){
@@ -456,6 +468,13 @@ function recorded(r){
  return focusSeconds(r)>0||r.archived?.length||r.v?.some(v=>v>0)||r.note?.trim()||r.energy!=null||r.mood!=null||['tasks','events','money'].some(k=>r[k]?.length)
 }
 const compact=location.search==='?widget=1'
+if(compact&&document.documentElement){
+ document.documentElement.classList.add('compact')
+ document.title='SoftHour Widget'
+ if(window.menubar?.visible===false&&window.outerWidth>600&&window.screen.availWidth>700){
+  try{window.resizeTo(406,Math.min(550,window.screen.availHeight))}catch{}
+ }
+}
 let installEvent
 window.addEventListener('beforeinstallprompt',e=>{installEvent=e})
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>tell('Offline setup failed. Reload online.'))
@@ -509,7 +528,7 @@ function renderCompact(v,done){
  <h1>${done} of ${v.length} in bloom</h1>
  <div class=row>${water<0?'':`<button onclick="addWater(${water})">＋ Water · ${d.v[water]||0}/${db.h[water].g}</button>`}<button onclick="window.open('/','_blank','noopener')">Open planner ↗</button></div></header>
  <section><h2>Today’s priorities</h2>${d.tasks.map(([n,y],i)=>`<button class=miniTask aria-pressed="${!!y}" onclick="d.tasks[${i}][1]=!d.tasks[${i}][1];render()">${y?'✓':'○'}  ${esc(n)}</button>`).join('')||'<p>No priorities yet</p>'}
- <p id=nextEvent></p><small id=saveState></small></section>`
+ <p id=nextEvent></p><div class="row between"><small id=saveState></small><button onclick="setupPassword()">Set password</button></div></section>`
  notifyStorage();paintWatch();nextEvent()
 }
 function addWater(i){

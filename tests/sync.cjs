@@ -18,7 +18,7 @@ async function device(storage={},signed=true,widget=false){
  const elements={},events={},timers=new Map()
  let changed,trigger,focused=false,num=0
  const api={
-  auth:{signInWithOtp:async()=>({error:{status:429,code:'over_email_send_rate_limit'}}),signInWithPassword:async({password})=>password==='test-fixture-only'?{data:{session}}:{error:Error('invalid')},getSession:async()=>({data:{session:signed?session:null}}),onAuthStateChange(fn){changed=fn}},
+  auth:{resetPasswordForEmail:async(email,opts)=>{storage.redirect=opts.redirectTo;return {error:null}},signInWithOtp:async()=>({error:{status:429,code:'over_email_send_rate_limit'}}),signInWithPassword:async({password})=>password==='test-fixture-only'?{data:{session}}:{error:Error('invalid')},getSession:async()=>({data:{session:signed?session:null}}),onAuthStateChange(fn){changed=fn}},
   from(){return {select:()=>query(),insert:row=>query({...row,revision:1}),update:row=>query(row)}},
   channel:()=>({on(k,f,fn){trigger=fn;return this},subscribe(){}})
  }
@@ -36,6 +36,13 @@ async function device(storage={},signed=true,widget=false){
  return {run,drain,events,focus(v){focused=v},login:()=>changed('SIGNED_IN',session),live:()=>trigger()}
 }
 ;(async()=>{
+ const rec={}
+ const setup=await device(rec,false)
+ setup.run("$('loginEmail').focus=()=>{};$('createPassword').onclick();$('loginEmail').value='example@example.invalid'")
+ await setup.run("$('signForm').onsubmit({preventDefault(){}})")
+ assert.equal(rec.redirect,'https://example.invalid/?set-password=1')
+ assert.match(setup.run("$('gateMsg').textContent"),/password setup link/)
+ console.log('PASS: password setup link request')
  const cache={}
  const limited=await device(cache,false)
  limited.run("$('usePassword').onclick();$('loginEmail').value='test@example.invalid'")
