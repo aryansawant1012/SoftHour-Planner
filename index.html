@@ -70,8 +70,9 @@ header>svg>path:not([opacity]),header>svg>rect:not(:first-of-type),header>svg>g~
 #counter{padding:16px 22px}#counter h2{font-size:23px}#focusTime{font:500 clamp(24px,3vw,36px) Georgia,serif;font-variant-numeric:tabular-nums;color:var(--accent);margin-right:10px}#minutes{width:82px}#clockControls{border-top:1px solid var(--outline);margin-top:14px;padding-top:13px}#clockControls small{display:block;margin-top:10px}#counter button:disabled{opacity:.48;cursor:default}#focusTrack{background:var(--soft);height:5px;border-radius:6px;margin-top:12px;overflow:hidden}#focusFill{height:100%;background:var(--accent)}#focusNote:not(:empty){font-size:13px;color:var(--accent);margin-top:8px}#counter .row{gap:10px}#focusStart{min-width:85px}
 #watch{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;white-space:nowrap}#watch svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}#watch line{transform-origin:12px 12px}
 #widgets li{margin-bottom:10px}#widgets{line-height:1.5}.compact #rail{display:none!important}.compact body{padding:0}.compact #app:not([hidden]){margin:auto;display:grid;grid-template-columns:1fr;gap:10px;max-width:510px;padding:10px}.compact #Home{min-height:170px;padding:16px}.compact #Home h1{font-size:28px;margin:22px 0}.compact section{padding:16px}.compact .miniTask{display:block;width:100%;text-align:left;overflow-wrap:anywhere;margin:5px 0}.miniTask[aria-pressed=true]{text-decoration:line-through;opacity:.65}.compact #gate{margin:10px auto}.compact #gate .scene{height:82px;font-size:20px;padding-bottom:4px}.compact #gate form{padding:16px}.compact #gate h1{font-size:27px;margin:6px 0}.compact #gateMsg{min-height:0;margin:6px 0 10px}.compact #gate input{padding:10px 12px;margin:5px 0 12px}.compact #gate .on{padding:10px}.compact #Home{aspect-ratio:auto;width:100%;min-width:0}.compact #app:not([hidden]){grid-template-columns:minmax(0,1fr)}.compact #nextEvent{overflow-wrap:anywhere}.compact #app section{min-width:0}.compact .miniTask[aria-pressed=true]{text-decoration:line-through;opacity:.7}
+#gate .keepLogin{display:flex;gap:8px;align-items:center;margin:6px 0 12px;font-size:13px}#gate #remember{width:16px;height:16px;margin:0;padding:0;accent-color:#805477}.compact #gate .scene{height:58px}.compact #gate form{padding:12px}
 </style>
-<dialog id=passPanel><form id=passForm><h2>Set password</h2><p>Use this password with the same email on your other devices. Email sign-in stays available.</p><label>New password<input id=newPass type=password autocomplete=new-password required minlength=12 placeholder="At least 12 characters"></label><label>Confirm password<input id=confirmPass type=password autocomplete=new-password required minlength=12></label><label class=row><input id=showPass type=checkbox style="width:auto;margin:0" onchange="togglePasswordVisibility(this.checked)"> Show both passwords</label><p id=passMessage role=status></p><div class=row><button id=savePass class=on>Save password</button><button type=button onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog><section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label id=passwordBlock>Password<input id=loginPassword type=password autocomplete=current-password required></label><button class=on id=loginSubmit disabled>Sign in</button><button type=button id=usePassword style="margin-top:12px">Use email link</button><button type=button id=createPassword style="margin-top:10px">Create or reset password</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=widgets></dialog><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
+<dialog id=passPanel><form id=passForm><h2>Set password</h2><p>Use this password with the same email on your other devices. Email sign-in stays available.</p><label>New password<input id=newPass type=password autocomplete=new-password required minlength=12 placeholder="At least 12 characters"></label><label>Confirm password<input id=confirmPass type=password autocomplete=new-password required minlength=12></label><label class=row><input id=showPass type=checkbox style="width:auto;margin:0" onchange="togglePasswordVisibility(this.checked)"> Show both passwords</label><p id=passMessage role=status></p><div class=row><button id=savePass class=on>Save password</button><button type=button onclick="this.closest('dialog').close()">Cancel</button></div></form></dialog><section id=gate><div class=scene aria-hidden=true>✿　❀　  ✿　 ❀</div><form id=signForm><small>SOFT HOUR　 /　PRIVATE PLANNER</small><h1>Welcome back</h1><p id=gateMsg role=status>Connecting to your planner…</p><label>Email address<input id=loginEmail type=email autocomplete=email placeholder="you@example.com" required></label><label id=passwordBlock>Password<input id=loginPassword type=password autocomplete=current-password required></label><label class=keepLogin><input type=checkbox id=remember checked>Remember me on this device</label><button class=on id=loginSubmit disabled>Sign in</button><button type=button id=usePassword style="margin-top:12px">Use email link</button><button type=button id=createPassword style="margin-top:10px">Create or reset password</button><button id=retryAuth hidden type=button onclick="location.reload()">Reload</button></form></section><script src="/supabase.js"></script><dialog id=widgets></dialog><dialog id=diskPanel></dialog><input id=allFile hidden type=file accept=".json" onchange="restoreAll(this)"><dialog id=profiles></dialog><dialog id=pastDays></dialog><aside id=reviewBar hidden><div class="row between"><b id=reviewTitle></b><button onclick="stopReview()">Stop preview</button></div><progress id=reviewStep max=6 value=0></progress><small>Sample entries only · Your records are untouched</small></aside><dialog id=report></dialog><dialog id=themeMenu aria-label="Time of day"></dialog><output id=toast role=status></output><input hidden type=file id=restore accept=".json" onchange="loadBackup(this)"><aside id=warning hidden style="position:sticky;top:0;padding:14px 12px 14px 95px;z-index:3;background:#ffddba">Changes are temporary. Browser storage unavailable. Export your backup before closing.</aside><nav hidden id=rail></nav><main hidden id=app></main><dialog id=box><form id=editor></form></dialog>
 <script>
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),today=()=>dateKey(new Date())
 let day=today(),demo=false,db,d,timer,review=null
@@ -95,12 +96,12 @@ function snapshot(){
 }
 function cachePending(doc){
  const payload=JSON.stringify({base,doc})
- localStorage['pending:'+uid]=payload
+ deviceStore()['pending:'+uid]=payload
  pendingWrite=payload
 }
 function clearMyPending(){
  const key='pending:'+uid
- if(localStorage[key]===pendingWrite)localStorage.removeItem(key)
+ if(deviceStore()[key]===pendingWrite)deviceStore().removeItem(key)
  localStorage['migrated:'+uid]='yes'
 }
 function stage(){
@@ -256,14 +257,14 @@ async function openSession(session){
  if(r.error)throw r.error
  }catch(error){
  if(navigator.onLine!==false)throw error
- const cached=JSON.parse(localStorage['offline:'+uid]||'null')
+ const cached=JSON.parse(deviceStore()['offline:'+uid]||'null')
  if(!cached?.content)throw error
  r={data:cached};offline=true
  }
  base=r.data?.content||null;rev=r.data?.revision||0
  let doc=base?structuredClone(base):{format:'SoftHour-1',owner:'main',profiles:[]}
  let saved=null,migrated=false
- try{saved=JSON.parse(localStorage['pending:'+uid]||'null');migrated=!!localStorage['migrated:'+uid]}catch{}
+ try{saved=JSON.parse(deviceStore()['pending:'+uid]||'null');migrated=!!localStorage['migrated:'+uid]}catch{}
  if(saved)doc=reconcile(saved.base,saved.doc,base)
  if(!migrated&&!saved){
  for(let p of await legacy())addSeparate(doc.profiles,p,'From this device')
@@ -306,11 +307,28 @@ async function signOutPlanner(){
  if(dirty||busy){await syncNow();if(dirty||busy)return tell('Wait for sync or export your changes before signing out.')}
  const {error}=await client.auth.signOut({scope:'local'})
  if(error)return tell('Sign-out failed. Check your network and try again.')
- try{localStorage.removeItem('offline:'+uid)}catch{}
+ try{deviceStore().removeItem('offline:'+uid)}catch{}
  loaded=false;location.reload()
+}
+let keepSession=true
+function deviceStore(){return keepSession?localStorage:sessionStorage}
+const loginStore={
+ getItem(k){return deviceStore().getItem(k)},
+ setItem(k,v){deviceStore().setItem(k,v)},
+ removeItem(k){deviceStore().removeItem(k)}
+}
+function setLoginPreference(keep){
+ keepSession=keep
+ try{
+  localStorage.softHourRemember=keep?'yes':'no'
+  if(keep)sessionStorage.removeItem('softHourPrivate')
+  else sessionStorage.softHourPrivate='1'
+ }catch{}
 }
 async function connectAuth(){
  try{
+ try{keepSession=localStorage.softHourRemember!=='no'&&!sessionStorage.softHourPrivate}catch{}
+ $('remember').checked=keepSession
  let wantsPassword=location.search==='?set-password=1'||/(^#|&)type=recovery(&|$)/.test(location.hash||'')
  function promptPassword(){
   if(!wantsPassword||!loaded)return
@@ -318,12 +336,12 @@ async function connectAuth(){
   if(location.search==='?set-password=1')history.replaceState(null,'','/')
   if(!$('passPanel').open)setupPassword()
  }
- client=window.supabase.createClient('https://jriumqjgamhlbxlorzdb.supabase.co','sb_publishable_aGSkYunhU2dewXntCrJlOw_0iQgFb5j',{auth:{detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}})
+ client=window.supabase.createClient('https://jriumqjgamhlbxlorzdb.supabase.co','sb_publishable_aGSkYunhU2dewXntCrJlOw_0iQgFb5j',{auth:{storage:loginStore,detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}})
  const {data}=await client.auth.getSession()
  client.auth.onAuthStateChange((event,session)=>{
  if(event==='PASSWORD_RECOVERY')wantsPassword=true
  if((event==='SIGNED_IN'||event==='PASSWORD_RECOVERY')&&session)setTimeout(async()=>{await unlock(session);promptPassword()},0)
- if(loaded&&(event==='SIGNED_OUT'||(session&&session.user.id!==uid))){try{localStorage.removeItem('offline:'+uid)}catch{}loaded=false;location.reload()}
+ if(loaded&&(event==='SIGNED_OUT'||(session&&session.user.id!==uid))){try{deviceStore().removeItem('offline:'+uid)}catch{}loaded=false;location.reload()}
  })
  if(data.session){await unlock(data.session);promptPassword()}
  let passwordMode=true,recovery=false,submitting=false,interval,emailWait=0
@@ -364,6 +382,7 @@ async function connectAuth(){
  e.preventDefault()
  if(!passwordMode)readWait()
  if(submitting||(!passwordMode&&Date.now()<emailWait)){controls();return}
+ setLoginPreference($('remember').checked)
  const email=$('loginEmail').value.trim()
  submitting=true;controls()
  $('gateMsg').textContent=passwordMode?'Signing in…':'Requesting sign-in link…'
@@ -484,10 +503,10 @@ async function showWidgets(){
  panel.innerHTML=`<div class="row between"><h2>Apps & widgets</h2><button onclick="$('widgets').close()">Close</button></div>
  <p>On iPhone, open this planner in Safari and choose Share → Add to Home Screen. On desktop, use your browser’s Install app menu.</p>
  <div class=row>${installEvent?'<button onclick="installEvent.prompt();installEvent=null;this.hidden=true">Install SoftHour</button>':''}<button onclick="window.open('/?widget=1','SoftHourToday','popup,width=395,height=510')">Open desktop widget</button></div>
- <h3>iPhone Home Screen widget</h3>
+ <h3>iPhone Home Screen widget</h3><p>Already paired? Copy the updated script, replace the contents of your existing SoftHour script and run it. Keep your existing key. Choose a wallpaper crop for a glass effect. The landscape changes on refresh.</p>
  <ol><li>Install <a style="color:inherit" href="https://apps.apple.com/app/id1405459188" target="_blank" rel="noopener">Scriptable</a>. Tap Copy script below. In Scriptable tap +, paste and name it SoftHour.</li>
  <li>Return here and create a private key. Copy it, run SoftHour in Scriptable and paste the key when asked.</li>
- <li>On your Home Screen add a medium Scriptable widget. Edit the widget and select SoftHour. The ↻ time shows its last refresh.</li></ol>
+ <li>On your Home Screen add a medium Scriptable widget. Edit the widget and select SoftHour. The ↻ time shows the last refresh attempt. Tap it for a fresh preview. iOS decides when to redraw the Home Screen.</li></ol>
  <p>Anyone with this key can read this profile’s priorities, events, habit counts and water totals for today and adjacent dates. Creating a key replaces the previous one for this account. Revoke it here before sharing a device. Signing out does not revoke it.</p>
  <div class=row><button disabled id=copyScript onclick="copyWidget(false)">Copy script</button><button onclick="pairWidget(false)">Create key</button><button onclick="pairWidget(true)">Revoke key</button></div>
  <div id=keyBox hidden><input readonly type=password id=widgetKey aria-label="Private widget key"><button onclick="copyWidget(true)">Copy key</button></div><p role=status id=widgetInfo></p>`
@@ -518,7 +537,7 @@ async function pairWidget(disable){
  $('widgetInfo').textContent=error?'Unable to pair. Check sync and retry.':disable?'Access revoked.':'Copy your key before closing.'
 }
 function rememberCloud(){
- try{if(uid&&base)localStorage['offline:'+uid]=JSON.stringify({content:base,revision:rev})}catch{}
+ try{if(uid&&base)deviceStore()['offline:'+uid]=JSON.stringify({content:base,revision:rev})}catch{}
 }
 function renderCompact(v,done){
  const water=db.h.findIndex(h=>/water/i.test(h.n))

@@ -2,15 +2,19 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
 ;(async()=>{
  const lines=[]
  class Widget{
- setPadding(){} addSpacer(){} addText(t){lines.push(t);return {}}
+ addStack(){return new Widget()} centerAlignContent(){} setPadding(){} addSpacer(){} addText(t){lines.push(t);return {}}
  }
+ let phase=0
  const env={
+  FileManager:{local:()=>({documentsDirectory(){return ''},joinPath(){return ''},fileExists(){return false}})},
+  Rect:class{},Point:class{},Size:class{},Path:class{move(){} addLine(){} closeSubpath(){}},
+  DrawContext:class{setFillColor(){} fillRect(){} fillEllipse(){} addPath(){} fillPath(){} getImage(){return true}},
   config:{runsInWidget:true,widgetFamily:'medium'},Keychain:{contains:()=>true,get:()=>'fixture'},
   ListWidget:Widget,LinearGradient:class{},Color:class{static white(){}},Font:{systemFont(){},boldSystemFont(){}},
-  Script:{setWidget(w){assert.ok(w.refreshAfterDate>Date.now())},complete(){}},
-  Request:class{async loadJSON(){return {tasks:[['Read',false]],events:[['23:59','Plan']],water:[4,8],done:3,total:7,theme:-1}}}
+  Script:{name(){return "SoftHour"},setWidget(w){assert.ok(w.backgroundImage);assert.ok(w.refreshAfterDate>Date.now())},complete(){}},
+  Request:class{async loadJSON(){return {tasks:[['Read',false]],events:[['23:59','Plan']],water:[4,8],done:3,total:7,theme:phase}}}
  }
- await vm.runInNewContext('(async()=>{'+fs.readFileSync('SoftHour.js','utf8')+'})()',env)
+ for(phase=0;phase<6;phase++)await vm.runInNewContext('(async()=>{'+fs.readFileSync('SoftHour.js','utf8')+'})()',env)
  assert.ok(lines.includes('○  Read')&&lines.some(x=>x.includes('4/8')))
  const hooks={},cache=new Map()
  const context={self:{addEventListener:(k,f)=>hooks[k]=f,skipWaiting(){}},location:{origin:'https://fixture.test'},URL,Request:class{constructor(url){this.url=url}},

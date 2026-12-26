@@ -26,7 +26,7 @@ async function device(storage={},signed=true,widget=false){
  const context=vm.createContext({
   document:{getElementById:el,querySelectorAll:()=>[],querySelector:()=>focused?{}:null,addEventListener:(k,f)=>events[k]=f},
   window:{supabase:{createClient:()=>api},addEventListener:(k,f)=>events[k]=f},
-  location:{search:widget?'?widget=1':'',origin:"https://example.invalid"},navigator:{onLine:!down},localStorage:storage,structuredClone,crypto:require('node:crypto').webcrypto,
+  location:{search:widget?'?widget=1':'',origin:"https://example.invalid"},navigator:{onLine:!down},localStorage:storage,sessionStorage:{getItem(k){return this[k]},setItem(k,v){this[k]=v},removeItem(k){delete this[k]}},structuredClone,crypto:require('node:crypto').webcrypto,
   setTimeout(fn){timers.set(++num,fn);return num},clearTimeout:id=>timers.delete(id),setInterval(){},clearInterval(){}
  })
  const run=text=>vm.runInContext(text,context)
@@ -43,6 +43,12 @@ async function device(storage={},signed=true,widget=false){
  assert.equal(rec.redirect,'https://example.invalid/?set-password=1')
  assert.match(setup.run("$('gateMsg').textContent"),/password setup link/)
  console.log('PASS: password setup link request')
+ assert.equal(setup.run("$('remember').checked"),true)
+ setup.run("setLoginPreference(false);loginStore.setItem('testOnly','temporary')")
+ assert.equal(rec.testOnly,undefined)
+ assert.equal(setup.run("loginStore.getItem('testOnly')"),'temporary')
+ assert.equal((await device(rec,false)).run("$('remember').checked"),false)
+ console.log('PASS: temporary login stays in session storage')
  const cache={}
  const limited=await device(cache,false)
  limited.run("$('usePassword').onclick();$('loginEmail').value='test@example.invalid'")

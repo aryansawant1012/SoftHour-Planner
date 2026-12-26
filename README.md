@@ -51,3 +51,9 @@ Launch Chrome with `--app=https://softhour-planner-beryl.vercel.app/?widget=1 --
 Install Scriptable. Under Profiles → Apps & widgets copy the script into a new script named SoftHour. Create a key in the planner and paste it into the script's secure prompt on first run. Add the medium Scriptable widget and select SoftHour. The refresh time depends on iOS. Tap to open the planner. Widget contents can be visible to others. Revoke the key in the planner and remove the widget to disconnect.
 
 Deploy the widget SQL migration after planner_state. The key grants read-only summaries for one profile for UTC yesterday, today and tomorrow to accommodate time zones. One key per account. Treat it like a secret. The database stores its digest, Scriptable saves the original in Keychain. Changing Supabase projects requires updating SoftHour.js and index.html. Run `node tests/widget.cjs` alongside npm test. Test iPhone delivery on-device.
+
+### Sign-in persistence and widget updates
+
+Remember me is checked by default per browser. Clear it for a tab session. Temporary offline edits must sync before closing the tab. A separate browser or iPhone Home Screen app may need its own sign-in.
+
+Existing Scriptable users can replace the code in their SoftHour script from Apps & widgets without rotating the pairing key. Run the script to preview or choose a locally stored wallpaper crop. The illustration is redrawn on refresh. It simulates translucent glass and changes with the time of day. Scriptable requests a new snapshot after five minutes. iOS decides the actual schedule. On a medium widget, tap the refresh time to fetch a preview in Scriptable. This cannot force iOS to redraw the Home Screen. The displayed time is the last refresh attempt.
