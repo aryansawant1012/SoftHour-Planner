@@ -60,7 +60,7 @@ Existing Scriptable users can replace the code in their SoftHour script from App
 
 ## Scenery and daily progress
 
-Use the scenery selector beside the clock to choose Coral reef, Alpine lake or Garden. The default is Coral reef. The selection is part of the profile, independent of the six time-of-day palettes. The browser dashboard and Windows widget use the same landscape. The separate Scriptable renderer on iOS is unchanged.
+Use the scenery selector beside the clock to choose Coral reef, Alpine lake or Garden. The default is Coral reef. The selection is part of the profile, independent of the six time-of-day palettes. The browser dashboard and Windows widget use the same landscape. For iPhone, install the latest SoftHour.js once. The widget reads the selected scenery from the paired profile on each render. It draws glowing shells, flowers or water lilies, with lighting based on the profile theme or the phone’s local time. Artwork changes on refresh. The Home Screen does not play continuous animations. Tap ↻ Refresh to fetch a new snapshot sooner.
 
 The first 20 habits appear in the landscape. Reaching a goal reveals a pearl on Coral reef, opens a luminous flower in Garden or lights a floating lily on Alpine lake. Garden features drifting fireflies, butterflies and a balloon. Alpine lake features a moving aurora, water reflections and a sailboat. The glow intensifies after sunset. Tap XP for the selected date’s progress. The glass and the Pour a glass button both add one serving. Use the minus button to undo a serving. Reduced motion follows the operating system setting.
 
