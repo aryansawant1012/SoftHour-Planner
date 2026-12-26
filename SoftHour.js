@@ -67,15 +67,25 @@ function line(box,str,size,bold=false){
 }
 const header=w.addStack()
 header.centerAlignContent()
-line(header,small?'SoftHour':['Good evening','Good morning','Good morning','Good afternoon','Good evening','Good evening'][phase],11,true)
+line(header,small?(data?pad(hour)+':'+pad(now.getMinutes()):'Retry'):['Good evening','Good morning','Good morning','Good afternoon','Good evening','Good evening'][phase],11,true)
 header.addSpacer()
 const refresh=header.addStack()
 refresh.url='scriptable:///run?scriptName='+encodeURIComponent(Script.name())+'&refresh=1'
-line(refresh,'↻ '+pad(hour)+':'+pad(now.getMinutes()),11,true)
-w.addSpacer(8)
+const stamp=pad(hour)+':'+pad(now.getMinutes())
+refresh.backgroundColor=new Color('FFCF9E')
+refresh.cornerRadius=15
+refresh.setPadding(6,small?7:12,6,small?7:12)
+const caption=refresh.addText('↻ Refresh')
+caption.font=Font.boldSystemFont(13)
+caption.textColor=new Color('29192E')
+caption.lineLimit=1
+caption.minimumScaleFactor=.85
+if(small)w.url=refresh.url
+w.addSpacer(3)
 if(data){
  line(w,data.done+' of '+data.total+' in bloom',small?16:20,true)
- if(data.water)line(w,'Water  ·  '+data.water.join('/'),12,true)
+ const water=data.water?'Water  ·  '+data.water.join('/'):''
+ if(!small||water)line(w,small?water:[water,'Updated '+stamp].filter(Boolean).join('     •     '),12,true)
  w.addSpacer()
  const tasks=data.tasks.filter(t=>!t[1])
  const event=data.events.filter(t=>t[0]>=pad(hour)+':'+pad(now.getMinutes())).sort()[0]

@@ -16,6 +16,10 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
  }
  for(phase=0;phase<6;phase++)await vm.runInNewContext('(async()=>{'+fs.readFileSync('SoftHour.js','utf8')+'})()',env)
  assert.ok(lines.includes('○  Read')&&lines.some(x=>x.includes('4/8')))
+ assert.ok(lines.includes('↻ Refresh')&&lines.some(x=>x.includes('Updated ')))
+ env.config.widgetFamily='small'
+ env.Script.setWidget=w=>assert.match(w.url,/refresh=1/)
+ await vm.runInNewContext('(async()=>{'+fs.readFileSync('SoftHour.js','utf8')+'})()',env)
  const hooks={},cache=new Map()
  const context={self:{addEventListener:(k,f)=>hooks[k]=f,skipWaiting(){}},location:{origin:'https://fixture.test'},URL,Request:class{constructor(url){this.url=url}},
  caches:{open:async()=>({addAll:rs=>rs.forEach(r=>cache.set(r.url,r.url)),match:k=>cache.get(k)})},fetch:async()=>{throw Error('offline')}}
