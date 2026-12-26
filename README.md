@@ -15,7 +15,7 @@ The website is public. Planner records require the approved Supabase account. Pr
 
 ## Header clock
 
-Tap the clock next to the theme selector to switch between 12-hour and 24-hour local time. Existing focus sessions remain available until saved or discarded. Saved sessions stay in History.
+Tap the clock in the animated header to switch between 12-hour and 24-hour local time. Open your profile for Settings and the time-of-day selector. Existing focus sessions remain available until saved or discarded. Saved sessions stay in History.
 
 ## Run locally
 
