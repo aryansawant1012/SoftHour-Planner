@@ -1,4 +1,4 @@
-// SoftHour for Scriptable. Run once in the app to pair.
+﻿// SoftHour for Scriptable. Run once in the app to pair.
 async function main(){
 const key='SoftHour.widget.v1',home='https://softhour-planner-beryl.vercel.app/'
 const fm=FileManager.local(),path=fm.joinPath(fm.documentsDirectory(),'SoftHourWallpaper.jpg')
@@ -7,7 +7,7 @@ if(!config.runsInWidget){
  if(Keychain.contains(key)){
  const menu=new Alert()
  menu.title='SoftHour'
- menu.message='For a glass effect, choose a screenshot cropped to the widget’s position on your wallpaper.'
+ menu.message='For a glass effect, choose a screenshot cropped to the widgetâ€™s position on your wallpaper.'
  for(const label of ['Refresh preview','Choose wallpaper crop','Remove wallpaper','Replace key'])menu.addAction(label)
  menu.addCancelAction('Cancel')
  const choice=await menu.presentSheet()
@@ -27,7 +27,7 @@ try{if(fm.fileExists(path))wall=fm.readImage(path)}catch{}
 async function pair(){
  const a=new Alert()
  a.title='Connect SoftHour'
- a.message='Paste the private widget key from Profiles → Widgets. Leave blank to keep your current key.'
+ a.message='Paste the private widget key from Profiles â†’ Widgets. Leave blank to keep your current key.'
  a.addSecureTextField('Widget key')
  a.addAction('Continue')
  a.addCancelAction('Cancel')
@@ -40,15 +40,15 @@ const day=[now.getFullYear(),pad(now.getMonth()+1),pad(now.getDate())].join('-')
 let data=null,warning='Run SoftHour in Scriptable to pair'
 if(Keychain.contains(key)){
  try{
- const r=new Request('https://jriumqjgamhlbxlorzdb.supabase.co/rest/v1/rpc/widget_today')
+ const r=new Request('https://YOUR_PROJECT_REF.supabase.co/rest/v1/rpc/widget_today')
  r.method='POST'
- r.headers={'Cache-Control':'no-cache, no-store','Pragma':'no-cache','Content-Type':'application/json',apikey:'sb_publishable_aGSkYunhU2dewXntCrJlOw_0iQgFb5j'}
+ r.headers={'Cache-Control':'no-cache, no-store','Pragma':'no-cache','Content-Type':'application/json',apikey:'sb_publishable_YOUR_KEY_HERE'}
  r.body=JSON.stringify({link:Keychain.get(key),local_day:day})
  r.timeoutInterval=12
  const result=await r.loadJSON()
  if(result&&Array.isArray(result.tasks))data=result
  else warning='Reconnect in Scriptable'
- }catch(e){warning='Unable to refresh · Tap to open'}
+ }catch(e){warning='Unable to refresh Â· Tap to open'}
 }
 const w=new ListWidget()
 w.url=home
@@ -78,22 +78,22 @@ if(interactive&&typeof refresh.addRefreshButton==='function'){
  refresh.cornerRadius=22
  refresh.backgroundColor=new Color('241D36',.78)
  refresh.setPadding(5,small?5:12,5,small?5:12)
- refresh.addRefreshButton('↻ Refresh')
+ refresh.addRefreshButton('â†» Refresh')
 }else if(interactive&&typeof w.addRefreshButton==='function'){
- w.addRefreshButton('↻ Refresh')
+ w.addRefreshButton('â†» Refresh')
 }else{
  line(refresh,interactive?'Update Scriptable':'Requires iOS 17',11,true)
 }
 w.addSpacer(3)
 if(data){
  line(w,small?data.done+' / '+data.total+' habits':data.done+' of '+data.total+(scene==='garden'?' in bloom':' complete'),small?15:20,true)
- const water=data.water?'Water  ·  '+data.water.join('/'):''
- if(!small||water)line(w,small?water:[water,'Updated '+stamp].filter(Boolean).join('     •     '),12,true)
+ const water=data.water?'Water  Â·  '+data.water.join('/'):''
+ if(!small||water)line(w,small?water:[water,'Updated '+stamp].filter(Boolean).join('     â€¢     '),12,true)
  w.addSpacer()
  const tasks=data.tasks.filter(t=>!t[1])
  const event=data.events.filter(t=>t[0]>=pad(hour)+':'+pad(now.getMinutes())).sort()[0]
  if(!tasks.length)line(w,small&&event?event.join('   '):data.tasks.length?'Priorities complete':'No priorities yet',13,true)
- for(const t of tasks.slice(0,small||event?1:2))line(w,'○  '+t[0],13,true)
+ for(const t of tasks.slice(0,small||event?1:2))line(w,'â—‹  '+t[0],13,true)
  if(event&&!small)line(w,event.join('   '),12)
  else if(!small&&tasks.length<2)line(w,'No more events today',11)
 }else {w.addSpacer();line(w,warning,13,true)}

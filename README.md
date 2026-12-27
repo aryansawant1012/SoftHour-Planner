@@ -65,3 +65,11 @@ Use the scenery selector beside the clock to choose Coral reef, Alpine lake or G
 The first 20 habits appear in the landscape. Reaching a goal reveals a pearl on Coral reef, opens a luminous flower in Garden or lights a floating lily on Alpine lake. Garden features drifting fireflies, butterflies and a balloon. Alpine lake features a moving aurora, water reflections and a sailboat. The glow intensifies after sunset. Tap XP for the selected date’s progress. The glass and the Pour a glass button both add one serving. Use the minus button to undo a serving. Reduced motion follows the operating system setting.
 
 The artwork is drawn locally with SVG and CSS. No reference video or audio is distributed. Use Settings → Check all six modes to exercise the current scene with sample data.
+
+## Privacy & Connecting Your Own Supabase Project
+
+No Supabase credentials are stored in this repository. To connect your own instance:
+
+1. Copy `config.example.js` to `config.js` (already listed in `.gitignore`).
+2. Replace `supabaseUrl` and `supabaseKey` with **your own** Supabase project URL and browser-safe publishable key (never use a `service_role` key).
+3. In `SoftHour.js` (for the Scriptable widget), replace `YOUR_PROJECT_REF` and `sb_publishable_YOUR_KEY_HERE` locally on your device.
